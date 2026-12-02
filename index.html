@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שירה גולן אדריכלות</title>
+<meta name="description" content="שירה גולן, אדריכלות ועיצוב פנים לדירות ובתים פרטיים. פרויקטים בירושלים, בית שמש, גבעת זאב ובמרכז.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="שירה גולן · אדריכלות ועיצוב פנים">
+<meta property="og:description" content="אדריכלות ועיצוב פנים לדירות ובתים פרטיים. מהסקיצה הראשונה ועד הפריט האחרון במקום.">
+<meta property="og:image" content="https://yairbib.github.io/shira-golan/m3-living.jpg">
+<meta property="og:url" content="https://yairbib.github.io/shira-golan/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet, assured, architectural. Few words, lots of air, her photos do the talking.
+   IDEA: an architect's presentation board: photos annotated with thin brass dimension lines and plan labels.
+   PICTURE: her own interiors, large, each one measured by a brass dimension line like a drawing.
+   COLOUR and TYPE: sheer white, warm plaster taupe from her walls, graphite, brass from her fittings. IBM Plex Sans Hebrew throughout: ExtraLight for display, Light for body.
+   LAYOUT: headline then one wide measured photo; magazine grid of projects; plaster band for the process; brief form with live WhatsApp preview. */
+:root{color-scheme:light dark;
+--bg:light-dark(#FBFAF8,#171614);--plaster:light-dark(#E9E3DB,#24211E);--ink:light-dark(#22201D,#EEE9E2);
+--soft:light-dark(#6E675F,#A69D92);--line:light-dark(#D6CEC3,#3A3530);--brass:light-dark(#9A7642,#C9A36A);--card:light-dark(#fff,#1E1C1A)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.7 "IBM Plex Sans Hebrew",system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:"IBM Plex Sans Hebrew",sans-serif;font-weight:200;margin:0;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:max(5vw,18px)}
+.band{padding-block:clamp(56px,8vw,112px)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 26px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font:500 16px "IBM Plex Sans Hebrew";border:0;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s,translate .45s cubic-bezier(.2,.7,.2,1)}
+header.hide{translate:0 -100%}
+header.s{border-color:var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:20px;height:72px}
+.brand{text-decoration:none;display:flex;flex-direction:column;line-height:1.1}
+.brand b{font:300 22px "IBM Plex Sans Hebrew";letter-spacing:.02em}
+.brand small{font-size:13px;color:var(--soft)}
+nav{display:flex;align-items:center;gap:clamp(18px,2.6vw,36px);font-size:15px}
+nav a:not(.btn){position:relative;padding-block:6px}
+nav a:not(.btn)::after{content:"";position:absolute;inset-inline:0;bottom:0;height:1px;background:var(--brass);transform:scaleX(0);transform-origin:right;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+nav a:not(.btn):hover::after,nav a.cur-sec::after{transform:none}
+.menu{display:none;background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;min-height:42px;padding:0 18px;font:400 15px "IBM Plex Sans Hebrew";cursor:pointer}
+nav a{text-decoration:none}
+nav a:not(.btn):hover{color:var(--brass)}
+nav .btn{min-height:42px;padding:0 20px;font-size:15px;background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);transition:background .3s,color .3s}
+nav .btn:hover{background:var(--ink);color:var(--bg)}
+
+/* hero */
+.hero{padding-top:clamp(36px,6vw,80px)}
+.hero h1{font-size:clamp(40px,6.2vw,80px);max-width:13ch}
+.lead{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:end}
+.lead p{margin:0 0 6px;color:var(--soft);font-size:18px;max-width:40ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.measure{margin-top:clamp(32px,5vw,60px)}
+.dim{position:relative;height:30px;color:var(--brass);font-size:13px}
+.dim i{position:absolute;inset-inline:0;top:14px;height:1px;background:currentColor;transform-origin:right;animation:draw 1.4s .3s cubic-bezier(.6,0,.2,1) both}
+.dim::before,.dim::after{content:"";position:absolute;top:6px;width:1px;height:17px;background:currentColor}
+.dim::before{right:0}.dim::after{left:0;animation:fade .3s 1.6s both}
+.dim span{position:absolute;top:0;inset-inline-start:50%;translate:50% 0;background:var(--bg);padding:0 12px;white-space:nowrap;animation:fade .5s 1.2s both}
+@keyframes draw{from{transform:scaleX(0)}}
+@keyframes fade{from{opacity:0}}
+.frame{position:relative;margin-top:10px;overflow:hidden;width:100%;height:clamp(300px,min(66vw,78vh),820px);background:var(--bg)}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.frame .real{clip-path:inset(0 0 0 100%);animation:wipe 1.8s 1.1s cubic-bezier(.7,0,.2,1) forwards,settle 7s 1.1s ease-out both}
+.frame .sk{animation:skfade .6s both}
+@keyframes wipe{to{clip-path:inset(0 0 0 0)}}
+@keyframes settle{from{scale:1.07}}
+@keyframes skfade{from{opacity:0;filter:blur(4px)}}
+.frame .tag{position:absolute;bottom:18px;inset-inline-start:18px;border:0;color:var(--ink);font:400 14px "IBM Plex Sans Hebrew";background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(8px);padding:0 16px;min-height:44px;border-radius:999px;cursor:pointer;animation:fade .6s 3s both;transition:background .3s}
+.frame .tag:hover{background:var(--bg)}
+/* headline reveal */
+.hl .ln{display:block;overflow:hidden;padding-bottom:.08em}
+.hl .ln>span{display:inline-block;animation:rise 1s cubic-bezier(.2,.7,.1,1) both}
+.hl .ln:nth-child(2)>span{animation-delay:.12s}
+@keyframes rise{from{transform:translateY(105%)}}
+.lead>div{animation:fade 1s .5s both}
+/* scroll reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.pj .ph{clip-path:inset(100% 0 0 0);transition:clip-path 1.1s cubic-bezier(.7,0,.2,1)}
+.pj.in .ph{clip-path:inset(0)}
+.pj .ph img{scale:1.15;transition:scale 1.6s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.pj.in .ph img{scale:1}
+.pj>div:last-child{opacity:0;transition:opacity .8s .5s}
+.pj.in>div:last-child{opacity:1}
+/* sketch to home */
+.cmp{position:relative;aspect-ratio:3/2;max-height:80vh;width:100%;overflow:hidden;touch-action:pan-y;cursor:ew-resize;user-select:none}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.cmp .top{clip-path:inset(0 0 0 var(--p,50%))}
+.cmp .hand{position:absolute;top:0;bottom:0;left:var(--p,50%);width:1px;background:var(--brass);pointer-events:none}
+.cmp .hand::before,.cmp .hand::after{content:"";position:absolute;left:-8px;width:17px;height:1px;background:var(--brass)}
+.cmp .hand::before{top:12px}.cmp .hand::after{bottom:12px}
+.cmp .knob{position:absolute;top:50%;left:50%;translate:-50% -50%;width:56px;height:56px;border-radius:50%;background:var(--bg);border:1px solid var(--brass);display:grid;place-items:center;color:var(--brass);font-size:15px;box-shadow:0 10px 30px rgb(0 0 0/.18)}
+.cmp .lb{position:absolute;top:16px;padding:6px 14px;border-radius:999px;background:color-mix(in srgb,var(--bg) 85%,transparent);font-size:13px;pointer-events:none}
+.cmp .lb.a{right:16px}.cmp .lb.b{left:16px}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.cmp input:focus-visible~.hand .knob{outline:2px solid var(--brass);outline-offset:3px}
+/* cursor */
+.cur{position:fixed;top:0;left:0;z-index:30;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:color-mix(in srgb,var(--bg) 55%,transparent);backdrop-filter:blur(10px) saturate(1.2);-webkit-backdrop-filter:blur(10px);border:1px solid color-mix(in srgb,var(--brass) 70%,transparent);color:var(--ink);font-size:13px!important;display:grid;place-items:center;font-size:14px;pointer-events:none;scale:0;transition:scale .35s cubic-bezier(.2,.7,.2,1)}
+.cur.on{scale:1}
+@media (hover:none),(pointer:coarse){.cur{display:none}}
+
+/* projects */
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:clamp(24px,3vw,40px)}
+.head h2{font-size:clamp(32px,4vw,52px)}
+.head p{margin:0;color:var(--soft);max-width:36ch}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,28px)}
+.pj{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:12px}
+.pj .ph{overflow:hidden;flex:1;min-height:220px;background:var(--plaster)}
+.pj img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.pj:hover img{transform:scale(1.035)}
+.pj h3{font-size:22px;font-weight:300}
+.pj small{color:var(--soft);font-size:14px}
+.pj.big{grid-column:span 2;grid-row:span 2}
+.pj.big .ph{min-height:480px}
+.pj:focus-visible{outline:2px solid var(--brass);outline-offset:6px}
+
+/* quote */
+.quote{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center}
+.quote img{aspect-ratio:4/5;object-fit:cover;width:100%}
+blockquote{margin:0;transition:opacity .45s,translate .45s;font:200 clamp(24px,2.8vw,36px)/1.35 "IBM Plex Sans Hebrew"}
+blockquote footer{font:400 15px "IBM Plex Sans Hebrew";color:var(--soft);margin-top:20px}
+.qnav{display:flex;gap:10px;margin-top:26px}
+.qnav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);font-size:18px;cursor:pointer}
+
+/* process */
+.plaster{background:var(--plaster)}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:relative}
+.steps::before{content:"";position:absolute;top:0;inset-inline:0;height:1px;background:var(--brass);transform:scaleX(0);transform-origin:right;transition:transform 1.8s cubic-bezier(.6,0,.2,1)}
+.steps.in::before{transform:none}
+.steps li{opacity:0;transform:translateY(14px);transition:opacity .7s,transform .7s;transition-delay:calc(var(--i)*.22s + .2s)}
+.steps.in li{opacity:1;transform:none}
+.steps li::after{content:"";position:absolute;top:-6px;inset-inline-start:0;width:11px;height:11px;border-radius:50%;background:var(--brass);scale:0;transition:scale .5s;transition-delay:calc(var(--i)*.22s + .3s)}
+.steps.in li::after{scale:1}
+.steps li{position:relative;padding:28px 0 0;padding-inline-end:18px}
+.steps li::before{content:"";position:absolute;top:-6px;inset-inline-start:0;width:11px;height:11px;border-radius:50%;background:var(--plaster);border:1px solid var(--brass)}
+.steps b{display:block;font:400 19px/1.2 "IBM Plex Sans Hebrew";margin-bottom:8px}
+.steps p{margin:0;font-size:15px;color:var(--soft)}
+
+/* brief */
+.brief{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
+fieldset{border:0;margin:0 0 26px;padding:0}
+legend{font:400 18px "IBM Plex Sans Hebrew";margin-bottom:12px;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;inset:0}
+.chips span{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);font-size:15px;cursor:pointer;transition:.2s}
+.chips input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips input:focus-visible+span{outline:2px solid var(--brass);outline-offset:2px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--soft)}
+.field input,.field textarea{font:400 16px "IBM Plex Sans Hebrew";color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px}
+.field textarea{resize:vertical;min-height:84px}
+.wa{position:sticky;top:96px;background:var(--card);box-shadow:0 30px 60px -30px rgb(60 45 30/.25);border-radius:28px;padding:22px}
+.wa .top{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line);font-size:15px}
+.wa .av{width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:400 20px "IBM Plex Sans Hebrew"}
+.wa .top small{display:block;color:var(--soft);font-size:13px}
+.bub.typing{color:transparent;min-height:0}
+.dots{display:none;gap:5px;padding:14px 16px;background:light-dark(#D9FDD3,#144D37);border-radius:4px 14px 14px 14px;width:max-content;margin:14px 0 18px;margin-inline-start:auto}
+.dots.on{display:flex}.dots i{width:7px;height:7px;border-radius:50%;background:var(--soft);animation:bl 1s infinite}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes bl{50%{opacity:.25;translate:0 -3px}}
+.bub.pop{animation:pop .45s cubic-bezier(.2,.8,.2,1.2)}
+@keyframes pop{from{opacity:0;scale:.92;transform-origin:top left}}
+.bub{margin:14px 0 18px;margin-inline-start:auto;width:max-content;max-width:92%;background:light-dark(#D9FDD3,#144D37);color:light-dark(#111,#E9EDEF);border-radius:4px 14px 14px 14px;padding:12px 14px;font:400 15px/1.55 "IBM Plex Sans Hebrew";white-space:pre-wrap;box-shadow:0 1px 1px rgb(0 0 0/.08)}
+.send{width:100%;justify-content:center;background:#1FAF5A;color:#fff}
+.note{font-size:13px;color:var(--soft);margin:10px 0 0;text-align:center}
+
+.wa .lbl{font-size:14px;color:var(--soft)}
+.stick{position:fixed;inset-inline:12px;bottom:12px;z-index:25;display:none}
+.stick a{width:100%;justify-content:center;background:#1FAF5A;color:#fff;box-shadow:0 12px 30px -8px rgb(0 0 0/.35);transform:translateY(140%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.stick.on a{transform:none}
+@media (max-width:1000px){.lead{grid-template-columns:1fr;align-items:start}.lead p{max-width:52ch}}
+@media (max-width:900px){.stick{display:block}}
+.sheet{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;flex-direction:column;padding:20px max(5vw,18px) 32px;clip-path:circle(0 at calc(100% - 60px) 36px);transition:clip-path .6s cubic-bezier(.7,0,.2,1);visibility:hidden}
+.sheet.open{clip-path:circle(150% at calc(100% - 60px) 36px);visibility:visible}
+.sheet .x{align-self:flex-end}
+.sheet nav{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:auto}
+.sheet nav a{font:200 44px/1.25 "IBM Plex Sans Hebrew";text-decoration:none;opacity:0;translate:0 20px;transition:opacity .5s,translate .5s}
+.sheet.open nav a{opacity:1;translate:0 0}
+.sheet nav a:nth-child(2){transition-delay:.06s}.sheet nav a:nth-child(3){transition-delay:.12s}.sheet nav a:nth-child(4){transition-delay:.18s}
+.sheet small{margin-top:28px;color:var(--soft)}
+/* route: plan builds with scroll */
+.route{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,5vw,72px);align-items:center}
+.plan-wrap{order:2;position:relative}
+.replay{position:absolute;bottom:-6px;inset-inline-end:0;background:none;border:0;color:var(--brass);font:400 14px "IBM Plex Sans Hebrew";cursor:pointer;opacity:0;transition:opacity .4s;min-height:44px}
+.replay.on{opacity:1}
+.plan{width:100%;height:auto;overflow:visible}
+.plan *{transition:opacity .7s,stroke-dashoffset 1.6s cubic-bezier(.6,0,.2,1)}
+.plan .walls path{fill:none;stroke:var(--ink);stroke-width:7;stroke-linecap:square;stroke-dasharray:1;stroke-dashoffset:1}
+.plan .walls .win{stroke:var(--plaster);stroke-width:9}
+.plan .dims path{fill:none;stroke:var(--brass);stroke-width:1}
+.plan text{font:400 13px "IBM Plex Sans Hebrew";text-anchor:middle;fill:var(--soft)}
+.plan .dims text{fill:var(--brass)}
+.plan .bub circle{fill:color-mix(in srgb,var(--brass) 14%,transparent);stroke:var(--brass);stroke-width:1;stroke-dasharray:4 4}
+.plan .bub text{fill:var(--ink);font-size:14px}
+.plan .furn *{fill:none;stroke:var(--ink);stroke-width:1.3;stroke-dasharray:5 4}
+.plan .grid path{fill:none;stroke:var(--brass);stroke-width:.6;opacity:.45;stroke-dasharray:2 6}
+.plan .tech .pt circle{fill:var(--plaster);stroke:var(--brass);stroke-width:1.2}
+.plan .tech .lt path{stroke:var(--brass);stroke-width:1.4}
+.plan .done text{fill:var(--ink);font-size:14px}
+.plan .done{filter:drop-shadow(0 18px 30px rgb(40 30 20/.25));transform:translateY(24px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.plan .L1,.plan .L2,.plan .L3,.plan .L4,.plan .L5,.plan .L6{opacity:0}
+.plan.s1 .L1{opacity:1}.plan.s1 .walls path{stroke-dashoffset:0}
+.plan.s2 .L2{opacity:1}
+.plan.s3 .L2{opacity:.18}.plan.s3 .L3{opacity:1}
+.plan.s4 .L4{opacity:1}.plan.s4 .furn *{stroke-dasharray:none}
+.plan.s5 .L5{opacity:1}.plan.s5 .L2{opacity:0}.plan.s5 .furn *{fill:var(--bg);fill-opacity:.85}
+.plan.s6 .L6{opacity:1;transform:none}
+.rsteps{list-style:none;margin:0;padding:0}
+.rsteps li{position:relative;padding:14px 0 14px;border-top:1px solid var(--line);cursor:pointer;opacity:.45;transition:opacity .4s}
+.rsteps li:last-child{border-bottom:1px solid var(--line)}
+.rsteps li::before{content:"";position:absolute;top:-1px;inset-inline:0;height:1px;background:var(--brass);transform:scaleX(0);transform-origin:right}
+.rsteps li.on::before{animation:fill var(--dur,2.6s) linear forwards}
+.rsteps.manual li.on::before{animation:none;transform:none}
+@keyframes fill{to{transform:none}}
+.rsteps li:hover{opacity:.8}
+.rsteps li:focus-visible{outline:2px solid var(--brass);outline-offset:4px}
+.rsteps li.on{opacity:1}
+.rsteps span{font-size:13px;color:var(--brass)}
+.rsteps b{display:inline;font:300 clamp(20px,2vw,24px)/1.3 "IBM Plex Sans Hebrew";margin-inline-start:10px}
+.rsteps p{margin:0;color:var(--soft);max-width:40ch;font-size:15px;display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s,margin .5s;overflow:hidden}
+.rsteps li.on p{margin-top:6px}
+.rsteps p>i{min-height:0;font-style:normal}
+.rsteps li.on p{grid-template-rows:1fr}
+@media (max-width:800px){
+  .route{grid-template-columns:1fr;gap:0}
+  .plan-wrap{order:0;margin-bottom:18px}
+}
+/* elevation nav */
+.prog{position:absolute;transform:scaleX(var(--pr,0));inset-inline:0;bottom:-1px;height:1px;background:var(--brass);transform:scaleX(var(--pr,0));transform-origin:right}
+.lvl{position:fixed;left:clamp(14px,2vw,30px);top:50%;translate:0 -50%;z-index:15;display:none;flex-direction:column;align-items:flex-start;direction:ltr;gap:22px;animation:fade 1s 2.4s both}
+.lvl::before{content:"";position:absolute;left:4px;top:6px;bottom:6px;width:1px;background:var(--line)}
+.lvl::after{content:"";position:absolute;left:4px;top:6px;height:calc((100% - 12px)*var(--pr,0));width:1px;background:var(--brass)}
+.lvl a{position:relative;display:flex;align-items:center;gap:10px;padding-left:18px;text-decoration:none;font-size:12px;color:var(--soft);font-variant-numeric:tabular-nums;min-height:20px}
+.lvl a i{position:absolute;left:0;top:50%;margin-top:-4px;width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:8px solid var(--brass)}
+.lvl a i::after{content:"";position:absolute;left:-3px;top:-7px;border-left:3px solid transparent;border-right:3px solid transparent;border-top:5px solid var(--bg);transition:opacity .3s}
+.lvl a.on i::after{opacity:0}
+.lvl a b{font-weight:400;direction:rtl;opacity:0;translate:-6px 0;transition:opacity .3s,translate .3s;white-space:nowrap;color:var(--ink)}
+.lvl a.on,.lvl a:hover{color:var(--brass)}
+.lvl a.on b,.lvl a:hover b{opacity:1;translate:0 0}
+.lvl a:focus-visible{outline:2px solid var(--brass);outline-offset:4px}
+@media (min-width:1360px){.lvl{display:flex}}
+/* footer */
+.foot{border-top:1px solid var(--line);padding-block:40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;font-size:15px}
+.foot a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.foot div{display:flex;flex-wrap:wrap;gap:22px}
+
+/* project viewer */
+dialog{border:0;padding:0;width:100%;max-width:100%;height:100%;max-height:100%;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgb(0 0 0/.6)}
+.vh{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px max(5vw,18px)}
+.vh h3{font-size:clamp(26px,3vw,38px)}
+.vh small{color:var(--soft)}
+.vh button,.vn button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;cursor:pointer}
+.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(5vw,18px) 18px;height:calc(100% - 160px);scrollbar-width:thin}
+.strip{align-items:center;outline:none}
+.strip img{flex:none;height:100%;width:auto;max-width:88vw;object-fit:contain;scroll-snap-align:center}
+@media (max-width:700px){.strip{gap:10px}.strip img{height:auto;width:88vw;max-height:100%}}
+.vn{display:flex;justify-content:center;gap:12px;padding-bottom:16px}
+
+@media (max-width:1000px){.lead{grid-template-columns:1fr;align-items:start}.lead p{max-width:52ch}}
+@media (max-width:900px){
+  .steps{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px}
+  .brief{grid-template-columns:1fr}.wa{position:static}
+}
+@media (max-width:700px){
+  nav{display:none}.menu{display:inline-flex;align-items:center}
+  .lead,.quote{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr 1fr}
+  .pj.big{grid-column:span 2;grid-row:auto}.pj.big .ph{min-height:300px}
+  .pj .ph{min-height:180px}
+  .head{flex-direction:column;align-items:start}
+  .quote img{aspect-ratio:3/2}
+}
+@media (max-width:480px){
+  .grid{grid-template-columns:1fr}.pj.big{grid-column:auto}
+  .steps{grid-template-columns:1fr 1fr}
+  .row{grid-template-columns:1fr}
+  .dim span{font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){.plan .walls path{stroke-dashoffset:0!important}*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.frame .real,.pj .ph{clip-path:none}.rv,.steps li,.pj>div:last-child{opacity:1;transform:none}.steps::before{transform:none}.steps li::after{scale:1}.pj .ph img{scale:1}}
+</style>
+</head>
+<body>
+
+<header id="hdr"><div class="prog" id="prog"></div><div class="wrap hd">
+  <a class="brand" href="#top"><b>שירה גולן</b><small>אדריכלות ועיצוב פנים</small></a>
+  <nav>
+    <a href="#projects">פרויקטים</a>
+    <a href="#process">תהליך עבודה</a>
+    <a href="#words">המלצות</a>
+    <a class="btn" href="#brief">מתחילים פרויקט</a>
+  </nav>
+  <button class="menu" id="mOpen" aria-expanded="false" aria-controls="sheet">תפריט</button>
+</div></header>
+
+<main id="top">
+<section class="wrap hero">
+  <div class="lead">
+    <h1 class="hl"><span class="ln"><span>בית שמתוכנן</span></span><span class="ln"><span>סביב מי שגר בו.</span></span></h1>
+    <div>
+      <p>אדריכלות ועיצוב פנים לדירות ובתים פרטיים. מהסקיצה הראשונה ועד הפריט האחרון במקום.</p>
+      <div class="cta"><a class="btn" href="#brief">ספרו לי על הבית</a><a class="btn ghost" href="#projects">לפרויקטים</a></div>
+    </div>
+  </div>
+  <div class="measure">
+    <div class="dim" aria-hidden="true"><i></i></div>
+    <div class="frame">
+      <img class="sk" src="m3-living-sketch.webp" alt="">
+      <img class="real" src="m3-living.jpg" alt="סלון בבית פרטי ברמת בית שמש: וילונות שקופים, ספרייה מעץ ומתכת וכורסאות בגוון אבן">
+      <button class="tag" id="heroP">בית פרטי ברמת בית שמש <span aria-hidden="true">←</span></button>
+    </div>
+  </div>
+</section>
+
+<section class="wrap band" id="sketch">
+  <div class="head rv">
+    <h2>מהסקיצה לבית</h2>
+    <p>גררו את הקו. כל פרויקט מתחיל בקווים על נייר, ונגמר במקום שגרים בו.</p>
+  </div>
+  <div class="cmp rv" id="cmp">
+    <img src="gz-kitchen.jpg" alt="מטבח שחור עם אי לבן בגבעת זאב, כפי שנבנה">
+    <img class="top" src="gz-kitchen-sketch.webp" alt="אותו מטבח כסקיצת קווים">
+    <span class="lb a">סקיצה</span><span class="lb b">בפועל</span>
+    <input dir="ltr" type="range" min="0" max="100" value="50" id="rng" aria-label="השוואה בין הסקיצה למטבח הגמור">
+    <div class="hand"><div class="knob">⟷</div></div>
+  </div>
+</section>
+
+<section class="wrap band" id="projects">
+  <div class="head rv">
+    <h2>פרויקטים נבחרים</h2>
+    <p>כל בית מתחיל מרשימת צרכים וחלומות, ונגמר בבית שמרגיש כאילו תמיד היה כך.</p>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="plaster band" id="process">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>איך זה עובד</h2>
+      <p>שישה שלבים, מחלל ריק ועד בית.</p>
+    </div>
+    <div class="route">
+      <div class="plan-wrap"><svg class="plan" id="plan" viewBox="0 0 600 460" role="img" aria-label="תכנית דירה שנבנית שלב אחר שלב">
+        <defs>
+          <pattern id="wood" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="14" height="14" fill="#E4D3B8"/><path d="M0 0V14M7 0V14" stroke="#CDB58E" stroke-width="1"/></pattern>
+          <pattern id="tile" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="#ECECEA"/><path d="M20 0V20H0" fill="none" stroke="#D2D0CB" stroke-width="1"/></pattern>
+          <pattern id="carpet" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#E7E1DA"/><circle cx="4" cy="4" r=".8" fill="#CFC6BB"/></pattern>
+        </defs>
+        <g class="L5 mat">
+          <rect x="44" y="44" width="282" height="352" fill="url(#wood)"/>
+          <rect x="334" y="44" width="222" height="182" fill="url(#tile)"/>
+          <rect x="334" y="234" width="102" height="162" fill="url(#carpet)"/>
+          <rect x="444" y="234" width="112" height="162" fill="url(#carpet)"/>
+        </g>
+        <g class="L2 bub">
+          <circle cx="170" cy="280" r="92"/><text x="170" y="285">סלון</text>
+          <circle cx="160" cy="120" r="62"/><text x="160" y="125">פינת אוכל</text>
+          <circle cx="445" cy="132" r="70"/><text x="445" y="137">מטבח</text>
+          <circle cx="385" cy="318" r="48"/><text x="385" y="323">ילדים</text>
+          <circle cx="500" cy="318" r="52"/><text x="500" y="323">הורים</text>
+        </g>
+        <g class="L4 grid"><path d="M100 40V400M180 40V400M260 40V400M390 40V400M480 40V400M40 110H560M40 180H560M40 300H560"/></g>
+        <g class="L3 furn">
+          <rect x="70" y="330" width="170" height="44" rx="8"/><rect x="250" y="250" width="44" height="110" rx="8"/>
+          <rect x="120" y="255" width="80" height="50" rx="25"/>
+          <circle cx="160" cy="120" r="36"/><circle cx="160" cy="72" r="9"/><circle cx="160" cy="168" r="9"/><circle cx="112" cy="120" r="9"/><circle cx="208" cy="120" r="9"/>
+          <rect x="400" y="110" width="110" height="46" rx="4"/><path d="M340 48H552V78H340z"/>
+          <rect x="352" y="290" width="56" height="86" rx="4"/><rect x="458" y="276" width="86" height="96" rx="4"/>
+        </g>
+        <g class="L4 tech">
+          <g class="pt"><circle cx="72" cy="60" r="5"/><circle cx="300" cy="60" r="5"/><circle cx="72" cy="380" r="5"/><circle cx="350" cy="210" r="5"/><circle cx="540" cy="210" r="5"/><circle cx="350" cy="380" r="5"/><circle cx="540" cy="380" r="5"/></g>
+          <g class="lt"><path d="M154 114l12 12M166 114l-12 12M424 126l12 12M436 126l-12 12M164 274l12 12M176 274l-12 12M374 314l12 12M386 314l-12 12M494 314l12 12M506 314l-12 12"/></g>
+        </g>
+        <g class="L1 walls">
+          <path pathLength="1" d="M40 40H560V400H40Z"/>
+          <path pathLength="1" d="M330 40V120M330 170V230H380M420 230H560M440 230V290M440 340V400M330 230V300M330 350V400"/>
+          <path class="win" pathLength="1" d="M120 36H240M410 36H520M564 270V360M36 200V300"/>
+        </g>
+        <g class="L1 dims">
+          <path d="M40 425H560M40 418V432M560 418V432M580 40V400M573 40H587M573 400H587"/>
+          <text x="300" y="448">12.40</text><text x="596" y="224" transform="rotate(-90 596 224)">8.60</text>
+        </g>
+        <g class="L6 done">
+          <rect x="320" y="150" width="250" height="210" rx="4" fill="var(--bg)"/>
+          <image href="m3-dining.jpg" x="328" y="158" width="234" height="156" preserveAspectRatio="xMidYMid slice"/>
+          <text x="445" y="342">בוצע בפועל ✓</text>
+        </g>
+      </svg><button class="replay" id="replay">להמשיך לרוץ ↺</button></div>
+      <ol class="rsteps" id="rsteps">
+        <li tabindex="0" role="button"><span>שלב 1</span><b>היכרות</b><p><i>פגישה בחלל עצמו, מדידה, תיאום ציפיות והבנה של מי גר בבית ואיך.</i></p></li>
+        <li tabindex="0" role="button"><span>שלב 2</span><b>פרוגרמה</b><p><i>רשימת צרכים וחלומות, קווים מנחים לסגנון ומסגרת תקציב.</i></p></li>
+        <li tabindex="0" role="button"><span>שלב 3</span><b>סקיצות</b><p><i>כמה חלופות לארגון החלל, ויחד בוחרים את הנכונה.</i></p></li>
+        <li tabindex="0" role="button"><span>שלב 4</span><b>תכניות עבודה</b><p><i>סט מלא לבעלי המקצוע: בינוי, חשמל ותאורה, אינסטלציה, מיזוג, נגרות ומטבח.</i></p></li>
+        <li tabindex="0" role="button"><span>שלב 5</span><b>חומרים וריהוט</b><p><i>בחירת חומרי גמר, גופי תאורה, ריהוט ואובייקטים.</i></p></li>
+        <li tabindex="0" role="button"><span>שלב 6</span><b>ליווי בביצוע</b><p><i>פיקוח צמוד בשטח, כדי שמה שתוכנן הוא מה שנבנה.</i></p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="wrap band" id="words">
+  <div class="quote rv">
+    <img src="m3-brass.jpg" alt="קיר פליז גיאומטרי ליד גרם מדרגות" loading="lazy">
+    <div>
+      <blockquote id="q"></blockquote>
+      <div class="qnav"><button id="qp" aria-label="ההמלצה הקודמת">→</button><button id="qn" aria-label="ההמלצה הבאה">←</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="plaster band" id="brief">
+  <div class="wrap brief">
+    <form id="f" novalidate>
+      <div class="head" style="display:block"><h2>ספרו לי על הבית</h2><p style="margin-top:10px">דקה אחת, ואחזור אליכם עם מחשבה ראשונה ולא עם מחירון.</p></div>
+      <fieldset><legend>מה הנכס?</legend><div class="chips" data-k="type"></div></fieldset>
+      <fieldset><legend>מה צריך?</legend><div class="chips" data-k="scope"></div></fieldset>
+      <fieldset><legend>איפה אתם בתהליך?</legend><div class="chips" data-k="stage"></div></fieldset>
+      <fieldset><legend>מתי מתחילים?</legend><div class="chips" data-k="when"></div></fieldset>
+      <fieldset class="row">
+        <label class="field">שם<input id="nm" autocomplete="name"></label>
+        <label class="field">עיר<input id="city" autocomplete="address-level2"></label>
+      </fieldset>
+      <label class="field">משהו שחשוב לכם שאדע (לא חובה)<textarea id="msg"></textarea></label>
+    </form>
+    <aside class="wa" id="wa" aria-label="ההודעה שתישלח בוואטסאפ">
+      <div class="lbl">ההודעה שלכם לשירה</div>
+      <div class="dots" id="dots"><i></i><i></i><i></i></div><div class="bub" id="bub"></div>
+      <a class="btn send" id="send" href="#" target="_blank" rel="noopener">שליחה בוואטסאפ</a>
+      <p class="note">או בטלפון 054-7212583</p>
+    </aside>
+  </div>
+</section>
+</main>
+
+<footer class="wrap foot">
+  <span>שירה גולן, אדריכלות ועיצוב פנים</span>
+  <div>
+    <a href="tel:+972547212583">054-7212583</a>
+    <a href="mailto:shira@sgarch.co.il">shira@sgarch.co.il</a>
+    <a href="https://www.instagram.com/shiragolan_interiordesigner/" target="_blank" rel="noopener">אינסטגרם</a>
+  </div>
+</footer>
+
+<nav class="lvl" id="lvl" aria-label="ניווט בעמוד">
+  <a href="#top"><i></i><span>±0.00</span><b>פתיחה</b></a>
+  <a href="#sketch"><i></i><span>+3.20</span><b>מהסקיצה לבית</b></a>
+  <a href="#projects"><i></i><span>+6.40</span><b>פרויקטים</b></a>
+  <a href="#process"><i></i><span>+9.60</span><b>תהליך עבודה</b></a>
+  <a href="#words"><i></i><span>+12.80</span><b>המלצות</b></a>
+  <a href="#brief"><i></i><span>+16.00</span><b>מתחילים פרויקט</b></a>
+</nav>
+<div class="sheet" id="sheet" role="dialog" aria-label="תפריט">
+  <button class="menu x" id="mClose" style="display:inline-flex">סגירה</button>
+  <nav><a href="#projects">פרויקטים</a><a href="#sketch">מהסקיצה לבית</a><a href="#process">תהליך עבודה</a><a href="#brief">מתחילים פרויקט</a></nav>
+  <small>054-7212583, shira@sgarch.co.il</small>
+</div>
+<div class="stick" id="stick"><a class="btn" id="send2" href="#" target="_blank" rel="noopener">שליחה בוואטסאפ</a></div>
+<div class="cur" id="cur" aria-hidden="true">לצפייה</div>
+<dialog id="dv" aria-labelledby="vt">
+  <div class="vh"><div><h3 id="vt"></h3><small id="vs"></small></div><button id="vx" aria-label="סגירה">✕</button></div>
+  <div class="strip" id="strip" tabindex="0"></div>
+  <div class="vn"><button id="vp" aria-label="התמונה הקודמת">→</button><button id="vnx" aria-label="התמונה הבאה">←</button></div>
+</dialog>
+
+<script>
+{
+const P=[
+ {t:"בית פרטי ברמת בית שמש",m:"שכונת מ3, תכנון ועיצוב מלא",c:"big",img:["m3-dining","m3-living","m3-kitchen","m3-brass","m3-bedroom","m3-sofa"],a:"סלון ופינת אוכל בבית פרטי"},
+ {t:"שדרוג דירת קבלן",m:"גבעת זאב",img:["gz-kitchen","gz-living"],a:"מטבח שחור עם אי לבן ומנורות כדוריות"},
+ {t:"דירת נופש",m:"ירושלים",img:["jlm-dining","jlm-living"],a:"פינת אוכל עם קיר טקסטורה ונברשת עגולה"},
+ {t:"פנטהאוז מעוצב",m:"בית שמש",img:["bs-penthouse"],a:"סלון עם חיפוי קיר מפוספס וספות אפורות"},
+ {t:"תכנון מטבח",m:"ירושלים",img:["jlm-kitchen"],a:"מטבח עם תאורה תלויה דקה וחזיתות עץ"},
+ {t:"דירה בבניין בוטיק",m:"רחביה, הדמיה בשלב תכנון",img:["rehavia"],a:"הדמיית מטבח עם שיש ועץ"}
+];
+const src=n=>`${n}.jpg`;
+const grid=document.getElementById('grid');
+grid.innerHTML=P.map((p,i)=>`<button class="pj ${p.c||''}" data-i="${i}"><div class="ph"><img src="${src(p.img[0])}" alt="${p.a}" loading="${i?'lazy':'eager'}"></div><div><h3>${p.t}</h3><small>${p.m}${p.img.length>1?`, ${p.img.length} תמונות`:''}</small></div></button>`).join('');
+
+const dv=document.getElementById('dv'),strip=document.getElementById('strip');
+grid.addEventListener('click',e=>{const b=e.target.closest('.pj');if(!b)return;const p=P[b.dataset.i];
+  document.getElementById('vt').textContent=p.t;document.getElementById('vs').textContent=p.m;
+  strip.innerHTML=p.img.map((n,k)=>`<img src="${src(n)}" alt="${p.a}, תמונה ${k+1}">`).join('');
+  dv.showModal();strip.scrollLeft=0;strip.focus();});
+document.getElementById('heroP').onclick=()=>grid.querySelector('.pj').click();
+const go=d=>{const w=strip.clientWidth*0.8;strip.scrollBy({left:-d*w,behavior:'smooth'})};
+document.getElementById('vx').onclick=()=>dv.close();
+document.getElementById('vnx').onclick=()=>go(1);
+document.getElementById('vp').onclick=()=>go(-1);
+dv.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(1);if(e.key==='ArrowRight')go(-1)});
+dv.addEventListener('click',e=>{if(e.target===dv)dv.close()});
+
+const Q=[
+ {q:"זו הגרסה הכי טובה של הבית, ניצול מקסימלי של המשאבים. הדירה מתאימה לצרכינו כמו כפפה ליד.",w:"ידידה ויוני ברזלאי, 5 חדרים, פתח תקווה"},
+ {q:"טונות של סבלנות, טונות של כישרון, טעם משובח ומדויק. כל היומיום המשפחתי שלנו השתבח בזכותך.",w:"משפחת שמעון, דירת קבלן, 4 חדרים"}
+];
+let qi=0;const qe=document.getElementById('q');
+const showQ=()=>{qe.innerHTML='';const t=document.createElement('p');t.style.margin=0;t.textContent=`״${Q[qi].q}״`;const f=document.createElement('footer');f.textContent=Q[qi].w;qe.append(t,f)};
+showQ();
+const swapQ=d=>{qe.style.opacity=0;qe.style.translate=`${d*24}px 0`;setTimeout(()=>{qi=(qi+(d>0?1:Q.length-1))%Q.length;showQ();qe.style.translate=`${-d*24}px 0`;requestAnimationFrame(()=>requestAnimationFrame(()=>{qe.style.opacity=1;qe.style.translate='0 0'}))},450)};
+document.getElementById('qn').onclick=()=>swapQ(-1);
+document.getElementById('qp').onclick=()=>swapQ(1);
+
+const O={type:["דירה","בית פרטי","דירת קבלן","מטבח בלבד","משרד או עסק"],
+ scope:["תכנון ועיצוב מלא","תכנון חלוקה","עיצוב והלבשה","ייעוץ חד־פעמי"],
+ stage:["עוד לפני רכישה","לפני קבלת מפתח","בית קיים לשיפוץ","בבנייה"],
+ when:["מיד","בחודשים הקרובים","רק בודקים"]};
+const L={type:"נכס",scope:"צריך",stage:"שלב",when:"מתי"};
+document.querySelectorAll('.chips').forEach(c=>{const k=c.dataset.k;
+ c.innerHTML=O[k].map((v,i)=>`<label><input type="radio" name="${k}" value="${v}" id="${k}${i}"><span>${v}</span></label>`).join('')});
+const f=document.getElementById('f'),bub=document.getElementById('bub'),send=document.getElementById('send');
+const val=id=>document.getElementById(id).value.trim();
+let picked=false,inBrief=false,waSeen=false;const stick=document.getElementById('stick');
+const stk=()=>stick.classList.toggle('on',picked&&inBrief&&!waSeen);
+new IntersectionObserver(es=>es.forEach(e=>{if(e.target.id==='brief')inBrief=e.isIntersecting;else waSeen=e.isIntersecting;stk()}),{threshold:0}).observe(document.getElementById('brief'));
+function upd(){
+  const fd=new FormData(f),g=k=>fd.get(k)||'',nm=val('nm'),ct=val('city');
+  const TY={"דירה":"דירה","בית פרטי":"בית פרטי","דירת קבלן":"דירת קבלן","מטבח בלבד":"מטבח","משרד או עסק":"משרד"};
+  const ST={"עוד לפני רכישה":"אנחנו עוד לפני רכישה","לפני קבלת מפתח":"אנחנו לפני קבלת מפתח","בית קיים לשיפוץ":"מדובר בבית קיים שצריך שיפוץ","בבנייה":"הבית כרגע בבנייה"};
+  const WH={"מיד":"רוצים להתחיל כמה שיותר מהר","בחודשים הקרובים":"מתכננים להתחיל בחודשים הקרובים","רק בודקים":"כרגע רק בודקים אפשרויות"};
+  let s=`היי שירה, ${nm?`כאן ${nm}${ct?` מ${ct}`:''}, `:''}הגעתי אלייך דרך האתר.`;
+  if(g('type')||g('scope')) s+=` אנחנו מחפשים ${g('scope')||'ליווי בתכנון ועיצוב'}${g('type')?` ל${TY[g('type')]}`:''}.`;
+  const st=ST[g('stage')],wh=WH[g('when')];
+  if(st&&wh) s+=` ${st}, ו${wh}.`; else if(st) s+=` ${st}.`; else if(wh) s+=` אנחנו ${wh}.`;
+  if(!nm&&ct) s+=` (מ${ct})`;
+  if(val('msg'))s+=`\n\n${val('msg')}`;
+  s+=`\n\nאשמח שנדבר.`;
+  bub.textContent=s;
+  send.href=document.getElementById('send2').href='https://wa.me/972547212583?text='+encodeURIComponent(s);
+  picked=[...fd.keys()].length>0;stk();
+}
+const dots=document.getElementById('dots');let tt;
+f.addEventListener('change',e=>{if(e.target.type!=='radio')return;bub.style.display='none';dots.classList.add('on');clearTimeout(tt);
+  tt=setTimeout(()=>{dots.classList.remove('on');bub.style.display='';bub.classList.remove('pop');void bub.offsetWidth;bub.classList.add('pop')},650)});
+new IntersectionObserver(es=>{waSeen=es[0].isIntersecting;stk()},{threshold:.3}).observe(document.getElementById('wa'));
+f.addEventListener('input',upd);f.addEventListener('submit',e=>e.preventDefault());upd();
+
+/* reveal on scroll */
+document.querySelectorAll('#steps li').forEach((li,i)=>li.style.setProperty('--i',i));
+grid.querySelectorAll('.pj').forEach((b,i)=>{b.style.transitionDelay='0s';b.querySelector('.ph').style.transitionDelay=(i%3)*0.12+'s'});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);if(e.target.id==='cmp')hint()}}),{threshold:.18,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.rv,.pj,#steps,#cmp').forEach(el=>io.observe(el));
+
+/* sketch vs built */
+const cmp=document.getElementById('cmp'),rng=document.getElementById('rng');
+const setP=v=>cmp.style.setProperty('--p',v+'%');
+rng.addEventListener('input',()=>setP(rng.value));setP(50);
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let hinted=false;
+function hint(){if(hinted||still)return;hinted=true;const t0=performance.now();
+  const f=t=>{const k=Math.min((t-t0)/2200,1),e=k<.5?2*k*k:1-((-2*k+2)**2)/2;const v=50+Math.sin(e*Math.PI*2)*-28;setP(v);rng.value=v;if(k<1)requestAnimationFrame(f);else{setP(50);rng.value=50}};
+  setTimeout(()=>requestAnimationFrame(f),500)}
+
+/* view cursor on projects */
+const cur=document.getElementById('cur');
+let cx=0,cy=0,tx=0,ty=0,raf=0;
+const loop=()=>{cx+=(tx-cx)*.18;cy+=(ty-cy)*.18;cur.style.transform=`translate(${cx}px,${cy}px)`;raf=(Math.abs(tx-cx)+Math.abs(ty-cy)>.3)?requestAnimationFrame(loop):0};
+grid.addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;cur.classList.toggle('on',!!e.target.closest('.pj .ph'));if(!raf)raf=requestAnimationFrame(loop)});
+grid.addEventListener('pointerleave',()=>cur.classList.remove('on'));
+
+/* route: plays in a loop while in view */
+const plan=document.getElementById('plan'),rol=document.getElementById('rsteps'),rli=[...rol.children],rp=document.getElementById('replay');
+const DUR=2600,HOLD=4000;let rcur=-1,tmr=0,vis=false,manual=false;
+const setStep=k=>{rcur=k;rli.forEach((li,i)=>{li.classList.toggle('on',i===k);li.setAttribute('aria-pressed',i===k)});for(let i=1;i<=6;i++)plan.classList.toggle('s'+i,i<=k+1)};
+const step=k=>{setStep(k);tmr=setTimeout(()=>{if(!vis||manual)return;k<rli.length-1?step(k+1):(setStep(-1),tmr=setTimeout(()=>vis&&!manual&&step(0),700))},k<rli.length-1?DUR:HOLD)};
+const play=()=>{clearTimeout(tmr);manual=false;rol.classList.remove('manual');rp.classList.remove('on');rol.style.setProperty('--dur',DUR+'ms');setStep(-1);tmr=setTimeout(()=>step(0),250)};
+const pick=i=>{clearTimeout(tmr);manual=true;rol.classList.add('manual');setStep(i);rp.classList.add('on')};
+rli.forEach((li,i)=>{li.onclick=()=>pick(i);li.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(i)}}});
+rp.onclick=play;
+if(still){rol.classList.add('manual');setStep(5)}
+else new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis&&!manual)play();else if(!vis){clearTimeout(tmr);manual=false}},{threshold:.35}).observe(plan);
+
+const hdr=document.getElementById('hdr');
+const lv=document.getElementById('lvl'),lvA=[...lv.querySelectorAll('a')],secs=lvA.map(a=>document.querySelector(a.getAttribute('href')));
+const navA=[...document.querySelectorAll('header nav a:not(.btn)')];
+const onS=()=>{const y=scrollY,max=document.documentElement.scrollHeight-innerHeight,pr=max>0?Math.min(y/max,1):0;
+  hdr.classList.toggle('s',y>10);document.documentElement.style.setProperty('--pr',pr);
+  let k=0;secs.forEach((el,i)=>{if(el&&el.getBoundingClientRect().top<innerHeight*.45)k=i});
+  lvA.forEach((a,i)=>a.classList.toggle('on',i===k));
+  const id=lvA[k].getAttribute('href');navA.forEach(a=>a.classList.toggle('cur-sec',a.getAttribute('href')===id));};
+const sh=document.getElementById('sheet'),mo=document.getElementById('mOpen');
+const setM=o=>{sh.classList.toggle('open',o);mo.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''};
+mo.onclick=()=>setM(true);document.getElementById('mClose').onclick=()=>setM(false);
+sh.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>setM(false)));
+addEventListener('keydown',e=>{if(e.key==='Escape')setM(false)});addEventListener('scroll',onS,{passive:true});onS();
+}
+</script>
+</body>
+</html>

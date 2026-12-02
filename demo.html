@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>עדכון האתר מוואטסאפ</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBFAF8;--plaster:#E9E3DB;--ink:#22201D;--soft:#6E675F;--line:#D6CEC3;--brass:#9A7642;--wa:#EFE7DE;--out:#D9FDD3}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--plaster);color:var(--ink);font:300 16px/1.6 "IBM Plex Sans Hebrew",system-ui,sans-serif}
+.wrap{max-width:1240px;margin-inline:auto;padding:clamp(24px,4vw,56px) max(4vw,16px)}
+h1{font-weight:200;font-size:clamp(30px,4vw,48px);line-height:1.1;margin:0 0 8px;letter-spacing:-.02em}
+.sub{color:var(--soft);margin:0 0 clamp(20px,3vw,36px);max-width:60ch}
+.stage{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+/* phone */
+.phone{background:#111;border-radius:44px;padding:12px;box-shadow:0 40px 80px -30px rgb(40 30 20/.45)}
+.scr{background:var(--wa);border-radius:34px;overflow:hidden;display:flex;flex-direction:column;height:min(720px,82vh)}
+.top{background:#F7F5F2;display:flex;align-items:center;gap:10px;padding:16px 16px 12px;border-bottom:1px solid var(--line)}
+.av{width:38px;height:38px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:15px}
+.top b{font-weight:500;display:block;font-size:15px}.top small{color:#1FAF5A;font-size:12px}
+.chat{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:8px;scroll-behavior:smooth}
+.m{max-width:84%;padding:8px 11px 6px;border-radius:12px;font-size:14.5px;line-height:1.5;box-shadow:0 1px 1px rgb(0 0 0/.08);animation:pop .35s cubic-bezier(.2,.8,.2,1.15) both;white-space:pre-wrap}
+.m.me{align-self:flex-end;background:var(--out);border-start-end-radius:4px}
+.m.bot{align-self:flex-start;background:#fff;border-start-start-radius:4px}
+.m .ph{display:grid;grid-template-columns:repeat(2,1fr);gap:3px;margin-bottom:6px;border-radius:8px;overflow:hidden}
+.m .ph img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.m .ph.one{grid-template-columns:1fr}.m .ph.one img{aspect-ratio:4/3}
+.m time{display:block;text-align:end;font-size:11px;color:#8a8a8a;margin-top:2px}
+.typing{align-self:flex-start;background:#fff;border-radius:12px;padding:12px 14px;display:flex;gap:4px}
+.typing i{width:6px;height:6px;border-radius:50%;background:#999;animation:bl 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bl{50%{opacity:.3;translate:0 -3px}}
+@keyframes pop{from{opacity:0;scale:.9}}
+.compose{background:#F7F5F2;border-top:1px solid var(--line);padding:10px}
+.compose p{margin:0 0 8px;font-size:12px;color:var(--soft)}
+.sug{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.sug button{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;min-height:40px;padding:0 14px;font:400 13.5px "IBM Plex Sans Hebrew";color:var(--ink);cursor:pointer;transition:.2s}
+.sug button:hover:not(:disabled){border-color:var(--brass)}
+.sug button:disabled{opacity:.35;cursor:default}
+.sug button.next{background:var(--ink);color:#fff;border-color:var(--ink)}
+/* site preview */
+.site{background:var(--bg);border-radius:18px;overflow:hidden;box-shadow:0 30px 60px -30px rgb(40 30 20/.3)}
+.bar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:13px;color:var(--soft)}
+.bar i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.bar span{margin-inline-start:10px;background:var(--plaster);border-radius:999px;padding:3px 14px;direction:ltr}
+.bar .live{margin-inline-start:auto;color:#1FAF5A;display:flex;align-items:center;gap:6px}
+.bar .live::before{content:"";width:7px;height:7px;border-radius:50%;background:#1FAF5A;animation:bl 1.6s infinite}
+.sp{padding:clamp(16px,2.5vw,30px)}
+.sp h2{font-weight:200;font-size:clamp(24px,2.6vw,34px);margin:0 0 18px;letter-spacing:-.02em}
+.g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.c{transition:opacity .5s,scale .5s,translate .5s}
+.c .im{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--plaster)}
+.c img{width:100%;height:100%;object-fit:cover;display:block}
+.c h3{font-weight:300;font-size:16px;margin:8px 0 0}
+.c small{color:var(--soft);font-size:12.5px}
+.c .new{position:absolute;top:8px;inset-inline-start:8px;background:var(--brass);color:#fff;font-size:12px;padding:2px 10px;border-radius:999px}
+.c.enter{animation:enter .8s cubic-bezier(.2,.7,.2,1) both}
+@keyframes enter{from{opacity:0;translate:0 20px;scale:.96}}
+.c.flash .im{outline:2px solid var(--brass);outline-offset:3px;transition:outline-color 1.5s}
+.c.gone{opacity:0;scale:.9}
+.note{margin-top:18px;font-size:13px;color:var(--soft)}
+.reset{background:none;border:0;color:var(--brass);font:400 14px "IBM Plex Sans Hebrew";cursor:pointer;min-height:44px;padding:0}
+@media (max-width:860px){.stage{grid-template-columns:1fr}.phone{max-width:400px;margin-inline:auto;width:100%}.g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>האתר מתעדכן מהוואטסאפ</h1>
+  <p class="sub">שולחים תמונות ושורה אחת, והפרויקט עולה לאתר. בלי מערכת ניהול, בלי סיסמאות. נסי: לחצי על ההודעות למטה בטלפון, לפי הסדר.</p>
+  <div class="stage">
+    <div class="phone"><div class="scr">
+      <div class="top"><div class="av">SG</div><div><b>האתר שלי</b><small>מחובר לאתר</small></div></div>
+      <div class="chat" id="chat" aria-live="polite"></div>
+      <div class="compose"><p>הודעות לדוגמה:</p><div class="sug" id="sug"></div></div>
+    </div></div>
+    <div>
+      <div class="site">
+        <div class="bar"><i></i><i></i><i></i><span>sgarch.co.il</span><em class="live" style="font-style:normal">מתעדכן בזמן אמת</em></div>
+        <div class="sp"><h2>פרויקטים נבחרים</h2><div class="g" id="g"></div></div>
+      </div>
+      <p class="note">זו הדגמה. הפרויקט "דירה בקטמון" הוא לדוגמה בלבד. <button class="reset" id="reset">להתחיל מחדש ↺</button></p>
+    </div>
+  </div>
+</div>
+<script>
+{
+const base0=[
+ {id:'m3',t:'בית פרטי ברמת בית שמש',m:'שכונת מ3',img:['m3-dining.jpg'],n:6},
+ {id:'gz',t:'שדרוג דירת קבלן',m:'גבעת זאב',img:['gz-kitchen.jpg'],n:2},
+ {id:'jlm',t:'דירת נופש',m:'ירושלים',img:['jlm-dining.jpg'],n:2},
+ {id:'bs',t:'פנטהאוז מעוצב',m:'בית שמש',img:['bs-penthouse.jpg'],n:1},
+ {id:'kit',t:'תכנון מטבח',m:'ירושלים',img:['jlm-kitchen.jpg'],n:1}
+];
+let P,step;
+const g=document.getElementById('g'),chat=document.getElementById('chat'),sug=document.getElementById('sug');
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const now=()=>new Date().toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'});
+function render(fx={}){
+  g.innerHTML=P.filter(p=>!p.hidden||fx.hide===p.id).map(p=>`<div class="c ${fx.enter===p.id?'enter':''} ${fx.flash===p.id?'flash':''}" data-id="${p.id}"><div class="im"><img src="${p.img[0]}" alt="">${p.isNew?'<span class="new">חדש</span>':''}</div><h3>${esc(p.t)}</h3><small>${esc(p.m)}${p.n>1?`, ${p.n} תמונות`:''}</small></div>`).join('');
+  if(fx.hide){const el=g.querySelector(`[data-id="${fx.hide}"]`);requestAnimationFrame(()=>el&&el.classList.add('gone'));setTimeout(()=>render(),550)}
+  if(fx.flash)setTimeout(()=>{const el=g.querySelector('.flash');el&&el.classList.remove('flash')},1600);
+}
+function msg(who,text,photos){
+  const d=document.createElement('div');d.className='m '+who;
+  d.innerHTML=(photos?`<div class="ph ${photos.length===1?'one':''}">${photos.map(s=>`<img src="${s}" alt="">`).join('')}</div>`:'')+`<span>${esc(text)}</span><time>${now()}${who==='me'?' ✓✓':''}</time>`;
+  chat.appendChild(d);chat.scrollTop=chat.scrollHeight;
+}
+function botSay(text,then){
+  const t=document.createElement('div');t.className='typing';t.innerHTML='<i></i><i></i><i></i>';chat.appendChild(t);chat.scrollTop=chat.scrollHeight;
+  setTimeout(()=>{t.remove();msg('bot',text);then&&then()},1100);
+}
+const K=()=>P.find(p=>p.id==='kat');
+const S=[
+ {l:'פרויקט חדש + 3 תמונות',me:'פרויקט חדש: דירה בקטמון, 4 חדרים',ph:['m3-bedroom.jpg','m3-kitchen.jpg','m3-sofa.jpg'],
+  bot:'מעולה! העליתי את "דירה בקטמון" עם 3 תמונות.\nהיא כבר באתר, ראשונה ברשימה ✓',
+  act:()=>{P.unshift({id:'kat',t:'דירה בקטמון',m:'ירושלים, 4 חדרים',img:['m3-bedroom.jpg','m3-kitchen.jpg','m3-sofa.jpg'],n:3,isNew:true});render({enter:'kat'})}},
+ {l:'עוד תמונה לקטמון',me:'עוד תמונה לקטמון',ph:['m3-brass.jpg'],
+  bot:'הוספתי לדירה בקטמון. עכשיו יש 4 תמונות ✓',act:()=>{const k=K();k.img.push('m3-brass.jpg');k.n=4;render({flash:'kat'})}},
+ {l:'לשנות שם',me:'תשני את השם ל"דירת גן בקטמון"',
+  bot:'עודכן: "דירת גן בקטמון" ✓',act:()=>{K().t='דירת גן בקטמון';render({flash:'kat'})}},
+ {l:'תמונת שער אחרת',me:'שימי את תמונת המטבח כתמונה הראשית',
+  bot:'החלפתי את התמונה הראשית ✓',act:()=>{const k=K();k.img=['m3-kitchen.jpg',...k.img.filter(s=>s!=='m3-kitchen.jpg')];render({flash:'kat'})}},
+ {l:'למחוק תמונה',me:'תמחקי את התמונה האחרונה',
+  bot:'מחקתי. נשארו 3 תמונות ✓\nאם התחרטת, כתבי "בטלי".',act:()=>{const k=K();k.img.pop();k.n=3;render({flash:'kat'})}},
+ {l:'להסתיר פרויקט',me:'תסתירי את הפנטהאוז בבית שמש',
+  bot:'הסתרתי אותו מהאתר. הוא שמור, ואפשר להחזיר מתי שתרצי ✓',act:()=>{const p=P.find(p=>p.id==='bs');p.hidden=true;render({hide:'bs'})}},
+ {l:'מה יש באתר?',me:'מה יש עכשיו באתר?',
+  bot:()=>'באתר כרגע:\n'+P.filter(p=>!p.hidden).map((p,i)=>`${i+1}. ${p.t} (${p.n} ${p.n>1?'תמונות':'תמונה'})`).join('\n'),act:()=>{}}
+];
+function drawSug(){
+  sug.innerHTML=S.map((s,i)=>`<button ${i<step?'disabled':''} class="${i===step?'next':''}" data-i="${i}">${s.l}</button>`).join('');
+  const nx=sug.querySelector('.next');nx&&nx.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});
+}
+let busy=false;
+sug.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled||busy)return;const i=+b.dataset.i;if(i!==step)return;
+  busy=true;const s=S[i];msg('me',s.me,s.ph);
+  setTimeout(()=>{s.act();botSay(typeof s.bot==='function'?s.bot():s.bot,()=>{busy=false;step++;drawSug()})},700)});
+function reset(){P=JSON.parse(JSON.stringify(base0));step=0;chat.innerHTML='';msg('bot','היי שירה 👋\nשלחי לי תמונות ושורה על הפרויקט, ואני אעלה אותו לאתר.');render();drawSug()}
+document.getElementById('reset').onclick=reset;
+reset();
+}
+</script>
+</body>
+</html>
