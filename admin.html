@@ -103,11 +103,15 @@ addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue='
 
 function loginView(msg=''){
   sbar.hidden=true;hdA.innerHTML='';
-  app.innerHTML=`<form class="card login" id="lf" novalidate><h1>כניסה</h1><p>נשלח אלייך קישור כניסה למייל. בלי סיסמה.</p>
+  app.innerHTML=`<form class="card login" id="lf" novalidate><h1>כניסה</h1><p>מייל וסיסמה. אם אין סיסמה, השאירי ריק ונשלח קישור כניסה למייל.</p>
     <label class="f">כתובת מייל<input id="em" type="email" autocomplete="email" inputmode="email" required></label>
-    <button class="btn" style="width:100%">שלחי לי קישור</button><div class="msg" id="lm">${esc(msg)}</div></form>`;
+    <label class="f">סיסמה<input id="pw" type="password" autocomplete="current-password"></label>
+    <button class="btn" style="width:100%">כניסה</button><div class="msg" id="lm">${esc(msg)}</div></form>`;
   document.getElementById('lf').onsubmit=async e=>{e.preventDefault();const em=document.getElementById('em').value.trim(),lm=document.getElementById('lm');
     if(!/^\S+@\S+\.\S+$/.test(em)){lm.className='msg err';lm.textContent='כתובת המייל לא תקינה';return}
+    const pw=document.getElementById('pw').value;
+    if(pw){lm.className='msg';lm.textContent='נכנסת…';const {error}=await sb.auth.signInWithPassword({email:em,password:pw});
+      if(error){lm.className='msg err';lm.textContent='המייל או הסיסמה לא נכונים'}else listView();return}
     lm.className='msg';lm.textContent='שולחת…';
     const {error}=await sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:location.origin+location.pathname}});
     if(error){lm.className='msg err';lm.textContent='לא הצלחנו לשלוח. נסי שוב בעוד דקה.'}else{lm.className='msg ok';lm.textContent='נשלח! פתחי את המייל ולחצי על הקישור.'}};
