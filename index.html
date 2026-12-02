@@ -11,6 +11,8 @@
 <meta property="og:image" content="https://yairbib.github.io/shira-golan/m3-living.jpg">
 <meta property="og:url" content="https://yairbib.github.io/shira-golan/">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="logo-icon.png">
+<link rel="apple-touch-icon" href="logo-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@200;300;400;500&display=swap" rel="stylesheet">
@@ -20,7 +22,7 @@
    PICTURE: her own interiors, large, each one measured by a brass dimension line like a drawing.
    COLOUR and TYPE: sheer white, warm plaster taupe from her walls, graphite, brass from her fittings. IBM Plex Sans Hebrew throughout: ExtraLight for display, Light for body.
    LAYOUT: headline then one wide measured photo; magazine grid of projects; plaster band for the process; brief form with live WhatsApp preview. */
-:root{color-scheme:light dark;
+:root{color-scheme:light;
 --bg:light-dark(#FBFAF8,#171614);--plaster:light-dark(#E9E3DB,#24211E);--ink:light-dark(#22201D,#EEE9E2);
 --soft:light-dark(#6E675F,#A69D92);--line:light-dark(#D6CEC3,#3A3530);--brass:light-dark(#9A7642,#C9A36A);--card:light-dark(#fff,#1E1C1A)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -42,6 +44,7 @@ header.hide{translate:0 -100%}
 header.s{border-color:var(--line)}
 .hd{display:flex;align-items:center;justify-content:space-between;gap:20px;height:72px}
 .brand{text-decoration:none;display:flex;flex-direction:column;line-height:1.1}
+.brand img{display:block;height:46px;width:auto}
 .brand b{font:300 22px "IBM Plex Sans Hebrew";letter-spacing:.02em}
 .brand small{font-size:13px;color:var(--soft)}
 nav{display:flex;align-items:center;gap:clamp(18px,2.6vw,36px);font-size:15px}
@@ -181,14 +184,19 @@ legend{font:400 18px "IBM Plex Sans Hebrew";margin-bottom:12px;padding:0}
 .stick.on a{transform:none}
 @media (max-width:1000px){.lead{grid-template-columns:1fr;align-items:start}.lead p{max-width:52ch}}
 @media (max-width:900px){.stick{display:block}}
-.sheet{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;flex-direction:column;padding:20px max(5vw,18px) 32px;clip-path:circle(0 at calc(100% - 60px) 36px);transition:clip-path .6s cubic-bezier(.7,0,.2,1);visibility:hidden}
-.sheet.open{clip-path:circle(150% at calc(100% - 60px) 36px);visibility:visible}
-.sheet .x{align-self:flex-end}
-.sheet nav{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:auto}
-.sheet nav a{font:200 44px/1.25 "IBM Plex Sans Hebrew";text-decoration:none;opacity:0;translate:0 20px;transition:opacity .5s,translate .5s}
+.sheet{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;flex-direction:column;padding:0 max(5vw,18px) calc(22px + env(safe-area-inset-bottom));clip-path:circle(0 at 52px 36px);transition:clip-path .55s cubic-bezier(.7,0,.2,1),visibility 0s .55s;visibility:hidden;overflow-y:auto}
+.sheet.open{clip-path:circle(150% at 52px 36px);visibility:visible;transition:clip-path .55s cubic-bezier(.7,0,.2,1)}
+.sheet .shd{display:flex;align-items:center;justify-content:space-between;height:72px;flex:none}
+.sheet nav{display:flex;flex-direction:column;align-items:stretch;gap:0;margin-top:18px;border-top:1px solid var(--line)}
+.sheet nav a::after{display:none}
+.sheet nav a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0;border-bottom:1px solid var(--line);font:300 26px/1.2 "IBM Plex Sans Hebrew";text-decoration:none;opacity:0;translate:0 14px;transition:opacity .45s,translate .45s}
+.sheet nav a i{font-style:normal;color:var(--brass);font-size:18px}
 .sheet.open nav a{opacity:1;translate:0 0}
-.sheet nav a:nth-child(2){transition-delay:.06s}.sheet nav a:nth-child(3){transition-delay:.12s}.sheet nav a:nth-child(4){transition-delay:.18s}
-.sheet small{margin-top:28px;color:var(--soft)}
+.sheet nav a:nth-child(1){transition-delay:.15s}.sheet nav a:nth-child(2){transition-delay:.2s}.sheet nav a:nth-child(3){transition-delay:.25s}.sheet nav a:nth-child(4){transition-delay:.3s}
+.sheet .sft{margin-top:auto;padding-top:28px;display:flex;flex-direction:column;gap:14px}
+.sheet .sft .btn{width:100%;justify-content:center;min-height:52px}
+.sheet .sft p{margin:0;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--soft)}
+.sheet .sft p a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
 /* route: plan builds with scroll */
 .route{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,5vw,72px);align-items:center}
 .plan-wrap{order:2;position:relative}
@@ -274,6 +282,7 @@ dialog::backdrop{background:rgb(0 0 0/.6)}
   .brief{grid-template-columns:1fr}.wa{position:static}
 }
 @media (max-width:700px){
+  .brand img{height:40px}
   nav{display:none}.menu{display:inline-flex;align-items:center}
   .lead,.quote{grid-template-columns:1fr}
   .grid{grid-template-columns:1fr 1fr}
@@ -294,7 +303,7 @@ dialog::backdrop{background:rgb(0 0 0/.6)}
 <body>
 
 <header id="hdr"><div class="prog" id="prog"></div><div class="wrap hd">
-  <a class="brand" href="#top"><b>שירה גולן</b><small>אדריכלות ועיצוב פנים</small></a>
+  <a class="brand" href="#top"><img src="logo-dark.png" alt="שירה גולן, אדריכלות ועיצוב פנים" width="203" height="46"></a>
   <nav>
     <a href="#projects">פרויקטים</a>
     <a href="#process">תהליך עבודה</a>
@@ -461,10 +470,10 @@ dialog::backdrop{background:rgb(0 0 0/.6)}
   <a href="#words"><i></i><span>+12.80</span><b>המלצות</b></a>
   <a href="#brief"><i></i><span>+16.00</span><b>מתחילים פרויקט</b></a>
 </nav>
-<div class="sheet" id="sheet" role="dialog" aria-label="תפריט">
-  <button class="menu x" id="mClose" style="display:inline-flex">סגירה</button>
-  <nav><a href="#projects">פרויקטים</a><a href="#sketch">מהסקיצה לבית</a><a href="#process">תהליך עבודה</a><a href="#brief">מתחילים פרויקט</a></nav>
-  <small>054-7212583, shira@sgarch.co.il</small>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="תפריט">
+  <div class="shd"><a class="brand" href="#top"><img src="logo-dark.png" alt="שירה גולן, אדריכלות ועיצוב פנים" width="203" height="46"></a><button class="menu x" id="mClose" style="display:inline-flex">סגירה</button></div>
+  <nav><a href="#projects">פרויקטים<i>←</i></a><a href="#sketch">מהסקיצה לבית<i>←</i></a><a href="#process">תהליך עבודה<i>←</i></a><a href="#words">המלצות<i>←</i></a></nav>
+  <div class="sft"><a class="btn" href="#brief">מתחילים פרויקט</a><p><a href="tel:+972547212583">054-7212583</a><a href="mailto:shira@sgarch.co.il">shira@sgarch.co.il</a></p></div>
 </div>
 <div class="stick" id="stick"><a class="btn" id="send2" href="#" target="_blank" rel="noopener">שליחה בוואטסאפ</a></div>
 <div class="cur" id="cur" aria-hidden="true">לצפייה</div>
@@ -474,9 +483,10 @@ dialog::backdrop{background:rgb(0 0 0/.6)}
   <div class="vn"><button id="vp" aria-label="התמונה הקודמת">→</button><button id="vnx" aria-label="התמונה הבאה">←</button></div>
 </dialog>
 
+<script src="config.js"></script>
 <script>
 {
-const P=[
+let P=[
  {t:"בית פרטי ברמת בית שמש",m:"שכונת מ3, תכנון ועיצוב מלא",c:"big",img:["m3-dining","m3-living","m3-kitchen","m3-brass","m3-bedroom","m3-sofa"],a:"סלון ופינת אוכל בבית פרטי"},
  {t:"שדרוג דירת קבלן",m:"גבעת זאב",img:["gz-kitchen","gz-living"],a:"מטבח שחור עם אי לבן ומנורות כדוריות"},
  {t:"דירת נופש",m:"ירושלים",img:["jlm-dining","jlm-living"],a:"פינת אוכל עם קיר טקסטורה ונברשת עגולה"},
@@ -484,14 +494,25 @@ const P=[
  {t:"תכנון מטבח",m:"ירושלים",img:["jlm-kitchen"],a:"מטבח עם תאורה תלויה דקה וחזיתות עץ"},
  {t:"דירה בבניין בוטיק",m:"רחביה, הדמיה בשלב תכנון",img:["rehavia"],a:"הדמיית מטבח עם שיש ועץ"}
 ];
-const src=n=>`${n}.jpg`;
+const src=n=>/[/.]/.test(n)?n:`${n}.jpg`;
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const grid=document.getElementById('grid');
-grid.innerHTML=P.map((p,i)=>`<button class="pj ${p.c||''}" data-i="${i}"><div class="ph"><img src="${src(p.img[0])}" alt="${p.a}" loading="${i?'lazy':'eager'}"></div><div><h3>${p.t}</h3><small>${p.m}${p.img.length>1?`, ${p.img.length} תמונות`:''}</small></div></button>`).join('');
+function renderGrid(){
+  grid.innerHTML=P.filter(p=>p.img.length).map((p,i)=>`<button class="pj ${p.c||''}" data-i="${P.indexOf(p)}"><div class="ph"><img src="${esc(src(p.img[0]))}" alt="${esc(p.a||p.t)}" loading="${i?'lazy':'eager'}"></div><div><h3>${esc(p.t)}</h3><small>${esc(p.m)}${p.img.length>1?`, ${p.img.length} תמונות`:''}</small></div></button>`).join('');
+  grid.querySelectorAll('.pj').forEach((b,i)=>{b.querySelector('.ph').style.transitionDelay=(i%3)*0.12+'s';if(window.__io)window.__io.observe(b)});
+}
+renderGrid();
+/* live projects from the database, if configured */
+(async()=>{const C=window.SITE_CFG;if(!C||!C.url||!C.key)return;
+  try{const r=await fetch(`${C.url}/rest/v1/projects?select=title,place,images,big,sort&hidden=eq.false&order=sort.asc`,{headers:{apikey:C.key,Authorization:'Bearer '+C.key}});
+    if(!r.ok)return;const rows=await r.json();if(!Array.isArray(rows)||!rows.length)return;
+    P=rows.map(x=>({t:x.title,m:x.place,c:x.big?'big':'',img:Array.isArray(x.images)?x.images:[],a:x.title}));renderGrid();
+  }catch(e){}})();
 
 const dv=document.getElementById('dv'),strip=document.getElementById('strip');
 grid.addEventListener('click',e=>{const b=e.target.closest('.pj');if(!b)return;const p=P[b.dataset.i];
   document.getElementById('vt').textContent=p.t;document.getElementById('vs').textContent=p.m;
-  strip.innerHTML=p.img.map((n,k)=>`<img src="${src(n)}" alt="${p.a}, תמונה ${k+1}">`).join('');
+  strip.innerHTML=p.img.map((n,k)=>`<img src="${esc(src(n))}" alt="${esc(p.a||p.t)}, תמונה ${k+1}">`).join('');
   dv.showModal();strip.scrollLeft=0;strip.focus();});
 document.getElementById('heroP').onclick=()=>grid.querySelector('.pj').click();
 const go=d=>{const w=strip.clientWidth*0.8;strip.scrollBy({left:-d*w,behavior:'smooth'})};
@@ -548,8 +569,7 @@ f.addEventListener('input',upd);f.addEventListener('submit',e=>e.preventDefault(
 
 /* reveal on scroll */
 document.querySelectorAll('#steps li').forEach((li,i)=>li.style.setProperty('--i',i));
-grid.querySelectorAll('.pj').forEach((b,i)=>{b.style.transitionDelay='0s';b.querySelector('.ph').style.transitionDelay=(i%3)*0.12+'s'});
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);if(e.target.id==='cmp')hint()}}),{threshold:.18,rootMargin:'0px 0px -6% 0px'});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);if(e.target.id==='cmp')hint()}}),{threshold:.18,rootMargin:'0px 0px -6% 0px'});window.__io=io;
 document.querySelectorAll('.rv,.pj,#steps,#cmp').forEach(el=>io.observe(el));
 
 /* sketch vs built */
@@ -592,7 +612,7 @@ const onS=()=>{const y=scrollY,max=document.documentElement.scrollHeight-innerHe
 const sh=document.getElementById('sheet'),mo=document.getElementById('mOpen');
 const setM=o=>{sh.classList.toggle('open',o);mo.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''};
 mo.onclick=()=>setM(true);document.getElementById('mClose').onclick=()=>setM(false);
-sh.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>setM(false)));
+sh.querySelectorAll('nav a,.sft .btn,.brand').forEach(a=>a.addEventListener('click',()=>setM(false)));
 addEventListener('keydown',e=>{if(e.key==='Escape')setM(false)});addEventListener('scroll',onS,{passive:true});onS();
 }
 </script>
