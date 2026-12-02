@@ -1,2 +1,2 @@
 // Supabase connection for live projects. The anon key is public by design (access is limited by database rules).
-window.SITE_CFG = { url: "", key: "" };
+window.SITE_CFG = { url: "https://kgchpriqtyoidcycfoto.supabase.co", key: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtnY2hwcmlxdHlvaWRjeWNmb3RvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyNDI3NjQsImV4cCI6MjExMTgxODc2NH0.4lR-rpX9vY8D0AWK2EdCrx_6OaLdePM1pRV3BXn2Leg" };
