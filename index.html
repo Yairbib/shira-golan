@@ -13,6 +13,11 @@
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://yairbib.github.io/shira-golan/">
 <meta name="twitter:card" content="summary_large_image">
+<script>/* language: ?lang= > saved choice > browser languages (Hebrew if listed) */
+(()=>{const q=new URLSearchParams(location.search).get('lang');let l=q==='en'||q==='he'?q:null;
+try{l=l||localStorage.getItem('lang')}catch(e){}
+l=l||((navigator.languages||[navigator.language]).some(x=>/^(he|iw)\b/i.test(x||''))?'he':'en');
+window.__lang=l;document.documentElement.lang=l;document.documentElement.dir=l==='en'?'ltr':'rtl'})();</script>
 <link rel="icon" href="logo-icon.png">
 <link rel="apple-touch-icon" href="logo-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -310,37 +315,55 @@ dialog::backdrop{background:rgb(0 0 0/.6)}
   .row{grid-template-columns:1fr}
   .dim span{font-size:12px}
 }
+/* language switch */
+.hr{display:flex;align-items:center;gap:clamp(12px,2vw,24px)}
+.lang{background:none;border:0;color:var(--soft);font:400 14px "IBM Plex Sans Hebrew";letter-spacing:.06em;min-height:44px;min-width:44px;padding:0 4px;cursor:pointer}
+.lang:hover{color:var(--brass)}
+/* English (LTR): mirror the few physical directions */
+[dir=ltr] .dim i,[dir=ltr] nav a:not(.btn)::after,[dir=ltr] .steps::before,[dir=ltr] .rsteps li::before,[dir=ltr] .prog,[dir=ltr] .dots2 i.on::after{transform-origin:left}
+[dir=ltr] .dim::before{right:auto;left:0}[dir=ltr] .dim::after{left:auto;right:0}
+[dir=ltr] .dim span{translate:-50% 0}
+[dir=ltr] .frame .real{clip-path:inset(0 100% 0 0)}
+[dir=ltr] .frame .real.done{clip-path:none}
+[dir=ltr] .sheet{clip-path:circle(0 at calc(100% - 52px) 36px)}
+[dir=ltr] .sheet.open{clip-path:circle(150% at calc(100% - 52px) 36px)}
+[dir=ltr] .bub,[dir=ltr] .dots{border-radius:14px 4px 14px 14px}
+[dir=ltr] .lvl a b{direction:ltr}
+@media (prefers-reduced-motion:reduce){[dir=ltr] .frame .real{clip-path:none}}
 @media (prefers-reduced-motion:reduce){.plan .walls path{stroke-dashoffset:0!important}*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.frame .real,.pj .ph{clip-path:none}.rv,.steps li,.pj>div:last-child{opacity:1;transform:none}.steps::before{transform:none}.steps li::after{scale:1}.pj .ph img{scale:1}}
 </style>
 </head>
 <body>
 
 <header id="hdr"><div class="prog" id="prog"></div><div class="wrap hd">
-  <a class="brand" href="#top"><img src="logo-dark.png" alt="שירה גולן, אדריכלות ועיצוב פנים" width="203" height="46"></a>
+  <a class="brand" href="#top"><img src="logo-dark.png" alt="שירה גולן, אדריכלות ועיצוב פנים" data-en-alt="Shira Golan, Architecture and Interior Design" width="203" height="46"></a>
+  <div class="hr">
   <nav>
-    <a href="#projects">פרויקטים</a>
-    <a href="#process">תהליך עבודה</a>
-    <a href="#words">המלצות</a>
-    <a class="btn" href="#brief">מתחילים פרויקט</a>
+    <a href="#projects" data-en="Projects">פרויקטים</a>
+    <a href="#process" data-en="Process">תהליך עבודה</a>
+    <a href="#words" data-en="Testimonials">המלצות</a>
+    <a class="btn" href="#brief" data-en="Start a project">מתחילים פרויקט</a>
   </nav>
-  <button class="menu" id="mOpen" aria-expanded="false" aria-controls="sheet">תפריט</button>
+  <button class="lang" id="lang"></button>
+  <button class="menu" id="mOpen" aria-expanded="false" aria-controls="sheet" data-en="Menu">תפריט</button>
+  </div>
 </div></header>
 
 <main id="top">
 <section class="wrap hero">
   <div class="lead">
-    <h1 class="hl"><span class="ln"><span>בית שמתוכנן</span></span><span class="ln"><span>סביב מי שגר בו.</span></span></h1>
+    <h1 class="hl"><span class="ln"><span data-en="A home designed">בית שמתוכנן</span></span><span class="ln"><span data-en="around the people who live in it.">סביב מי שגר בו.</span></span></h1>
     <div>
-      <p>אדריכלות ועיצוב פנים לדירות ובתים פרטיים. מהסקיצה הראשונה ועד הפריט האחרון במקום.</p>
-      <div class="cta"><a class="btn" href="#brief">ספרו לי על הבית</a><a class="btn ghost" href="#projects">לפרויקטים</a></div>
+      <p data-en="Architecture and interior design for apartments and private homes. From the first sketch to the last piece in place.">אדריכלות ועיצוב פנים לדירות ובתים פרטיים. מהסקיצה הראשונה ועד הפריט האחרון במקום.</p>
+      <div class="cta"><a class="btn" href="#brief" data-en="Tell me about your home">ספרו לי על הבית</a><a class="btn ghost" href="#projects" data-en="See projects">לפרויקטים</a></div>
     </div>
   </div>
   <div class="measure">
     <div class="dim" aria-hidden="true"><i></i></div>
     <div class="frame">
       <img class="sk" src="m3-living-sketch.webp" alt="">
-      <img class="real" src="m3-living.jpg" alt="סלון בבית פרטי ברמת בית שמש: וילונות שקופים, ספרייה מעץ ומתכת וכורסאות בגוון אבן">
-      <button class="tag" id="heroP"><span id="heroT">בית פרטי ברמת בית שמש</span> <span aria-hidden="true">←</span></button>
+      <img class="real" src="m3-living.jpg" alt="סלון בבית פרטי ברמת בית שמש: וילונות שקופים, ספרייה מעץ ומתכת וכורסאות בגוון אבן" data-en-alt="Living room in a private house in Ramat Beit Shemesh: sheer curtains, a wood and metal bookcase and stone-toned armchairs">
+      <button class="tag" id="heroP"><span id="heroT">בית פרטי ברמת בית שמש</span> <span aria-hidden="true" class="fw">←</span></button>
       <div class="dots2" id="dots2" aria-hidden="true"></div>
       <button class="ps" id="heroPs" aria-label="עצירת התמונות המתחלפות">❚❚</button>
     </div>
@@ -349,22 +372,22 @@ dialog::backdrop{background:rgb(0 0 0/.6)}
 
 <section class="wrap band" id="sketch">
   <div class="head rv">
-    <h2>מהסקיצה לבית</h2>
-    <p>גררו את הקו. כל פרויקט מתחיל בקווים על נייר, ונגמר במקום שגרים בו.</p>
+    <h2 data-en="From sketch to home">מהסקיצה לבית</h2>
+    <p data-en="Drag the line. Every project starts as lines on paper, and ends as a place people live in.">גררו את הקו. כל פרויקט מתחיל בקווים על נייר, ונגמר במקום שגרים בו.</p>
   </div>
   <div class="cmp rv" id="cmp">
-    <img src="gz-kitchen.jpg" alt="מטבח שחור עם אי לבן בגבעת זאב, כפי שנבנה">
-    <img class="top" src="gz-kitchen-sketch.webp" alt="אותו מטבח כסקיצת קווים">
-    <span class="lb a">סקיצה</span><span class="lb b">בפועל</span>
-    <input dir="ltr" type="range" min="0" max="100" value="50" id="rng" aria-label="השוואה בין הסקיצה למטבח הגמור">
+    <img src="gz-kitchen.jpg" alt="מטבח שחור עם אי לבן בגבעת זאב, כפי שנבנה" data-en-alt="Black kitchen with a white island in Givat Ze'ev, as built">
+    <img class="top" src="gz-kitchen-sketch.webp" alt="אותו מטבח כסקיצת קווים" data-en-alt="The same kitchen as a line sketch">
+    <span class="lb a" data-en="Sketch">סקיצה</span><span class="lb b" data-en="Built">בפועל</span>
+    <input dir="ltr" type="range" min="0" max="100" value="50" id="rng" aria-label="השוואה בין הסקיצה למטבח הגמור" data-en-label="Compare the sketch with the finished kitchen">
     <div class="hand"><div class="knob">⟷</div></div>
   </div>
 </section>
 
 <section class="wrap band" id="projects">
   <div class="head rv">
-    <h2>פרויקטים נבחרים</h2>
-    <p>כל בית מתחיל מרשימת צרכים וחלומות, ונגמר בבית שמרגיש כאילו תמיד היה כך.</p>
+    <h2 data-en="Selected projects">פרויקטים נבחרים</h2>
+    <p data-en="Every home starts with a list of needs and dreams, and ends as a home that feels like it was always this way.">כל בית מתחיל מרשימת צרכים וחלומות, ונגמר בבית שמרגיש כאילו תמיד היה כך.</p>
   </div>
   <div class="grid" id="grid"></div>
 </section>
@@ -372,11 +395,11 @@ dialog::backdrop{background:rgb(0 0 0/.6)}
 <section class="plaster band" id="process">
   <div class="wrap">
     <div class="head rv">
-      <h2>איך זה עובד</h2>
-      <p>שישה שלבים, מחלל ריק ועד בית.</p>
+      <h2 data-en="How it works">איך זה עובד</h2>
+      <p data-en="Six stages, from an empty space to a home.">שישה שלבים, מחלל ריק ועד בית.</p>
     </div>
     <div class="route">
-      <div class="plan-wrap"><svg class="plan" id="plan" viewBox="0 0 600 460" role="img" aria-label="תכנית דירה שנבנית שלב אחר שלב">
+      <div class="plan-wrap"><svg class="plan" id="plan" viewBox="0 0 600 460" role="img" aria-label="תכנית דירה שנבנית שלב אחר שלב" data-en-label="An apartment plan building up stage by stage">
         <defs>
           <pattern id="wood" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="14" height="14" fill="#E4D3B8"/><path d="M0 0V14M7 0V14" stroke="#CDB58E" stroke-width="1"/></pattern>
           <pattern id="tile" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="#ECECEA"/><path d="M20 0V20H0" fill="none" stroke="#D2D0CB" stroke-width="1"/></pattern>
@@ -389,11 +412,11 @@ dialog::backdrop{background:rgb(0 0 0/.6)}
           <rect x="444" y="234" width="112" height="162" fill="url(#carpet)"/>
         </g>
         <g class="L2 bub">
-          <circle cx="170" cy="280" r="92"/><text x="170" y="285">סלון</text>
-          <circle cx="160" cy="120" r="62"/><text x="160" y="125">פינת אוכל</text>
-          <circle cx="445" cy="132" r="70"/><text x="445" y="137">מטבח</text>
-          <circle cx="385" cy="318" r="48"/><text x="385" y="323">ילדים</text>
-          <circle cx="500" cy="318" r="52"/><text x="500" y="323">הורים</text>
+          <circle cx="170" cy="280" r="92"/><text x="170" y="285" data-en="Living">סלון</text>
+          <circle cx="160" cy="120" r="62"/><text x="160" y="125" data-en="Dining">פינת אוכל</text>
+          <circle cx="445" cy="132" r="70"/><text x="445" y="137" data-en="Kitchen">מטבח</text>
+          <circle cx="385" cy="318" r="48"/><text x="385" y="323" data-en="Kids">ילדים</text>
+          <circle cx="500" cy="318" r="52"/><text x="500" y="323" data-en="Parents">הורים</text>
         </g>
         <g class="L4 grid"><path d="M100 40V400M180 40V400M260 40V400M390 40V400M480 40V400M40 110H560M40 180H560M40 300H560"/></g>
         <g class="L3 furn">
@@ -419,16 +442,16 @@ dialog::backdrop{background:rgb(0 0 0/.6)}
         <g class="L6 done">
           <rect x="320" y="150" width="250" height="210" rx="4" fill="var(--bg)"/>
           <image href="m3-dining.jpg" x="328" y="158" width="234" height="156" preserveAspectRatio="xMidYMid slice"/>
-          <text x="445" y="342">בוצע בפועל ✓</text>
+          <text x="445" y="342" data-en="As built ✓">בוצע בפועל ✓</text>
         </g>
-      </svg><button class="replay" id="replay">להמשיך לרוץ ↺</button></div>
+      </svg><button class="replay" id="replay" data-en="Keep playing ↺">להמשיך לרוץ ↺</button></div>
       <ol class="rsteps" id="rsteps">
-        <li tabindex="0" role="button"><span>שלב 1</span><b>היכרות</b><p><i>פגישה בחלל עצמו, מדידה, תיאום ציפיות והבנה של מי גר בבית ואיך.</i></p></li>
-        <li tabindex="0" role="button"><span>שלב 2</span><b>פרוגרמה</b><p><i>רשימת צרכים וחלומות, קווים מנחים לסגנון ומסגרת תקציב.</i></p></li>
-        <li tabindex="0" role="button"><span>שלב 3</span><b>סקיצות</b><p><i>כמה חלופות לארגון החלל, ויחד בוחרים את הנכונה.</i></p></li>
-        <li tabindex="0" role="button"><span>שלב 4</span><b>תכניות עבודה</b><p><i>סט מלא לבעלי המקצוע: בינוי, חשמל ותאורה, אינסטלציה, מיזוג, נגרות ומטבח.</i></p></li>
-        <li tabindex="0" role="button"><span>שלב 5</span><b>חומרים וריהוט</b><p><i>בחירת חומרי גמר, גופי תאורה, ריהוט ואובייקטים.</i></p></li>
-        <li tabindex="0" role="button"><span>שלב 6</span><b>ליווי בביצוע</b><p><i>פיקוח צמוד בשטח, כדי שמה שתוכנן הוא מה שנבנה.</i></p></li>
+        <li tabindex="0" role="button"><span data-en="Stage 1">שלב 1</span><b data-en="Getting to know you">היכרות</b><p><i data-en="A meeting in the space itself: measuring, aligning expectations, and understanding who lives in the home and how.">פגישה בחלל עצמו, מדידה, תיאום ציפיות והבנה של מי גר בבית ואיך.</i></p></li>
+        <li tabindex="0" role="button"><span data-en="Stage 2">שלב 2</span><b data-en="Program">פרוגרמה</b><p><i data-en="A list of needs and dreams, style guidelines and a budget frame.">רשימת צרכים וחלומות, קווים מנחים לסגנון ומסגרת תקציב.</i></p></li>
+        <li tabindex="0" role="button"><span data-en="Stage 3">שלב 3</span><b data-en="Sketches">סקיצות</b><p><i data-en="Several ways to organize the space, and together we choose the right one.">כמה חלופות לארגון החלל, ויחד בוחרים את הנכונה.</i></p></li>
+        <li tabindex="0" role="button"><span data-en="Stage 4">שלב 4</span><b data-en="Working drawings">תכניות עבודה</b><p><i data-en="A full set for the trades: construction, electrical and lighting, plumbing, air conditioning, joinery and kitchen.">סט מלא לבעלי המקצוע: בינוי, חשמל ותאורה, אינסטלציה, מיזוג, נגרות ומטבח.</i></p></li>
+        <li tabindex="0" role="button"><span data-en="Stage 5">שלב 5</span><b data-en="Materials and furniture">חומרים וריהוט</b><p><i data-en="Choosing finishes, light fixtures, furniture and objects.">בחירת חומרי גמר, גופי תאורה, ריהוט ואובייקטים.</i></p></li>
+        <li tabindex="0" role="button"><span data-en="Stage 6">שלב 6</span><b data-en="On-site supervision">ליווי בביצוע</b><p><i data-en="Close supervision on site, so that what was designed is what gets built.">פיקוח צמוד בשטח, כדי שמה שתוכנן הוא מה שנבנה.</i></p></li>
       </ol>
     </div>
   </div>
@@ -436,10 +459,10 @@ dialog::backdrop{background:rgb(0 0 0/.6)}
 
 <section class="wrap band" id="words">
   <div class="quote rv">
-    <img src="m3-brass.jpg" alt="קיר פליז גיאומטרי ליד גרם מדרגות" loading="lazy">
+    <img src="m3-brass.jpg" alt="קיר פליז גיאומטרי ליד גרם מדרגות" data-en-alt="Geometric brass wall beside a staircase" loading="lazy">
     <div>
       <blockquote id="q"></blockquote>
-      <div class="qnav"><button id="qp" aria-label="ההמלצה הקודמת">→</button><button id="qn" aria-label="ההמלצה הבאה">←</button></div>
+      <div class="qnav"><button id="qp" aria-label="ההמלצה הקודמת" data-en-label="Previous testimonial" class="bk">→</button><button id="qn" aria-label="ההמלצה הבאה" data-en-label="Next testimonial" class="fw">←</button></div>
     </div>
   </div>
 </section>
@@ -447,86 +470,89 @@ dialog::backdrop{background:rgb(0 0 0/.6)}
 <section class="plaster band" id="brief">
   <div class="wrap brief">
     <form id="f" novalidate>
-      <div class="head" style="display:block"><h2>ספרו לי על הבית</h2><p style="margin-top:10px">דקה אחת, ואחזור אליכם עם מחשבה ראשונה ולא עם מחירון.</p></div>
-      <fieldset><legend>מה הנכס?</legend><div class="chips" data-k="type"></div></fieldset>
-      <fieldset><legend>מה צריך?</legend><div class="chips" data-k="scope"></div></fieldset>
-      <fieldset><legend>איפה אתם בתהליך?</legend><div class="chips" data-k="stage"></div></fieldset>
-      <fieldset><legend>מתי מתחילים?</legend><div class="chips" data-k="when"></div></fieldset>
+      <div class="head" style="display:block"><h2 data-en="Tell me about your home">ספרו לי על הבית</h2><p style="margin-top:10px" data-en="One minute, and I'll get back to you with a first thought, not a price list.">דקה אחת, ואחזור אליכם עם מחשבה ראשונה ולא עם מחירון.</p></div>
+      <fieldset><legend data-en="What's the property?">מה הנכס?</legend><div class="chips" data-k="type"></div></fieldset>
+      <fieldset><legend data-en="What do you need?">מה צריך?</legend><div class="chips" data-k="scope"></div></fieldset>
+      <fieldset><legend data-en="Where are you in the process?">איפה אתם בתהליך?</legend><div class="chips" data-k="stage"></div></fieldset>
+      <fieldset><legend data-en="When are you starting?">מתי מתחילים?</legend><div class="chips" data-k="when"></div></fieldset>
       <fieldset class="row">
-        <label class="field">שם<input id="nm" autocomplete="name"></label>
-        <label class="field">עיר<input id="city" autocomplete="address-level2"></label>
+        <label class="field"><span data-en="Name">שם</span><input id="nm" autocomplete="name"></label>
+        <label class="field"><span data-en="City">עיר</span><input id="city" autocomplete="address-level2"></label>
       </fieldset>
-      <label class="field">משהו שחשוב לכם שאדע (לא חובה)<textarea id="msg"></textarea></label>
+      <label class="field"><span data-en="Anything you'd like me to know (optional)">משהו שחשוב לכם שאדע (לא חובה)</span><textarea id="msg"></textarea></label>
     </form>
-    <aside class="wa" id="wa" aria-label="ההודעה שתישלח בוואטסאפ">
-      <div class="lbl">ההודעה שלכם לשירה</div>
+    <aside class="wa" id="wa" aria-label="ההודעה שתישלח בוואטסאפ" data-en-label="The message that will be sent on WhatsApp">
+      <div class="lbl" data-en="Your message to Shira">ההודעה שלכם לשירה</div>
       <div class="dots" id="dots"><i></i><i></i><i></i></div><div class="bub" id="bub"></div>
-      <a class="btn send" id="send" href="#" target="_blank" rel="noopener">שליחה בוואטסאפ</a>
-      <p class="note">או בטלפון 054-7212583</p>
+      <a class="btn send" id="send" href="#" target="_blank" rel="noopener" data-en="Send on WhatsApp">שליחה בוואטסאפ</a>
+      <p class="note" data-en="Or call +972-54-721-2583">או בטלפון 054-7212583</p>
     </aside>
   </div>
 </section>
 </main>
 
 <footer class="wrap foot">
-  <span>שירה גולן, אדריכלות ועיצוב פנים</span>
+  <span data-en="Shira Golan, Architecture and Interior Design">שירה גולן, אדריכלות ועיצוב פנים</span>
   <div>
-    <a href="tel:+972547212583">054-7212583</a>
+    <a href="tel:+972547212583" data-en="+972-54-721-2583">054-7212583</a>
     <a href="mailto:shira@sgarch.co.il">shira@sgarch.co.il</a>
-    <a href="https://www.instagram.com/shiragolan_interiordesigner/" target="_blank" rel="noopener">אינסטגרם</a>
+    <a href="https://www.instagram.com/shiragolan_interiordesigner/" target="_blank" rel="noopener" data-en="Instagram">אינסטגרם</a>
   </div>
 </footer>
 
-<nav class="lvl" id="lvl" aria-label="ניווט בעמוד">
-  <a href="#top"><i></i><span>±0.00</span><b>פתיחה</b></a>
-  <a href="#sketch"><i></i><span>+3.20</span><b>מהסקיצה לבית</b></a>
-  <a href="#projects"><i></i><span>+6.40</span><b>פרויקטים</b></a>
-  <a href="#process"><i></i><span>+9.60</span><b>תהליך עבודה</b></a>
-  <a href="#words"><i></i><span>+12.80</span><b>המלצות</b></a>
-  <a href="#brief"><i></i><span>+16.00</span><b>מתחילים פרויקט</b></a>
+<nav class="lvl" id="lvl" aria-label="ניווט בעמוד" data-en-label="Page navigation">
+  <a href="#top"><i></i><span>±0.00</span><b data-en="Opening">פתיחה</b></a>
+  <a href="#sketch"><i></i><span>+3.20</span><b data-en="From sketch to home">מהסקיצה לבית</b></a>
+  <a href="#projects"><i></i><span>+6.40</span><b data-en="Projects">פרויקטים</b></a>
+  <a href="#process"><i></i><span>+9.60</span><b data-en="Process">תהליך עבודה</b></a>
+  <a href="#words"><i></i><span>+12.80</span><b data-en="Testimonials">המלצות</b></a>
+  <a href="#brief"><i></i><span>+16.00</span><b data-en="Start a project">מתחילים פרויקט</b></a>
 </nav>
-<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="תפריט">
-  <div class="shd"><a class="brand" href="#top"><img src="logo-dark.png" alt="שירה גולן, אדריכלות ועיצוב פנים" width="203" height="46"></a><button class="menu x" id="mClose" style="display:inline-flex">סגירה</button></div>
-  <nav><a href="#projects">פרויקטים<i>←</i></a><a href="#sketch">מהסקיצה לבית<i>←</i></a><a href="#process">תהליך עבודה<i>←</i></a><a href="#words">המלצות<i>←</i></a></nav>
-  <div class="sft"><a class="btn" href="#brief">מתחילים פרויקט</a><p><a href="tel:+972547212583">054-7212583</a><a href="mailto:shira@sgarch.co.il">shira@sgarch.co.il</a></p></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="תפריט" data-en-label="Menu">
+  <div class="shd"><a class="brand" href="#top"><img src="logo-dark.png" alt="שירה גולן, אדריכלות ועיצוב פנים" data-en-alt="Shira Golan, Architecture and Interior Design" width="203" height="46"></a><button class="menu x" id="mClose" style="display:inline-flex" data-en="Close">סגירה</button></div>
+  <nav><a href="#projects"><span data-en="Projects">פרויקטים</span><i class="fw">←</i></a><a href="#sketch"><span data-en="From sketch to home">מהסקיצה לבית</span><i class="fw">←</i></a><a href="#process"><span data-en="Process">תהליך עבודה</span><i class="fw">←</i></a><a href="#words"><span data-en="Testimonials">המלצות</span><i class="fw">←</i></a></nav>
+  <div class="sft"><a class="btn" href="#brief" data-en="Start a project">מתחילים פרויקט</a><button class="lang" id="lang2" style="align-self:center"></button><p><a href="tel:+972547212583" data-en="+972-54-721-2583">054-7212583</a><a href="mailto:shira@sgarch.co.il">shira@sgarch.co.il</a></p></div>
 </div>
-<div class="stick" id="stick"><a class="btn" id="send2" href="#" target="_blank" rel="noopener">שליחה בוואטסאפ</a></div>
+<div class="stick" id="stick"><a class="btn" id="send2" href="#" target="_blank" rel="noopener" data-en="Send on WhatsApp">שליחה בוואטסאפ</a></div>
 <dialog id="dv" aria-labelledby="vt">
-  <div class="vh"><div><h3 id="vt"></h3><small id="vs"></small></div><button id="vx" aria-label="סגירה">✕</button></div>
+  <div class="vh"><div><h3 id="vt"></h3><small id="vs"></small></div><button id="vx" aria-label="סגירה" data-en-label="Close">✕</button></div>
   <div class="strip" id="strip" tabindex="0"></div>
-  <div class="vn"><button id="vp" aria-label="התמונה הקודמת">→</button><button id="vnx" aria-label="התמונה הבאה">←</button></div>
+  <div class="vn"><button id="vp" aria-label="התמונה הקודמת" data-en-label="Previous photo" class="bk">→</button><button id="vnx" aria-label="התמונה הבאה" data-en-label="Next photo" class="fw">←</button></div>
 </dialog>
 
 <script src="config.js?v=2"></script>
 <script>
 {
+let lang=window.__lang==='en'?'en':'he';const en=()=>lang==='en';
 let P=[
- {t:"בית פרטי ברמת בית שמש",m:"שכונת מ3, תכנון ועיצוב מלא",c:"big",img:["m3-dining","m3-living","m3-kitchen","m3-brass","m3-bedroom","m3-sofa"],a:"סלון ופינת אוכל בבית פרטי"},
- {t:"שדרוג דירת קבלן",m:"גבעת זאב",img:["gz-kitchen","gz-living"],a:"מטבח שחור עם אי לבן ומנורות כדוריות"},
- {t:"דירת נופש",m:"ירושלים",img:["jlm-dining","jlm-living"],a:"פינת אוכל עם קיר טקסטורה ונברשת עגולה"},
- {t:"פנטהאוז מעוצב",m:"בית שמש",img:["bs-penthouse"],a:"סלון עם חיפוי קיר מפוספס וספות אפורות"},
- {t:"תכנון מטבח",m:"ירושלים",img:["jlm-kitchen"],a:"מטבח עם תאורה תלויה דקה וחזיתות עץ"},
- {t:"דירה בבניין בוטיק",m:"רחביה, הדמיה בשלב תכנון",img:["rehavia"],a:"הדמיית מטבח עם שיש ועץ"}
+ {t:"בית פרטי ברמת בית שמש",m:"שכונת מ3, תכנון ועיצוב מלא",te:"Private house in Ramat Beit Shemesh",me:"M3 neighborhood, full planning and design",c:"big",img:["m3-dining","m3-living","m3-kitchen","m3-brass","m3-bedroom","m3-sofa"],a:"סלון ופינת אוכל בבית פרטי",ae:"Living and dining room in a private house"},
+ {t:"שדרוג דירת קבלן",m:"גבעת זאב",te:"New-build apartment upgrade",me:"Givat Ze'ev",img:["gz-kitchen","gz-living"],a:"מטבח שחור עם אי לבן ומנורות כדוריות",ae:"Black kitchen with a white island and globe pendants"},
+ {t:"דירת נופש",m:"ירושלים",te:"Holiday apartment",me:"Jerusalem",img:["jlm-dining","jlm-living"],a:"פינת אוכל עם קיר טקסטורה ונברשת עגולה",ae:"Dining area with a textured wall and a round chandelier"},
+ {t:"פנטהאוז מעוצב",m:"בית שמש",te:"Designed penthouse",me:"Beit Shemesh",img:["bs-penthouse"],a:"סלון עם חיפוי קיר מפוספס וספות אפורות",ae:"Living room with a ribbed wall and grey sofas"},
+ {t:"תכנון מטבח",m:"ירושלים",te:"Kitchen design",me:"Jerusalem",img:["jlm-kitchen"],a:"מטבח עם תאורה תלויה דקה וחזיתות עץ",ae:"Kitchen with slim pendant lights and wood fronts"},
+ {t:"דירה בבניין בוטיק",m:"רחביה, הדמיה בשלב תכנון",te:"Apartment in a boutique building",me:"Rehavia, rendering at planning stage",img:["rehavia"],a:"הדמיית מטבח עם שיש ועץ",ae:"Kitchen rendering with marble and wood"}
 ];
+/* English falls back to Hebrew when a project has no English yet */
+const tt=p=>(en()&&p.te)||p.t||'',mm=p=>(en()&&p.te)?(p.me||''):(p.m||''),alt=p=>(en()?(p.ae||p.te):p.a)||tt(p);
 const src=n=>/[/.]/.test(n)?n:`${n}.jpg`;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const grid=document.getElementById('grid');
 function renderGrid(){
-  grid.innerHTML=P.filter(p=>p.img.length).map((p,i)=>`<button class="pj ${p.c||''}" data-i="${P.indexOf(p)}"><div class="ph"><img src="${esc(src(p.img[0]))}" alt="${esc(p.a||p.t)}" loading="${i?'lazy':'eager'}"></div><div><h3>${esc(p.t)}</h3><small>${esc(p.m)}${p.img.length>1?`, ${p.img.length} תמונות`:''}</small></div></button>`).join('');
+  grid.innerHTML=P.filter(p=>p.img.length).map((p,i)=>`<button class="pj ${p.c||''}" data-i="${P.indexOf(p)}"><div class="ph"><img src="${esc(src(p.img[0]))}" alt="${esc(alt(p))}" loading="${i?'lazy':'eager'}"></div><div><h3>${esc(tt(p))}</h3><small>${esc(mm(p))}${p.img.length>1?(en()?`, ${p.img.length} photos`:`, ${p.img.length} תמונות`):''}</small></div></button>`).join('');
   grid.querySelectorAll('.pj').forEach((b,i)=>{b.querySelector('.ph').style.transitionDelay=(i%3)*0.12+'s';if(window.__io)window.__io.observe(b)});
 }
 renderGrid();
-/* live projects from the database, if configured */
+/* live projects from the database, if configured (select=* so it works before and after the English columns exist) */
 (async()=>{const C=window.SITE_CFG;if(!C||!C.url||!C.key)return;
-  try{const r=await fetch(`${C.url}/rest/v1/projects?select=title,place,images,big,sort&hidden=eq.false&order=sort.asc`,{headers:{apikey:C.key,Authorization:'Bearer '+C.key}});
+  try{const r=await fetch(`${C.url}/rest/v1/projects?select=*&hidden=eq.false&order=sort.asc`,{headers:{apikey:C.key,Authorization:'Bearer '+C.key}});
     if(!r.ok)return;const rows=await r.json();if(!Array.isArray(rows)||!rows.length)return;
-    P=rows.map(x=>({t:x.title,m:x.place,c:x.big?'big':'',img:Array.isArray(x.images)?x.images:[],a:x.title}));renderGrid();if(window.__bs)window.__bs();
+    P=rows.map(x=>({t:x.title,m:x.place,te:x.title_en||'',me:x.place_en||'',c:x.big?'big':'',img:Array.isArray(x.images)?x.images:[]}));renderGrid();if(window.__bs)window.__bs();
   }catch(e){}})();
 
 const dv=document.getElementById('dv'),strip=document.getElementById('strip');
 grid.addEventListener('click',e=>{const b=e.target.closest('.pj');if(!b)return;const p=P[b.dataset.i];
-  document.getElementById('vt').textContent=p.t;document.getElementById('vs').textContent=p.m;
-  strip.innerHTML=p.img.map((n,k)=>`<img src="${esc(src(n))}" alt="${esc(p.a||p.t)}, תמונה ${k+1}">`).join('');
+  document.getElementById('vt').textContent=tt(p);document.getElementById('vs').textContent=mm(p);
+  strip.innerHTML=p.img.map((n,k)=>`<img src="${esc(src(n))}" alt="${esc(alt(p))}, ${en()?'photo':'תמונה'} ${k+1}">`).join('');
   dv.showModal();strip.scrollLeft=0;strip.focus();});
 /* hero: newest projects crossfade slowly after the sketch intro */
 const frame=document.querySelector('.frame'),heroT=document.getElementById('heroT'),dots2=document.getElementById('dots2'),psB=document.getElementById('heroPs');
@@ -535,71 +561,109 @@ let slides=[],si=0,st=0,paused=calm,started=false;
 function buildSlides(){
   frame.querySelectorAll('.sl.extra').forEach(x=>x.remove());
   const real=frame.querySelector('.real');real.classList.add('sl');
-  slides=[{el:real,i:0,t:P[0]?.t||''}];
+  slides=[{el:real,i:0}];
   P.slice(0,5).forEach((p,i)=>{const u=p.img[0];if(!u)return;if(i===0&&/m3-living/.test(real.src)&&p.img.some(x=>/m3-living/.test(x)))return;
-    const im=document.createElement('img');im.className='sl extra';im.alt=p.a||p.t;im.loading='lazy';im.src=src(u);frame.insertBefore(im,frame.querySelector('.tag'));slides.push({el:im,i,t:p.t})});
+    const im=document.createElement('img');im.className='sl extra';im.alt=alt(p);im.loading='lazy';im.src=src(u);frame.insertBefore(im,frame.querySelector('.tag'));slides.push({el:im,i})});
   dots2.innerHTML=slides.map(()=>'<i></i>').join('');dots2.style.setProperty('--sd',SD+'ms');
   if(si>=slides.length)si=0;show(si,true);
 }
-function show(k,silent){const prev=slides[si]?.el;slides.forEach((x,j)=>{x.el.classList.remove('was');x.el.classList.toggle('on',j===k)});if(!silent&&prev&&prev!==slides[k].el){prev.classList.add('was');setTimeout(()=>prev.classList.remove('was'),1900)}si=k;heroT.textContent=slides[k].t;
+const heroTitle=()=>{heroT.textContent=P[slides[si]?.i??0]?tt(P[slides[si]?.i??0]):''};
+function show(k,silent){const prev=slides[si]?.el;slides.forEach((x,j)=>{x.el.classList.remove('was');x.el.classList.toggle('on',j===k)});if(!silent&&prev&&prev!==slides[k].el){prev.classList.add('was');setTimeout(()=>prev.classList.remove('was'),1900)}si=k;heroTitle();
   [...dots2.children].forEach((d,j)=>{d.classList.remove('on');if(j===k){void d.offsetWidth;d.classList.add('on')}})}
 function tick(){clearTimeout(st);if(paused||slides.length<2)return;st=setTimeout(()=>{show((si+1)%slides.length);tick()},SD)}
-psB.onclick=()=>{paused=!paused;frame.classList.toggle('paused',paused);psB.textContent=paused?'▶':'❚❚';psB.setAttribute('aria-label',paused?'הפעלת התמונות המתחלפות':'עצירת התמונות המתחלפות');if(!paused){show((si+1)%slides.length);tick()}else clearTimeout(st)};
-if(calm){psB.textContent='▶';frame.classList.add('paused')}
+const psLabel=()=>{psB.textContent=paused?'▶':'❚❚';psB.setAttribute('aria-label',en()?(paused?'Play the slideshow':'Pause the slideshow'):(paused?'הפעלת התמונות המתחלפות':'עצירת התמונות המתחלפות'))};
+psB.onclick=()=>{paused=!paused;frame.classList.toggle('paused',paused);psLabel();if(!paused){show((si+1)%slides.length);tick()}else clearTimeout(st)};
+if(calm){frame.classList.add('paused')}psLabel();
 document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(st);else tick()});
 document.getElementById('heroP').onclick=()=>{const b=grid.querySelector(`.pj[data-i="${slides[si]?.i??0}"]`)||grid.querySelector('.pj');b&&b.click()};
 window.__bs=()=>{buildSlides();if(started)tick()};buildSlides();setTimeout(()=>{started=true;frame.querySelector('.real').classList.add('done');tick()},calm?0:3200);
-const go=d=>{const w=strip.clientWidth*0.8;strip.scrollBy({left:-d*w,behavior:'smooth'})};
+/* "forward" is leftwards in Hebrew, rightwards in English */
+const fwd=()=>en()?1:-1;
+const go=d=>{const w=strip.clientWidth*0.8;strip.scrollBy({left:d*w*fwd(),behavior:'smooth'})};
 document.getElementById('vx').onclick=()=>dv.close();
 document.getElementById('vnx').onclick=()=>go(1);
 document.getElementById('vp').onclick=()=>go(-1);
-dv.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(1);if(e.key==='ArrowRight')go(-1)});
+dv.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(-fwd());if(e.key==='ArrowRight')go(fwd())});
 dv.addEventListener('click',e=>{if(e.target===dv)dv.close()});
 
 const Q=[
- {q:"זו הגרסה הכי טובה של הבית, ניצול מקסימלי של המשאבים. הדירה מתאימה לצרכינו כמו כפפה ליד.",w:"ידידה ויוני ברזלאי, 5 חדרים, פתח תקווה"},
- {q:"טונות של סבלנות, טונות של כישרון, טעם משובח ומדויק. כל היומיום המשפחתי שלנו השתבח בזכותך.",w:"משפחת שמעון, דירת קבלן, 4 חדרים"}
+ {q:"זו הגרסה הכי טובה של הבית, ניצול מקסימלי של המשאבים. הדירה מתאימה לצרכינו כמו כפפה ליד.",w:"ידידה ויוני ברזלאי, 5 חדרים, פתח תקווה",
+  qe:"This is the best version of our home, making the most of every resource. The apartment fits our needs like a glove.",we:"Yedida and Yoni Barzilai, 5-room apartment, Petah Tikva"},
+ {q:"טונות של סבלנות, טונות של כישרון, טעם משובח ומדויק. כל היומיום המשפחתי שלנו השתבח בזכותך.",w:"משפחת שמעון, דירת קבלן, 4 חדרים",
+  qe:"Tons of patience, tons of talent, and refined, precise taste. Our whole family's everyday life is better thanks to you.",we:"The Shimon family, new-build 4-room apartment"}
 ];
 let qi=0;const qe=document.getElementById('q');
-const showQ=()=>{qe.innerHTML='';const t=document.createElement('p');t.style.margin=0;t.textContent=`״${Q[qi].q}״`;const f=document.createElement('footer');f.textContent=Q[qi].w;qe.append(t,f)};
+const showQ=()=>{qe.innerHTML='';const x=Q[qi],t=document.createElement('p');t.style.margin=0;t.textContent=en()?`“${x.qe}”`:`״${x.q}״`;const f=document.createElement('footer');f.textContent=en()?x.we:x.w;qe.append(t,f)};
 showQ();
-const swapQ=d=>{qe.style.opacity=0;qe.style.translate=`${d*24}px 0`;setTimeout(()=>{qi=(qi+(d>0?1:Q.length-1))%Q.length;showQ();qe.style.translate=`${-d*24}px 0`;requestAnimationFrame(()=>requestAnimationFrame(()=>{qe.style.opacity=1;qe.style.translate='0 0'}))},450)};
-document.getElementById('qn').onclick=()=>swapQ(-1);
-document.getElementById('qp').onclick=()=>swapQ(1);
+const swapQ=d=>{const px=d*24*fwd();qe.style.opacity=0;qe.style.translate=`${px}px 0`;setTimeout(()=>{qi=(qi+(d>0?1:Q.length-1))%Q.length;showQ();qe.style.translate=`${-px}px 0`;requestAnimationFrame(()=>requestAnimationFrame(()=>{qe.style.opacity=1;qe.style.translate='0 0'}))},450)};
+document.getElementById('qn').onclick=()=>swapQ(1);
+document.getElementById('qp').onclick=()=>swapQ(-1);
 
-const O={type:["דירה","בית פרטי","דירת קבלן","מטבח בלבד","משרד או עסק"],
- scope:["תכנון ועיצוב מלא","תכנון חלוקה","עיצוב והלבשה","ייעוץ חד־פעמי"],
- stage:["עוד לפני רכישה","לפני קבלת מפתח","בית קיים לשיפוץ","בבנייה"],
- when:["מיד","בחודשים הקרובים","רק בודקים"]};
-const L={type:"נכס",scope:"צריך",stage:"שלב",when:"מתי"};
-document.querySelectorAll('.chips').forEach(c=>{const k=c.dataset.k;
- c.innerHTML=O[k].map((v,i)=>`<label><input type="radio" name="${k}" value="${v}" id="${k}${i}"><span>${v}</span></label>`).join('')});
+/* brief: options are [Hebrew, English, Hebrew phrase, English phrase]; radio value = index, so a choice survives a language switch */
+const O={
+ type:[["דירה","Apartment","דירה","an apartment"],["בית פרטי","Private house","בית פרטי","a private house"],["דירת קבלן","New-build apartment","דירת קבלן","a new-build apartment"],["מטבח בלבד","Kitchen only","מטבח","a kitchen"],["משרד או עסק","Office or business","משרד","an office"]],
+ scope:[["תכנון ועיצוב מלא","Full planning and design","תכנון ועיצוב מלא","full planning and design"],["תכנון חלוקה","Space planning","תכנון חלוקה","space planning"],["עיצוב והלבשה","Styling and furnishing","עיצוב והלבשה","styling and furnishing"],["ייעוץ חד־פעמי","One-time consultation","ייעוץ חד־פעמי","a one-time consultation"]],
+ stage:[["עוד לפני רכישה","Before buying","אנחנו עוד לפני רכישה","We haven't bought yet"],["לפני קבלת מפתח","Before getting the keys","אנחנו לפני קבלת מפתח","We're about to get the keys"],["בית קיים לשיפוץ","Existing home to renovate","מדובר בבית קיים שצריך שיפוץ","It's an existing home that needs renovating"],["בבנייה","Under construction","הבית כרגע בבנייה","The home is under construction"]],
+ when:[["מיד","Right away","רוצים להתחיל כמה שיותר מהר","we'd like to start as soon as possible"],["בחודשים הקרובים","In the coming months","מתכננים להתחיל בחודשים הקרובים","we're planning to start in the coming months"],["רק בודקים","Just exploring","כרגע רק בודקים אפשרויות","for now we're just exploring"]]};
 const f=document.getElementById('f'),bub=document.getElementById('bub'),send=document.getElementById('send');
+function renderChips(){const fd=new FormData(f);
+  document.querySelectorAll('.chips').forEach(c=>{const k=c.dataset.k,cur=fd.get(k);
+    c.innerHTML=O[k].map((v,i)=>`<label><input type="radio" name="${k}" value="${i}" id="${k}${i}"${cur===String(i)?' checked':''}><span>${esc(v[en()?1:0])}</span></label>`).join('')})}
+renderChips();
 const val=id=>document.getElementById(id).value.trim();
 let picked=false,inBrief=false,waSeen=false;const stick=document.getElementById('stick');
 const stk=()=>stick.classList.toggle('on',picked&&inBrief&&!waSeen);
 new IntersectionObserver(es=>es.forEach(e=>{if(e.target.id==='brief')inBrief=e.isIntersecting;else waSeen=e.isIntersecting;stk()}),{threshold:0}).observe(document.getElementById('brief'));
 function upd(){
-  const fd=new FormData(f),g=k=>fd.get(k)||'',nm=val('nm'),ct=val('city');
-  const TY={"דירה":"דירה","בית פרטי":"בית פרטי","דירת קבלן":"דירת קבלן","מטבח בלבד":"מטבח","משרד או עסק":"משרד"};
-  const ST={"עוד לפני רכישה":"אנחנו עוד לפני רכישה","לפני קבלת מפתח":"אנחנו לפני קבלת מפתח","בית קיים לשיפוץ":"מדובר בבית קיים שצריך שיפוץ","בבנייה":"הבית כרגע בבנייה"};
-  const WH={"מיד":"רוצים להתחיל כמה שיותר מהר","בחודשים הקרובים":"מתכננים להתחיל בחודשים הקרובים","רק בודקים":"כרגע רק בודקים אפשרויות"};
-  let s=`היי שירה, ${nm?`כאן ${nm}${ct?` מ${ct}`:''}, `:''}הגעתי אלייך דרך האתר.`;
-  if(g('type')||g('scope')) s+=` אנחנו מחפשים ${g('scope')||'ליווי בתכנון ועיצוב'}${g('type')?` ל${TY[g('type')]}`:''}.`;
-  const st=ST[g('stage')],wh=WH[g('when')];
-  if(st&&wh) s+=` ${st}, ו${wh}.`; else if(st) s+=` ${st}.`; else if(wh) s+=` אנחנו ${wh}.`;
-  if(!nm&&ct) s+=` (מ${ct})`;
-  if(val('msg'))s+=`\n\n${val('msg')}`;
-  s+=`\n\nאשמח שנדבר.`;
+  const fd=new FormData(f),nm=val('nm'),ct=val('city');
+  const g=(k,j)=>{const v=fd.get(k);return v===null?'':O[k][+v][j]};
+  let s;
+  if(en()){
+    s=`Hi Shira, ${nm?`this is ${nm}${ct?` from ${ct}`:''}. `:''}I found you through your website.`;
+    if(g('type',3)||g('scope',3)) s+=` We're looking for ${g('scope',3)||'help with planning and design'}${g('type',3)?` for ${g('type',3)}`:''}.`;
+    const st=g('stage',3),wh=g('when',3);
+    if(st&&wh) s+=` ${st}, and ${wh}.`; else if(st) s+=` ${st}.`; else if(wh) s+=` ${wh[0].toUpperCase()+wh.slice(1)}.`;
+    if(!nm&&ct) s+=` (I'm in ${ct}.)`;
+    if(val('msg'))s+=`\n\n${val('msg')}`;
+    s+=`\n\nLooking forward to talking.`;
+  }else{
+    s=`היי שירה, ${nm?`כאן ${nm}${ct?` מ${ct}`:''}, `:''}הגעתי אלייך דרך האתר.`;
+    if(g('type',2)||g('scope',2)) s+=` אנחנו מחפשים ${g('scope',2)||'ליווי בתכנון ועיצוב'}${g('type',2)?` ל${g('type',2)}`:''}.`;
+    const st=g('stage',2),wh=g('when',2);
+    if(st&&wh) s+=` ${st}, ו${wh}.`; else if(st) s+=` ${st}.`; else if(wh) s+=` אנחנו ${wh}.`;
+    if(!nm&&ct) s+=` (מ${ct})`;
+    if(val('msg'))s+=`\n\n${val('msg')}`;
+    s+=`\n\nאשמח שנדבר.`;
+  }
   bub.textContent=s;
   send.href=document.getElementById('send2').href='https://wa.me/972547212583?text='+encodeURIComponent(s);
   picked=[...fd.keys()].length>0;stk();
 }
-const dots=document.getElementById('dots');let tt;
-f.addEventListener('change',e=>{if(e.target.type!=='radio')return;bub.style.display='none';dots.classList.add('on');clearTimeout(tt);
-  tt=setTimeout(()=>{dots.classList.remove('on');bub.style.display='';bub.classList.remove('pop');void bub.offsetWidth;bub.classList.add('pop')},650)});
+const dots=document.getElementById('dots');let typT;
+f.addEventListener('change',e=>{if(e.target.type!=='radio')return;bub.style.display='none';dots.classList.add('on');clearTimeout(typT);
+  typT=setTimeout(()=>{dots.classList.remove('on');bub.style.display='';bub.classList.remove('pop');void bub.offsetWidth;bub.classList.add('pop')},650)});
 new IntersectionObserver(es=>{waSeen=es[0].isIntersecting;stk()},{threshold:.3}).observe(document.getElementById('wa'));
 f.addEventListener('input',upd);f.addEventListener('submit',e=>e.preventDefault());upd();
+
+/* language switch: swaps every [data-en] text / alt / aria-label, then re-renders the dynamic parts */
+const META={he:{title:document.title,desc:document.querySelector('meta[name=description]').content},
+  en:{title:'Shira Golan Architecture',desc:'Shira Golan, architecture and interior design for apartments and private homes in Jerusalem, Beit Shemesh and beyond.'}};
+const swap=(sel,get,set,key)=>document.querySelectorAll(sel).forEach(el=>{if(el.dataset[key]===undefined)el.dataset[key]=get(el);set(el,en()?el.getAttribute('data-en'+(key==='he'?'':'-'+key.slice(2).toLowerCase())):el.dataset[key])});
+function applyLang(){
+  const h=document.documentElement;h.lang=lang;h.dir=en()?'ltr':'rtl';
+  swap('[data-en]',el=>el.textContent,(el,v)=>el.textContent=v,'he');
+  swap('[data-en-alt]',el=>el.getAttribute('alt'),(el,v)=>el.setAttribute('alt',v),'heAlt');
+  swap('[data-en-label]',el=>el.getAttribute('aria-label'),(el,v)=>el.setAttribute('aria-label',v),'heLabel');
+  document.querySelectorAll('.fw').forEach(el=>el.textContent=en()?'→':'←');
+  document.querySelectorAll('.bk').forEach(el=>el.textContent=en()?'←':'→');
+  document.querySelectorAll('.lang').forEach(b=>{b.textContent=en()?'עב':'EN';b.lang=en()?'he':'en';b.setAttribute('aria-label',en()?'עברית':'English')});
+  document.title=META[lang].title;document.querySelector('meta[name=description]').content=META[lang].desc;
+  renderGrid();heroTitle();psLabel();showQ();renderChips();upd();
+}
+function setLang(l){lang=l;try{localStorage.setItem('lang',l)}catch(e){}
+  const u=new URL(location.href);if(en())u.searchParams.set('lang','en');else u.searchParams.delete('lang');history.replaceState(null,'',u);applyLang();document.querySelectorAll('.pj').forEach(b=>b.classList.add('in'))}
+document.querySelectorAll('.lang').forEach(b=>b.onclick=()=>setLang(en()?'he':'en'));
+if(en())applyLang();else document.querySelectorAll('.lang').forEach(b=>{b.textContent='EN';b.lang='en';b.setAttribute('aria-label','English')});
 
 /* reveal on scroll */
 document.querySelectorAll('#steps li').forEach((li,i)=>li.style.setProperty('--i',i));

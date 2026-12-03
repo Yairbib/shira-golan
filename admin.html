@@ -70,6 +70,22 @@ dialog p{margin:0 0 18px}dialog .r{display:flex;gap:10px;justify-content:flex-en
 .toast.on{opacity:1}
 .cfg{max-width:560px;margin:10vh auto 0}
 code{background:var(--plaster);padding:1px 6px;border-radius:6px;font-size:14px;direction:ltr;display:inline-block}
+/* instagram inbox */
+.ig{margin-bottom:28px}
+.ig .ihd{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.ig h2{margin:0}
+.ig .s{color:var(--soft);font-size:13px;margin:0 0 12px}
+.ig .s.err{color:var(--red)}
+.igc{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;background:#fff;border-radius:16px;padding:10px;align-items:start}
+.igc img{width:110px;height:110px;object-fit:cover;border-radius:10px;display:block}
+.igc b{font-weight:400;display:block}
+.igc small{color:var(--soft);font-size:13px}
+.igc p{margin:4px 0 10px;font-size:14px;color:var(--soft);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line}
+.igc .a{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.igc .btn{min-height:40px;padding:0 16px;font-size:14px}
+.igc a.lk{font-size:13px;color:var(--brass);min-height:40px;display:inline-flex;align-items:center}
+.ig .cn{display:flex;gap:8px;flex-wrap:wrap}.ig .cn input{flex:1;min-width:200px;font-size:15px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:46px;direction:ltr}
+@media (max-width:560px){.igc{grid-template-columns:80px minmax(0,1fr)}.igc img{width:80px;height:80px}}
 @media (max-width:560px){.fields{grid-template-columns:1fr}.row{grid-template-columns:72px minmax(0,1fr) auto}.row img,.row .ph{width:72px;height:56px}.ph-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
@@ -96,7 +112,7 @@ if(!C.url||!C.key||!window.supabase){
   app.innerHTML=`<div class="card cfg"><h1 style="font-size:28px">המערכת עוד לא מחוברת</h1><p style="color:var(--soft)">צריך למלא את כתובת המסד והמפתח הציבורי בקובץ <code>config.js</code>.</p></div>`;
 } else {
 const sb=window.supabase.createClient(C.url,C.key);
-let projects=[],cur=null,dirty=false,uploading=0;
+let projects=[],cur=null,dirty=false,uploading=0,hasEn=false;
 const sbar=document.getElementById('savebar'),stEl=document.getElementById('st');
 const setDirty=v=>{dirty=v;stEl.textContent=uploading?`מעלה ${uploading} תמונות…`:(v?'יש שינויים שלא נשמרו':'הכל שמור');document.getElementById('save').disabled=!v||uploading>0};
 addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
@@ -120,7 +136,7 @@ function loginView(msg=''){
 async function load(){
   const {data,error}=await sb.from('projects').select('*').order('sort',{ascending:true});
   if(error){app.innerHTML=`<div class="card"><p class="msg err">לא הצלחנו לטעון את הפרויקטים.</p></div>`;return false}
-  projects=data;return true;
+  projects=data;hasEn=!data.length||'title_en' in data[0];return true;
 }
 
 async function listView(){
@@ -133,7 +149,8 @@ async function listView(){
      ${p.images[0]?`<img src="${esc(p.images[0])}" alt="">`:'<div class="ph"></div>'}
      <div><b>${esc(p.title)}${p.hidden?'<span class="tag">מוסתר</span>':''}${p.big?'<span class="tag">גדול</span>':''}</b><small>${esc(p.place)}${p.place?', ':''}${p.images.length} תמונות</small></div>
      <div class="ord"><button data-mv="-1" aria-label="להזיז למעלה" ${i===0?'disabled':''}>↑</button><button data-mv="1" aria-label="להזיז למטה" ${i===projects.length-1?'disabled':''}>↓</button></div></div>`).join(''):'<div class="empty">עוד אין פרויקטים. צרי את הראשון.</div>'}</div>`;
-  document.getElementById('new').onclick=()=>editView({id:null,title:'',place:'',images:[],hidden:false,big:false,sort:(projects.at(-1)?.sort||0)+1});
+  igSection();
+  document.getElementById('new').onclick=()=>editView({id:null,title:'',place:'',title_en:'',place_en:'',images:[],hidden:false,big:false,sort:(projects.at(-1)?.sort||0)+1});
   document.getElementById('list').onclick=async e=>{const r=e.target.closest('.row');if(!r)return;const p=projects.find(x=>x.id===r.dataset.id);
     const mv=e.target.closest('[data-mv]');
     if(mv){e.stopPropagation();const i=projects.indexOf(p),j=i+ +mv.dataset.mv;if(j<0||j>=projects.length)return;
@@ -154,7 +171,10 @@ function editView(p){
     app.innerHTML=`<button class="back" id="bk">→ לכל הפרויקטים</button>
      <div class="card" style="margin-top:8px"><h1 style="font-size:clamp(26px,4vw,34px);margin-bottom:16px">${p.id?'עריכת פרויקט':'פרויקט חדש'}</h1>
       <div class="fields"><label class="f">שם הפרויקט<input id="ti" value="${esc(p.title)}" placeholder="למשל: דירה בקטמון"></label>
-      <label class="f">מיקום ופרטים<input id="pl" value="${esc(p.place)}" placeholder="למשל: ירושלים, 4 חדרים"></label></div>
+      <label class="f">מיקום ופרטים<input id="pl" value="${esc(p.place)}" placeholder="למשל: ירושלים, 4 חדרים"></label>
+      ${hasEn?`<label class="f">שם באנגלית<input id="te" dir="ltr" value="${esc(p.title_en||'')}" placeholder="e.g. Apartment in Katamon"></label>
+      <label class="f">מיקום באנגלית<input id="pe" dir="ltr" value="${esc(p.place_en||'')}" placeholder="e.g. Jerusalem, 4 rooms"></label>`:''}</div>
+      ${hasEn?'<p style="color:var(--soft);font-size:13px;margin:-4px 0 10px">באתר באנגלית. אם ריק, יוצג השם בעברית.</p>':''}
       <div class="toggles"><label class="tg"><input type="checkbox" id="hd" ${p.hidden?'checked':''}>להסתיר מהאתר</label><label class="tg"><input type="checkbox" id="bg" ${p.big?'checked':''}>להציג בגדול בעמוד הבית</label></div>
       <h2>תמונות</h2><p style="color:var(--soft);font-size:14px;margin:-6px 0 12px">התמונה הראשונה היא תמונת השער. אפשר לגרור תמונות לכאן.</p>
       <div class="ph-grid" id="pg">${p.images.map((u,i)=>`<div class="pt"><img src="${esc(u)}" alt="תמונה ${i+1}">${i===0?'<span class="cover">שער</span>':''}
@@ -164,6 +184,7 @@ function editView(p){
       ${p.id?`<div style="margin-top:28px;border-top:1px solid var(--line);padding-top:18px"><button class="btn danger" id="delP">למחוק את הפרויקט</button></div>`:''}</div>`;
     const ti=document.getElementById('ti'),pl=document.getElementById('pl');
     ti.oninput=()=>{p.title=ti.value;setDirty(true)};pl.oninput=()=>{p.place=pl.value;setDirty(true)};
+    const te=document.getElementById('te'),pe=document.getElementById('pe');if(te){te.oninput=()=>{p.title_en=te.value;setDirty(true)};pe.oninput=()=>{p.place_en=pe.value;setDirty(true)}}
     document.getElementById('hd').onchange=e=>{p.hidden=e.target.checked;setDirty(true)};
     document.getElementById('bg').onchange=e=>{p.big=e.target.checked;setDirty(true)};
     document.getElementById('bk').onclick=back;
@@ -192,17 +213,53 @@ function editView(p){
   }
   draw();
 }
+/* Instagram inbox: posts pulled daily by the ig-sync function, each one "publish" or "skip" */
+const fnErr=async r=>{try{return (await r.error.context.json()).error||r.error.message}catch(e){return r.error?.message||'שגיאה'}};
+const fmtD=d=>d?new Date(d).toLocaleDateString('he-IL',{day:'numeric',month:'numeric',year:'numeric'}):'';
+async function igSection(){
+  const {data:inbox,error}=await sb.from('ig_inbox').select('*').eq('status','new').order('taken_at',{ascending:false});
+  if(error||cur)return; /* table not created yet, or already left the list */
+  let st=null;try{const r=await sb.functions.invoke('ig-sync',{body:{action:'status'}});if(!r.error)st=r.data}catch(e){}
+  if(cur||!document.getElementById('list'))return;
+  const box=document.createElement('section');box.className='ig';
+  let head='';
+  if(!st) head=`<p class="s">הסנכרון עם אינסטגרם עוד לא הותקן.</p>`;
+  else if(!st.connected) head=`<p class="s">כדי למשוך פוסטים, מדביקים כאן פעם אחת את הטוקן של אינסטגרם.</p>
+    <form class="cn" id="igc"><input id="igt" type="password" autocomplete="off" placeholder="Instagram access token" aria-label="טוקן אינסטגרם"><button class="btn">חיבור</button></form>`;
+  else head=`<p class="s">מחובר ל-@${esc(st.username||'')}. ${st.last_sync_at?`נבדק לאחרונה ${fmtD(st.last_sync_at)}.`:'עוד לא נבדק.'} פוסט עם ‎#לאתר בכיתוב עולה לאתר לבד.</p>
+    ${st.last_error?`<p class="s err">התקלה האחרונה: ${esc(st.last_error)}</p>`:''}`;
+  box.innerHTML=`<div class="ihd"><h2>מאינסטגרם${inbox.length?` (${inbox.length})`:''}</h2>${st?.connected?'<button class="btn ghost" id="igs" style="min-height:40px">לבדוק עכשיו</button>':''}</div>${head}
+    <div class="list">${inbox.map(it=>`<div class="igc" data-ig="${esc(it.ig_id)}"><img src="${esc(it.images[0]||'')}" alt="" loading="lazy">
+      <div><b>${esc(it.title||it.title_en||'בלי כותרת')}</b><small>${it.images.length} תמונות · ${fmtD(it.taken_at)}</small>
+      <p>${esc(it.caption)}</p>
+      <div class="a"><button class="btn" data-a="pub">פרסום באתר</button><button class="btn ghost" data-a="skip">דילוג</button>${it.permalink?`<a class="lk" href="${esc(it.permalink)}" target="_blank" rel="noopener">לפוסט ↗</a>`:''}</div></div></div>`).join('')
+      ||(st?.connected?'<div class="empty" style="padding:16px 0">אין פוסטים חדשים.</div>':'')}</div>`;
+  app.querySelector('.top').after(box);
+  const cf=document.getElementById('igc');if(cf)cf.onsubmit=async e=>{e.preventDefault();const t=document.getElementById('igt').value.trim();if(!t)return;
+    toast('בודקת את הטוקן…');const r=await sb.functions.invoke('ig-sync',{body:{action:'set_token',token:t}});
+    if(r.error){toast('הטוקן לא התקבל: '+await fnErr(r));return}toast('מחובר ל-@'+r.data.username);listView()};
+  const sy=document.getElementById('igs');if(sy)sy.onclick=async()=>{sy.disabled=true;sy.textContent='בודקת…';
+    const r=await sb.functions.invoke('ig-sync',{body:{action:'sync'}});
+    if(r.error){toast('הבדיקה נכשלה: '+await fnErr(r))}else{const d=r.data;toast(d.added?`${d.added} פוסטים חדשים${d.published?`, ${d.published} כבר באתר`:''}${d.more?'. יש עוד, לחצי שוב':''}`:'אין פוסטים חדשים')}
+    listView()};
+  box.querySelector('.list').onclick=async e=>{const b=e.target.closest('[data-a]');if(!b)return;const id=b.closest('.igc').dataset.ig,it=inbox.find(x=>x.ig_id===id);
+    if(b.dataset.a==='skip'){const {error}=await sb.from('ig_inbox').update({status:'skipped'}).eq('ig_id',id);if(error){toast('לא הצלחנו לדלג');return}
+      b.closest('.igc').remove();toast('דילגנו על הפוסט');return}
+    editView({id:null,title:it.title,place:'',title_en:it.title_en,place_en:'',images:[...it.images],hidden:false,big:false,sort:(projects[0]?.sort??1)-1,_inbox:id})};
+}
 async function removeFiles(urls){const mark='/object/public/photos/';const paths=(urls||[]).filter(u=>u.includes(mark)).map(u=>decodeURIComponent(u.split(mark)[1]));if(paths.length)await sb.storage.from('photos').remove(paths)}
 async function back(){if(dirty&&!await confirmDel('לצאת בלי לשמור את השינויים?'))return;dirty=false;listView()}
 document.getElementById('cancel').onclick=back;
 document.getElementById('save').onclick=async()=>{const p=cur;if(!p)return;
   if(!p.title.trim()){toast('צריך לתת שם לפרויקט');document.getElementById('ti')?.focus();return}
   const row={title:p.title.trim(),place:p.place.trim(),images:p.images,hidden:p.hidden,big:p.big,sort:p.sort,updated_at:new Date().toISOString()};
+  if(hasEn){row.title_en=(p.title_en||'').trim();row.place_en=(p.place_en||'').trim()}
   document.getElementById('save').disabled=true;stEl.textContent='שומרת…';
   const q=p.id?sb.from('projects').update(row).eq('id',p.id).select().single():sb.from('projects').insert(row).select().single();
   const {data,error}=await q;
   if(error){stEl.textContent='השמירה נכשלה, נסי שוב';document.getElementById('save').disabled=false;return}
   if(p.removed){await removeFiles(p.removed);p.removed=null}
+  if(p._inbox){await sb.from('ig_inbox').update({status:'published',project_id:data.id}).eq('ig_id',p._inbox);p._inbox=null}
   Object.assign(p,data);setDirty(false);toast('נשמר. זה כבר באתר ✓');
 };
 
