@@ -558,14 +558,25 @@ grid.addEventListener('click',e=>{const b=e.target.closest('.pj');if(!b)return;c
 const frame=document.querySelector('.frame'),heroT=document.getElementById('heroT'),dots2=document.getElementById('dots2'),psB=document.getElementById('heroPs');
 const SD=6000,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let slides=[],si=0,st=0,paused=calm,started=false;
-function buildSlides(){
+/* a slide must be sharp in a wide frame: at least 1200px wide and not portrait.
+   Each project offers its first fitting photo among its first 3; up to 4 projects join the opening photo. */
+const MINW=1200,MAXS=4;let gen=0;
+const fits=u=>new Promise(r=>{const im=new Image();im.onload=()=>r(im.naturalWidth>=MINW&&im.naturalWidth>=im.naturalHeight);im.onerror=()=>r(false);im.src=src(u)});
+async function pickPhoto(p){for(const u of p.img.slice(0,3))if(await fits(u))return u;return null}
+function setDots(){dots2.innerHTML=slides.map(()=>'<i></i>').join('');dots2.style.setProperty('--sd',SD+'ms');if(si>=slides.length)si=0;show(si,true)}
+async function buildSlides(){
+  const g=++gen;
   frame.querySelectorAll('.sl.extra').forEach(x=>x.remove());
   const real=frame.querySelector('.real');real.classList.add('sl');
-  slides=[{el:real,i:0}];
-  P.slice(0,5).forEach((p,i)=>{const u=p.img[0];if(!u)return;if(i===0&&/m3-living/.test(real.src)&&p.img.some(x=>/m3-living/.test(x)))return;
-    const im=document.createElement('img');im.className='sl extra';im.alt=alt(p);im.loading='lazy';im.src=src(u);frame.insertBefore(im,frame.querySelector('.tag'));slides.push({el:im,i})});
-  dots2.innerHTML=slides.map(()=>'<i></i>').join('');dots2.style.setProperty('--sd',SD+'ms');
-  if(si>=slides.length)si=0;show(si,true);
+  /* the opening photo belongs to the project that contains it (its title shows on the tag) */
+  const oi=P.findIndex(p=>p.img.some(x=>/m3-living/.test(x)));
+  slides=[{el:real,i:oi<0?0:oi}];setDots();
+  const cand=P.map((p,i)=>i).filter(i=>i!==oi).slice(0,8);
+  const got=await Promise.all(cand.map(i=>pickPhoto(P[i])));
+  if(g!==gen)return; /* projects reloaded meanwhile */
+  cand.forEach((i,k)=>{const u=got[k];if(!u||slides.length>MAXS)return;
+    const im=document.createElement('img');im.className='sl extra';im.alt=alt(P[i]);im.src=src(u);frame.insertBefore(im,frame.querySelector('.tag'));slides.push({el:im,i})});
+  setDots();if(started)tick();
 }
 const heroTitle=()=>{heroT.textContent=P[slides[si]?.i??0]?tt(P[slides[si]?.i??0]):''};
 function show(k,silent){const prev=slides[si]?.el;slides.forEach((x,j)=>{x.el.classList.remove('was');x.el.classList.toggle('on',j===k)});if(!silent&&prev&&prev!==slides[k].el){prev.classList.add('was');setTimeout(()=>prev.classList.remove('was'),1900)}si=k;heroTitle();
@@ -576,7 +587,7 @@ psB.onclick=()=>{paused=!paused;frame.classList.toggle('paused',paused);psLabel(
 if(calm){frame.classList.add('paused')}psLabel();
 document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(st);else tick()});
 document.getElementById('heroP').onclick=()=>{const b=grid.querySelector(`.pj[data-i="${slides[si]?.i??0}"]`)||grid.querySelector('.pj');b&&b.click()};
-window.__bs=()=>{buildSlides();if(started)tick()};buildSlides();setTimeout(()=>{started=true;frame.querySelector('.real').classList.add('done');tick()},calm?0:3200);
+window.__bs=()=>{buildSlides()};buildSlides();setTimeout(()=>{started=true;frame.querySelector('.real').classList.add('done');tick()},calm?0:3200);
 /* "forward" is leftwards in Hebrew, rightwards in English */
 const fwd=()=>en()?1:-1;
 const go=d=>{const w=strip.clientWidth*0.8;strip.scrollBy({left:d*w*fwd(),behavior:'smooth'})};
