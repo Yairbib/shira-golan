@@ -80,6 +80,20 @@ nav .btn:hover{background:var(--ink);color:var(--bg)}
 @keyframes skfade{from{opacity:0;filter:blur(4px)}}
 .frame .tag{position:absolute;bottom:18px;inset-inline-start:18px;border:0;color:var(--ink);font:400 14px "IBM Plex Sans Hebrew";background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(8px);padding:0 16px;min-height:44px;border-radius:999px;cursor:pointer;animation:fade .6s 3s both;transition:background .3s}
 .frame .tag:hover{background:var(--bg)}
+.frame .sl{opacity:0;transition:opacity 1.8s ease}
+.frame .sl.on{opacity:1;z-index:1;animation:kb 8s ease-out both}
+.frame .sl.was{opacity:1;transition:none}
+.frame .real.sl.on:not(.done){animation:wipe 1.8s 1.1s cubic-bezier(.7,0,.2,1) forwards,settle 7s 1.1s ease-out both;transition:none}
+.frame .real.done{clip-path:none}
+.frame .tag,.frame .ps,.dots2{z-index:2}
+@keyframes kb{from{scale:1.07}to{scale:1}}
+.frame .ps{position:absolute;bottom:18px;inset-inline-end:18px;width:44px;height:44px;border-radius:50%;border:0;background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(8px);color:var(--ink);cursor:pointer;font-size:13px;animation:fade .6s 3s both;display:grid;place-items:center}
+.frame .ps:focus-visible,.frame .tag:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+.dots2{position:absolute;bottom:34px;left:50%;translate:-50% 0;display:flex;gap:6px;animation:fade .6s 3s both}
+.dots2 i{width:18px;height:2px;background:color-mix(in srgb,#fff 55%,transparent);border-radius:2px;overflow:hidden;position:relative}
+.dots2 i.on::after{content:"";position:absolute;inset:0;background:#fff;transform-origin:right;animation:dfill var(--sd,6s) linear both}
+.frame.paused .dots2 i.on::after{animation-play-state:paused}
+@keyframes dfill{from{transform:scaleX(0)}}
 /* headline reveal */
 .hl .ln{display:block;overflow:hidden;padding-bottom:.08em}
 .hl .ln>span{display:inline-block;animation:rise 1s cubic-bezier(.2,.7,.1,1) both}
@@ -108,9 +122,6 @@ nav .btn:hover{background:var(--ink);color:var(--bg)}
 .cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
 .cmp input:focus-visible~.hand .knob{outline:2px solid var(--brass);outline-offset:3px}
 /* cursor */
-.cur{position:fixed;top:0;left:0;z-index:30;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:color-mix(in srgb,var(--bg) 55%,transparent);backdrop-filter:blur(10px) saturate(1.2);-webkit-backdrop-filter:blur(10px);border:1px solid color-mix(in srgb,var(--brass) 70%,transparent);color:var(--ink);font-size:13px!important;display:grid;place-items:center;font-size:14px;pointer-events:none;scale:0;transition:scale .35s cubic-bezier(.2,.7,.2,1)}
-.cur.on{scale:1}
-@media (hover:none),(pointer:coarse){.cur{display:none}}
 
 /* projects */
 .head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:clamp(24px,3vw,40px)}
@@ -327,7 +338,9 @@ dialog::backdrop{background:rgb(0 0 0/.6)}
     <div class="frame">
       <img class="sk" src="m3-living-sketch.webp" alt="">
       <img class="real" src="m3-living.jpg" alt="סלון בבית פרטי ברמת בית שמש: וילונות שקופים, ספרייה מעץ ומתכת וכורסאות בגוון אבן">
-      <button class="tag" id="heroP">בית פרטי ברמת בית שמש <span aria-hidden="true">←</span></button>
+      <button class="tag" id="heroP"><span id="heroT">בית פרטי ברמת בית שמש</span> <span aria-hidden="true">←</span></button>
+      <div class="dots2" id="dots2" aria-hidden="true"></div>
+      <button class="ps" id="heroPs" aria-label="עצירת התמונות המתחלפות">❚❚</button>
     </div>
   </div>
 </section>
@@ -476,7 +489,6 @@ dialog::backdrop{background:rgb(0 0 0/.6)}
   <div class="sft"><a class="btn" href="#brief">מתחילים פרויקט</a><p><a href="tel:+972547212583">054-7212583</a><a href="mailto:shira@sgarch.co.il">shira@sgarch.co.il</a></p></div>
 </div>
 <div class="stick" id="stick"><a class="btn" id="send2" href="#" target="_blank" rel="noopener">שליחה בוואטסאפ</a></div>
-<div class="cur" id="cur" aria-hidden="true">לצפייה</div>
 <dialog id="dv" aria-labelledby="vt">
   <div class="vh"><div><h3 id="vt"></h3><small id="vs"></small></div><button id="vx" aria-label="סגירה">✕</button></div>
   <div class="strip" id="strip" tabindex="0"></div>
@@ -506,7 +518,7 @@ renderGrid();
 (async()=>{const C=window.SITE_CFG;if(!C||!C.url||!C.key)return;
   try{const r=await fetch(`${C.url}/rest/v1/projects?select=title,place,images,big,sort&hidden=eq.false&order=sort.asc`,{headers:{apikey:C.key,Authorization:'Bearer '+C.key}});
     if(!r.ok)return;const rows=await r.json();if(!Array.isArray(rows)||!rows.length)return;
-    P=rows.map(x=>({t:x.title,m:x.place,c:x.big?'big':'',img:Array.isArray(x.images)?x.images:[],a:x.title}));renderGrid();
+    P=rows.map(x=>({t:x.title,m:x.place,c:x.big?'big':'',img:Array.isArray(x.images)?x.images:[],a:x.title}));renderGrid();if(window.__bs)window.__bs();
   }catch(e){}})();
 
 const dv=document.getElementById('dv'),strip=document.getElementById('strip');
@@ -514,7 +526,27 @@ grid.addEventListener('click',e=>{const b=e.target.closest('.pj');if(!b)return;c
   document.getElementById('vt').textContent=p.t;document.getElementById('vs').textContent=p.m;
   strip.innerHTML=p.img.map((n,k)=>`<img src="${esc(src(n))}" alt="${esc(p.a||p.t)}, תמונה ${k+1}">`).join('');
   dv.showModal();strip.scrollLeft=0;strip.focus();});
-document.getElementById('heroP').onclick=()=>grid.querySelector('.pj').click();
+/* hero: newest projects crossfade slowly after the sketch intro */
+const frame=document.querySelector('.frame'),heroT=document.getElementById('heroT'),dots2=document.getElementById('dots2'),psB=document.getElementById('heroPs');
+const SD=6000,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let slides=[],si=0,st=0,paused=calm,started=false;
+function buildSlides(){
+  frame.querySelectorAll('.sl.extra').forEach(x=>x.remove());
+  const real=frame.querySelector('.real');real.classList.add('sl');
+  slides=[{el:real,i:0,t:P[0]?.t||''}];
+  P.slice(0,5).forEach((p,i)=>{const u=p.img[0];if(!u)return;if(i===0&&/m3-living/.test(real.src)&&p.img.some(x=>/m3-living/.test(x)))return;
+    const im=document.createElement('img');im.className='sl extra';im.alt=p.a||p.t;im.loading='lazy';im.src=src(u);frame.insertBefore(im,frame.querySelector('.tag'));slides.push({el:im,i,t:p.t})});
+  dots2.innerHTML=slides.map(()=>'<i></i>').join('');dots2.style.setProperty('--sd',SD+'ms');
+  if(si>=slides.length)si=0;show(si,true);
+}
+function show(k,silent){const prev=slides[si]?.el;slides.forEach((x,j)=>{x.el.classList.remove('was');x.el.classList.toggle('on',j===k)});if(!silent&&prev&&prev!==slides[k].el){prev.classList.add('was');setTimeout(()=>prev.classList.remove('was'),1900)}si=k;heroT.textContent=slides[k].t;
+  [...dots2.children].forEach((d,j)=>{d.classList.remove('on');if(j===k){void d.offsetWidth;d.classList.add('on')}})}
+function tick(){clearTimeout(st);if(paused||slides.length<2)return;st=setTimeout(()=>{show((si+1)%slides.length);tick()},SD)}
+psB.onclick=()=>{paused=!paused;frame.classList.toggle('paused',paused);psB.textContent=paused?'▶':'❚❚';psB.setAttribute('aria-label',paused?'הפעלת התמונות המתחלפות':'עצירת התמונות המתחלפות');if(!paused){show((si+1)%slides.length);tick()}else clearTimeout(st)};
+if(calm){psB.textContent='▶';frame.classList.add('paused')}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(st);else tick()});
+document.getElementById('heroP').onclick=()=>{const b=grid.querySelector(`.pj[data-i="${slides[si]?.i??0}"]`)||grid.querySelector('.pj');b&&b.click()};
+window.__bs=()=>{buildSlides();if(started)tick()};buildSlides();setTimeout(()=>{started=true;frame.querySelector('.real').classList.add('done');tick()},calm?0:3200);
 const go=d=>{const w=strip.clientWidth*0.8;strip.scrollBy({left:-d*w,behavior:'smooth'})};
 document.getElementById('vx').onclick=()=>dv.close();
 document.getElementById('vnx').onclick=()=>go(1);
@@ -582,12 +614,7 @@ function hint(){if(hinted||still)return;hinted=true;const t0=performance.now();
   const f=t=>{const k=Math.min((t-t0)/2200,1),e=k<.5?2*k*k:1-((-2*k+2)**2)/2;const v=50+Math.sin(e*Math.PI*2)*-28;setP(v);rng.value=v;if(k<1)requestAnimationFrame(f);else{setP(50);rng.value=50}};
   setTimeout(()=>requestAnimationFrame(f),500)}
 
-/* view cursor on projects */
-const cur=document.getElementById('cur');
-let cx=0,cy=0,tx=0,ty=0,raf=0;
-const loop=()=>{cx+=(tx-cx)*.18;cy+=(ty-cy)*.18;cur.style.transform=`translate(${cx}px,${cy}px)`;raf=(Math.abs(tx-cx)+Math.abs(ty-cy)>.3)?requestAnimationFrame(loop):0};
-grid.addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;cur.classList.toggle('on',!!e.target.closest('.pj .ph'));if(!raf)raf=requestAnimationFrame(loop)});
-grid.addEventListener('pointerleave',()=>cur.classList.remove('on'));
+
 
 /* route: plays in a loop while in view */
 const plan=document.getElementById('plan'),rol=document.getElementById('rsteps'),rli=[...rol.children],rp=document.getElementById('replay');
