@@ -4,7 +4,8 @@
 //
 // Called by:
 //   - pg_cron once a day, with header x-sync-secret = ig_state.sync_secret
-//   - the admin (signed-in editor), with body {action: "status" | "sync" | "set_token", token?}
+//   - the admin (signed-in editor), with body {action: "status" | "sync" | "set_token" | "restore", token?, ig_id?}
+// On first connect, posts already on Instagram are recorded as skipped (baseline); only later posts arrive as new.
 // Deploy with --no-verify-jwt (auth is checked here).
 
 import { createClient } from "npm:@supabase/supabase-js@2.45.4";
@@ -124,23 +125,93 @@ async function copyPhotos(m: Media): Promise<string[]> {
   return out;
 }
 
+const FIELDS = "id,caption,media_type,media_url,permalink,timestamp,children{media_type,media_url}";
+const feed = async (token: string): Promise<Media[]> =>
+  (await ig(`/me/media?fields=${encodeURIComponent(FIELDS)}&limit=25`, token)).data || [];
+
+// Publish an inbox row as a project, on top of the list.
+async function publish(igId: string, title: string, titleEn: string, images: string[]) {
+  const { data: first } = await db.from("projects").select("sort").order("sort", { ascending: true }).limit(1);
+  const sort = (first?.[0]?.sort ?? 1) - 1;
+  const { data: p, error } = await db.from("projects").insert({
+    title: title || titleEn || "פרויקט חדש",
+    title_en: titleEn,
+    place: "",
+    place_en: "",
+    images,
+    hidden: false,
+    big: false,
+    sort,
+  }).select("id").single();
+  if (error) throw new Error("projects insert: " + error.message);
+  await db.from("ig_inbox").update({ status: "published", project_id: p.id }).eq("ig_id", igId);
+}
+
+// First connection: remember what is already on Instagram without importing it (no inbox flood, no surprise
+// auto-publish of old #לאתר posts). Older posts can still be brought in from "skipped" in the admin.
+async function baseline(token: string) {
+  const { count } = await db.from("ig_inbox").select("ig_id", { count: "exact", head: true });
+  if (count) return 0;
+  const rows = (await feed(token)).map((m) => ({
+    ig_id: m.id,
+    caption: m.caption || "",
+    permalink: m.permalink || "",
+    media_type: m.media_type,
+    taken_at: m.timestamp || null,
+    images: [],
+    ...suggestTitles(m.caption || ""),
+    status: "skipped",
+  }));
+  if (rows.length) {
+    const { error } = await db.from("ig_inbox").upsert(rows, { onConflict: "ig_id", ignoreDuplicates: true });
+    if (error) throw new Error("baseline: " + error.message);
+  }
+  return rows.length;
+}
+
+// Bring a skipped post back into the inbox (copies its photos if they were never copied).
+async function restore(s: State, igId: string) {
+  const { data: row, error } = await db.from("ig_inbox").select("*").eq("ig_id", igId).single();
+  if (error || !row) throw new Error("not found");
+  let images: string[] = row.images || [];
+  if (!images.length) {
+    const m: Media = await ig(`/${encodeURIComponent(igId)}?fields=${encodeURIComponent(FIELDS)}`, await freshToken(s));
+    images = await copyPhotos(m);
+  }
+  if (!images.length) throw new Error("no photos in this post");
+  await db.from("ig_inbox").update({ images, status: "new" }).eq("ig_id", igId);
+  return { restored: igId, images: images.length };
+}
+
 async function sync(s: State) {
   const token = await freshToken(s);
-  const fields = "id,caption,media_type,media_url,permalink,timestamp,children{media_type,media_url}";
-  const feed = await ig(`/me/media?fields=${encodeURIComponent(fields)}&limit=25`, token);
-  const items: Media[] = feed.data || [];
+  const items = await feed(token);
 
-  const { data: known, error } = await db.from("ig_inbox").select("ig_id").in("ig_id", items.map((m) => m.id));
+  const { data: known, error } = await db.from("ig_inbox").select("ig_id,status,images,title,title_en")
+    .in("ig_id", items.map((m) => m.id));
   if (error) throw new Error("ig_inbox: " + error.message);
-  const seen = new Set((known || []).map((k) => k.ig_id));
-  const fresh = items.filter((m) => !seen.has(m.id)).slice(0, PER_RUN);
+  const byId = new Map((known || []).map((k) => [k.ig_id, k]));
 
   let added = 0, published = 0;
-  for (const m of fresh) {
+
+  // #לאתר added to a caption after the post was already pulled into the inbox
+  for (const m of items) {
+    const k = byId.get(m.id);
+    if (k?.status === "new" && (m.caption || "").includes(PUBLISH_TAG) && k.images?.length) {
+      await db.from("ig_inbox").update({ caption: m.caption }).eq("ig_id", m.id);
+      await publish(m.id, k.title, k.title_en, k.images);
+      published++;
+    }
+  }
+
+  // new posts: the feed is newest-first; handle oldest-first so the newest ends on top of the site
+  const unseen = items.filter((m) => !byId.has(m.id));
+  const batch = unseen.slice(0, PER_RUN).reverse();
+  for (const m of batch) {
     const caption = m.caption || "";
     const images = photoUrls(m).length ? await copyPhotos(m) : [];
     const sug = suggestTitles(caption);
-    const row = {
+    const { error: e1 } = await db.from("ig_inbox").insert({
       ig_id: m.id,
       caption,
       permalink: m.permalink || "",
@@ -149,32 +220,17 @@ async function sync(s: State) {
       images,
       ...sug,
       status: images.length ? "new" : "skipped", // video-only posts are remembered but not shown
-    };
-    const { error: e1 } = await db.from("ig_inbox").insert(row);
+    });
     if (e1) throw new Error("ig_inbox insert: " + e1.message);
-    if (images.length) added++;
-
-    if (images.length && caption.includes(PUBLISH_TAG)) {
-      // newest on top: one above the current first project
-      const { data: first } = await db.from("projects").select("sort").order("sort", { ascending: true }).limit(1);
-      const sort = (first?.[0]?.sort ?? 1) - 1;
-      const { data: p, error: e2 } = await db.from("projects").insert({
-        title: sug.title || sug.title_en || "פרויקט חדש",
-        title_en: sug.title_en,
-        place: "",
-        place_en: "",
-        images,
-        hidden: false,
-        big: false,
-        sort,
-      }).select("id").single();
-      if (e2) throw new Error("projects insert: " + e2.message);
-      await db.from("ig_inbox").update({ status: "published", project_id: p.id }).eq("ig_id", m.id);
+    if (!images.length) continue;
+    added++;
+    if (caption.includes(PUBLISH_TAG)) {
+      await publish(m.id, sug.title, sug.title_en, images);
       published++;
     }
   }
   await setState({ last_sync_at: new Date().toISOString(), last_error: null });
-  return { checked: items.length, added, published, more: items.filter((m) => !seen.has(m.id)).length > fresh.length };
+  return { checked: items.length, added, published, more: unseen.length > batch.length };
 }
 
 Deno.serve(async (req) => {
@@ -207,9 +263,11 @@ Deno.serve(async (req) => {
       if (!token) return json({ error: "missing token" }, 400);
       const me = await ig("/me?fields=user_id,username", token); // throws if the token is wrong
       await setState({ token, username: me.username, token_expires_at: new Date(Date.now() + 60 * 864e5).toISOString(), last_error: null });
-      return json({ connected: true, username: me.username });
+      const existing = await baseline(token);
+      return json({ connected: true, username: me.username, existing });
     }
     if (!s.token) return json({ error: "not connected" }, 400);
+    if (!viaCron && body.action === "restore") return json(await restore(s, String(body.ig_id || "")));
     return json(await sync(s));
   } catch (e) {
     const msg = String((e as Error).message || e);

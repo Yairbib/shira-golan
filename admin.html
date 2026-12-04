@@ -84,6 +84,8 @@ code{background:var(--plaster);padding:1px 6px;border-radius:6px;font-size:14px;
 .igc .a{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .igc .btn{min-height:40px;padding:0 16px;font-size:14px}
 .igc a.lk{font-size:13px;color:var(--brass);min-height:40px;display:inline-flex;align-items:center}
+.ig .more{background:none;border:0;color:var(--brass);cursor:pointer;min-height:44px;padding:0;font-size:14px;margin-top:6px}
+.igc .ph{width:110px;height:110px;border-radius:10px;background:var(--plaster)}
 .ig .cn{display:flex;gap:8px;flex-wrap:wrap}.ig .cn input{flex:1;min-width:200px;font-size:15px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:46px;direction:ltr}
 @media (max-width:560px){.igc{grid-template-columns:80px minmax(0,1fr)}.igc img{width:80px;height:80px}}
 @media (max-width:560px){.fields{grid-template-columns:1fr}.row{grid-template-columns:72px minmax(0,1fr) auto}.row img,.row .ph{width:72px;height:56px}.ph-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -150,7 +152,7 @@ async function listView(){
      <div><b>${esc(p.title)}${p.hidden?'<span class="tag">מוסתר</span>':''}${p.big?'<span class="tag">גדול</span>':''}</b><small>${esc(p.place)}${p.place?', ':''}${p.images.length} תמונות</small></div>
      <div class="ord"><button data-mv="-1" aria-label="להזיז למעלה" ${i===0?'disabled':''}>↑</button><button data-mv="1" aria-label="להזיז למטה" ${i===projects.length-1?'disabled':''}>↓</button></div></div>`).join(''):'<div class="empty">עוד אין פרויקטים. צרי את הראשון.</div>'}</div>`;
   igSection();
-  document.getElementById('new').onclick=()=>editView({id:null,title:'',place:'',title_en:'',place_en:'',images:[],hidden:false,big:false,sort:(projects.at(-1)?.sort||0)+1});
+  document.getElementById('new').onclick=()=>editView({id:null,title:'',place:'',title_en:'',place_en:'',images:[],hidden:false,big:false,sort:(projects[0]?.sort??1)-1});
   document.getElementById('list').onclick=async e=>{const r=e.target.closest('.row');if(!r)return;const p=projects.find(x=>x.id===r.dataset.id);
     const mv=e.target.closest('[data-mv]');
     if(mv){e.stopPropagation();const i=projects.indexOf(p),j=i+ +mv.dataset.mv;if(j<0||j>=projects.length)return;
@@ -233,15 +235,27 @@ async function igSection(){
       <div><b>${esc(it.title||it.title_en||'בלי כותרת')}</b><small>${it.images.length} תמונות · ${fmtD(it.taken_at)}</small>
       <p>${esc(it.caption)}</p>
       <div class="a"><button class="btn" data-a="pub">פרסום באתר</button><button class="btn ghost" data-a="skip">דילוג</button>${it.permalink?`<a class="lk" href="${esc(it.permalink)}" target="_blank" rel="noopener">לפוסט ↗</a>`:''}</div></div></div>`).join('')
-      ||(st?.connected?'<div class="empty" style="padding:16px 0">אין פוסטים חדשים.</div>':'')}</div>`;
+      ||(st?.connected?'<div class="empty" style="padding:16px 0">אין פוסטים חדשים.</div>':'')}</div>
+    ${st?.connected?'<button class="more" id="igSk">פוסטים שדילגת עליהם ←</button><div class="list" id="igSkL" style="margin-top:10px"></div>':''}`;
   app.querySelector('.top').after(box);
   const cf=document.getElementById('igc');if(cf)cf.onsubmit=async e=>{e.preventDefault();const t=document.getElementById('igt').value.trim();if(!t)return;
     toast('בודקת את הטוקן…');const r=await sb.functions.invoke('ig-sync',{body:{action:'set_token',token:t}});
-    if(r.error){toast('הטוקן לא התקבל: '+await fnErr(r));return}toast('מחובר ל-@'+r.data.username);listView()};
+    if(r.error){toast('הטוקן לא התקבל: '+await fnErr(r));return}toast('מחובר ל-@'+r.data.username+'. מעכשיו יגיעו פוסטים חדשים');listView()};
   const sy=document.getElementById('igs');if(sy)sy.onclick=async()=>{sy.disabled=true;sy.textContent='בודקת…';
     const r=await sb.functions.invoke('ig-sync',{body:{action:'sync'}});
     if(r.error){toast('הבדיקה נכשלה: '+await fnErr(r))}else{const d=r.data;toast(d.added?`${d.added} פוסטים חדשים${d.published?`, ${d.published} כבר באתר`:''}${d.more?'. יש עוד, לחצי שוב':''}`:'אין פוסטים חדשים')}
     listView()};
+  /* skipped posts (including everything that was on Instagram before connecting) can be brought back */
+  const sk=document.getElementById('igSk');if(sk)sk.onclick=async()=>{sk.disabled=true;
+    const {data:rows,error}=await sb.from('ig_inbox').select('*').eq('status','skipped').neq('media_type','VIDEO').order('taken_at',{ascending:false}).limit(40);
+    const L=document.getElementById('igSkL');if(error){toast('לא הצלחנו לטעון');sk.disabled=false;return}sk.remove();
+    L.innerHTML=rows.length?rows.map(it=>`<div class="igc" data-ig="${esc(it.ig_id)}">${it.images[0]?`<img src="${esc(it.images[0])}" alt="" loading="lazy">`:'<div class="ph"></div>'}
+      <div><b>${esc(it.title||it.title_en||'בלי כותרת')}</b><small>${fmtD(it.taken_at)}</small><p>${esc(it.caption)}</p>
+      <div class="a"><button class="btn ghost" data-a="back">להחזיר לרשימה</button>${it.permalink?`<a class="lk" href="${esc(it.permalink)}" target="_blank" rel="noopener">לפוסט ↗</a>`:''}</div></div></div>`).join(''):'<div class="empty" style="padding:16px 0">אין פוסטים שדילגת עליהם.</div>';
+    L.onclick=async e=>{const b=e.target.closest('[data-a="back"]');if(!b)return;b.disabled=true;b.textContent='מחזירה…';
+      const r=await sb.functions.invoke('ig-sync',{body:{action:'restore',ig_id:b.closest('.igc').dataset.ig}});
+      if(r.error){toast('לא הצלחנו להחזיר: '+await fnErr(r));b.disabled=false;b.textContent='להחזיר לרשימה';return}
+      toast('הפוסט חזר לרשימה');listView()}};
   box.querySelector('.list').onclick=async e=>{const b=e.target.closest('[data-a]');if(!b)return;const id=b.closest('.igc').dataset.ig,it=inbox.find(x=>x.ig_id===id);
     if(b.dataset.a==='skip'){const {error}=await sb.from('ig_inbox').update({status:'skipped'}).eq('ig_id',id);if(error){toast('לא הצלחנו לדלג');return}
       b.closest('.igc').remove();toast('דילגנו על הפוסט');return}

@@ -31,7 +31,7 @@ window.__lang=l;document.documentElement.lang=l;document.documentElement.dir=l==
    LAYOUT: headline then one wide measured photo; magazine grid of projects; plaster band for the process; brief form with live WhatsApp preview. */
 :root{color-scheme:light;
 --bg:light-dark(#FBFAF8,#171614);--plaster:light-dark(#E9E3DB,#24211E);--ink:light-dark(#22201D,#EEE9E2);
---soft:light-dark(#6E675F,#A69D92);--line:light-dark(#D6CEC3,#3A3530);--brass:light-dark(#9A7642,#C9A36A);--card:light-dark(#fff,#1E1C1A)}
+--soft:light-dark(#6E675F,#A69D92);--line:light-dark(#D6CEC3,#3A3530);--brass:light-dark(#9A7642,#C9A36A);--brass-t:light-dark(#7A5C30,#C9A36A);--card:light-dark(#fff,#1E1C1A)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
@@ -60,7 +60,7 @@ nav a:not(.btn)::after{content:"";position:absolute;inset-inline:0;bottom:0;heig
 nav a:not(.btn):hover::after,nav a.cur-sec::after{transform:none}
 .menu{display:none;background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;min-height:42px;padding:0 18px;font:400 15px "IBM Plex Sans Hebrew";cursor:pointer}
 nav a{text-decoration:none}
-nav a:not(.btn):hover{color:var(--brass)}
+nav a:not(.btn):hover{color:var(--brass-t)}
 nav .btn{min-height:42px;padding:0 20px;font-size:15px;background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);transition:background .3s,color .3s}
 nav .btn:hover{background:var(--ink);color:var(--bg)}
 
@@ -75,7 +75,7 @@ nav .btn:hover{background:var(--ink);color:var(--bg)}
 .dim i{position:absolute;inset-inline:0;top:14px;height:1px;background:currentColor;transform-origin:right;animation:draw 1.4s .3s cubic-bezier(.6,0,.2,1) both}
 .dim::before,.dim::after{content:"";position:absolute;top:6px;width:1px;height:17px;background:currentColor}
 .dim::before{right:0}.dim::after{left:0;animation:fade .3s 1.6s both}
-.dim span{position:absolute;top:0;inset-inline-start:50%;translate:50% 0;background:var(--bg);padding:0 12px;white-space:nowrap;animation:fade .5s 1.2s both}
+.dim span{color:var(--brass-t);position:absolute;top:0;inset-inline-start:50%;translate:50% 0;background:var(--bg);padding:0 12px;white-space:nowrap;animation:fade .5s 1.2s both}
 @keyframes draw{from{transform:scaleX(0)}}
 @keyframes fade{from{opacity:0}}
 .frame{position:relative;margin-top:10px;overflow:hidden;width:100%;height:clamp(300px,min(66vw,78vh),820px);background:var(--bg)}
@@ -134,7 +134,7 @@ nav .btn:hover{background:var(--ink);color:var(--bg)}
 .head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:clamp(24px,3vw,40px)}
 .head h2{font-size:clamp(32px,4vw,52px)}
 .head p{margin:0;color:var(--soft);max-width:36ch}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,28px)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:row dense;gap:clamp(14px,2vw,28px)}
 .pj{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:12px}
 .pj .ph{overflow:hidden;flex:1;min-height:220px;background:var(--plaster)}
 .pj img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
@@ -154,7 +154,7 @@ blockquote footer{font:400 15px "IBM Plex Sans Hebrew";color:var(--soft);margin-
 .qnav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);font-size:18px;cursor:pointer}
 
 /* process */
-.plaster{background:var(--plaster)}
+.plaster{background:var(--plaster);--soft:#5E5850}
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:relative}
 .steps::before{content:"";position:absolute;top:0;inset-inline:0;height:1px;background:var(--brass);transform:scaleX(0);transform-origin:right;transition:transform 1.8s cubic-bezier(.6,0,.2,1)}
 .steps.in::before{transform:none}
@@ -193,12 +193,13 @@ legend{font:400 18px "IBM Plex Sans Hebrew";margin-bottom:12px;padding:0}
 .bub.pop{animation:pop .45s cubic-bezier(.2,.8,.2,1.2)}
 @keyframes pop{from{opacity:0;scale:.92;transform-origin:top left}}
 .bub{margin:14px 0 18px;margin-inline-start:auto;width:max-content;max-width:92%;background:light-dark(#D9FDD3,#144D37);color:light-dark(#111,#E9EDEF);border-radius:4px 14px 14px 14px;padding:12px 14px;font:400 15px/1.55 "IBM Plex Sans Hebrew";white-space:pre-wrap;box-shadow:0 1px 1px rgb(0 0 0/.08)}
-.send{width:100%;justify-content:center;background:#1FAF5A;color:#fff}
+.send{width:100%;justify-content:center;background:var(--ink);color:var(--bg)}
+.wai{flex:none}
 .note{font-size:13px;color:var(--soft);margin:10px 0 0;text-align:center}
 
 .wa .lbl{font-size:14px;color:var(--soft)}
 .stick{position:fixed;inset-inline:12px;bottom:12px;z-index:25;display:none}
-.stick a{width:100%;justify-content:center;background:#1FAF5A;color:#fff;box-shadow:0 12px 30px -8px rgb(0 0 0/.35);transform:translateY(140%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.stick a{width:100%;justify-content:center;background:var(--ink);color:var(--bg);box-shadow:0 12px 30px -8px rgb(0 0 0/.35);transform:translateY(140%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
 .stick.on a{transform:none}
 @media (max-width:1000px){.lead{grid-template-columns:1fr;align-items:start}.lead p{max-width:52ch}}
 @media (max-width:900px){.stick{display:block}}
@@ -218,7 +219,7 @@ legend{font:400 18px "IBM Plex Sans Hebrew";margin-bottom:12px;padding:0}
 /* route: plan builds with scroll */
 .route{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,5vw,72px);align-items:center}
 .plan-wrap{order:2;position:relative}
-.replay{position:absolute;bottom:-6px;inset-inline-end:0;background:none;border:0;color:var(--brass);font:400 14px "IBM Plex Sans Hebrew";cursor:pointer;opacity:0;transition:opacity .4s;min-height:44px}
+.replay{position:absolute;bottom:-6px;inset-inline-end:0;background:none;border:0;color:var(--brass-t);font:400 14px "IBM Plex Sans Hebrew";cursor:pointer;opacity:0;transition:opacity .4s;min-height:44px}
 .replay.on{opacity:1}
 .plan{width:100%;height:auto;overflow:visible}
 .plan *{transition:opacity .7s,stroke-dashoffset 1.6s cubic-bezier(.6,0,.2,1)}
@@ -226,7 +227,7 @@ legend{font:400 18px "IBM Plex Sans Hebrew";margin-bottom:12px;padding:0}
 .plan .walls .win{stroke:var(--plaster);stroke-width:9}
 .plan .dims path{fill:none;stroke:var(--brass);stroke-width:1}
 .plan text{font:400 13px "IBM Plex Sans Hebrew";text-anchor:middle;fill:var(--soft)}
-.plan .dims text{fill:var(--brass)}
+.plan .dims text{fill:var(--brass-t)}
 .plan .bub circle{fill:color-mix(in srgb,var(--brass) 14%,transparent);stroke:var(--brass);stroke-width:1;stroke-dasharray:4 4}
 .plan .bub text{fill:var(--ink);font-size:14px}
 .plan .furn *{fill:none;stroke:var(--ink);stroke-width:1.3;stroke-dasharray:5 4}
@@ -252,7 +253,7 @@ legend{font:400 18px "IBM Plex Sans Hebrew";margin-bottom:12px;padding:0}
 .rsteps li:hover{opacity:.8}
 .rsteps li:focus-visible{outline:2px solid var(--brass);outline-offset:4px}
 .rsteps li.on{opacity:1}
-.rsteps span{font-size:13px;color:var(--brass)}
+.rsteps span{font-size:13px;color:var(--brass-t)}
 .rsteps b{display:inline;font:300 clamp(20px,2vw,24px)/1.3 "IBM Plex Sans Hebrew";margin-inline-start:10px}
 .rsteps p{margin:0;color:var(--soft);max-width:40ch;font-size:15px;display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s,margin .5s;overflow:hidden}
 .rsteps li.on p{margin-top:6px}
@@ -272,7 +273,7 @@ legend{font:400 18px "IBM Plex Sans Hebrew";margin-bottom:12px;padding:0}
 .lvl a i::after{content:"";position:absolute;left:-3px;top:-7px;border-left:3px solid transparent;border-right:3px solid transparent;border-top:5px solid var(--bg);transition:opacity .3s}
 .lvl a.on i::after{opacity:0}
 .lvl a b{font-weight:400;direction:rtl;opacity:0;translate:-6px 0;transition:opacity .3s,translate .3s;white-space:nowrap;color:var(--ink)}
-.lvl a.on,.lvl a:hover{color:var(--brass)}
+.lvl a.on,.lvl a:hover{color:var(--brass-t)}
 .lvl a.on b,.lvl a:hover b{opacity:1;translate:0 0}
 .lvl a:focus-visible{outline:2px solid var(--brass);outline-offset:4px}
 @media (min-width:1360px){.lvl{display:flex}}
@@ -292,7 +293,13 @@ dialog::backdrop{background:rgb(0 0 0/.6)}
 .strip{align-items:center;outline:none}
 .strip img{flex:none;height:100%;width:auto;max-width:88vw;object-fit:contain;scroll-snap-align:center}
 @media (max-width:700px){.strip{gap:10px}.strip img{height:auto;width:88vw;max-height:100%}}
-.vn{display:flex;justify-content:center;gap:12px;padding-bottom:16px}
+.vn{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px;padding:0 18px 16px}
+#vc{min-width:60px;text-align:center;color:var(--soft);font-size:14px;font-variant-numeric:tabular-nums}
+.vcta{min-height:46px;margin-inline-start:12px}
+dialog[open]{display:flex;flex-direction:column}
+.vh,.vn{flex:none}
+.strip{flex:1 1 0;min-height:0;height:auto}
+@media (max-width:700px){.vcta{margin-inline-start:0}}
 
 @media (max-width:1000px){.lead{grid-template-columns:1fr;align-items:start}.lead p{max-width:52ch}}
 @media (max-width:900px){
@@ -318,7 +325,7 @@ dialog::backdrop{background:rgb(0 0 0/.6)}
 /* language switch */
 .hr{display:flex;align-items:center;gap:clamp(12px,2vw,24px)}
 .lang{background:none;border:0;color:var(--soft);font:400 14px "IBM Plex Sans Hebrew";letter-spacing:.06em;min-height:44px;min-width:44px;padding:0 4px;cursor:pointer}
-.lang:hover{color:var(--brass)}
+.lang:hover{color:var(--brass-t)}
 /* English (LTR): mirror the few physical directions */
 [dir=ltr] .dim i,[dir=ltr] nav a:not(.btn)::after,[dir=ltr] .steps::before,[dir=ltr] .rsteps li::before,[dir=ltr] .prog,[dir=ltr] .dots2 i.on::after{transform-origin:left}
 [dir=ltr] .dim::before{right:auto;left:0}[dir=ltr] .dim::after{left:auto;right:0}
@@ -329,6 +336,12 @@ dialog::backdrop{background:rgb(0 0 0/.6)}
 [dir=ltr] .sheet.open{clip-path:circle(150% at calc(100% - 52px) 36px)}
 [dir=ltr] .bub,[dir=ltr] .dots{border-radius:14px 4px 14px 14px}
 [dir=ltr] .lvl a b{direction:ltr}
+[dir=ltr] .hero h1{max-width:16ch}
+@media (max-width:1499px){[dir=ltr] .lvl{display:none}}
+/* mobile: a start button in the header (the language switch moves into the menu) */
+.mcta{display:none}
+@media (max-width:700px){.mcta{display:inline-flex;min-height:42px;padding:0 16px;font-size:14px}.hd>.hr>.lang{display:none}.hr{gap:8px}}
+@media (max-width:420px){.brand img{height:34px}}
 @media (prefers-reduced-motion:reduce){[dir=ltr] .frame .real{clip-path:none}}
 @media (prefers-reduced-motion:reduce){.plan .walls path{stroke-dashoffset:0!important}*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.frame .real,.pj .ph{clip-path:none}.rv,.steps li,.pj>div:last-child{opacity:1;transform:none}.steps::before{transform:none}.steps li::after{scale:1}.pj .ph img{scale:1}}
 </style>
@@ -345,6 +358,7 @@ dialog::backdrop{background:rgb(0 0 0/.6)}
     <a class="btn" href="#brief" data-en="Start a project">מתחילים פרויקט</a>
   </nav>
   <button class="lang" id="lang"></button>
+  <a class="btn mcta" href="#brief" data-en="Start">מתחילים</a>
   <button class="menu" id="mOpen" aria-expanded="false" aria-controls="sheet" data-en="Menu">תפריט</button>
   </div>
 </div></header>
@@ -377,7 +391,7 @@ dialog::backdrop{background:rgb(0 0 0/.6)}
   </div>
   <div class="cmp rv" id="cmp">
     <img src="gz-kitchen.jpg" alt="מטבח שחור עם אי לבן בגבעת זאב, כפי שנבנה" data-en-alt="Black kitchen with a white island in Givat Ze'ev, as built">
-    <img class="top" src="gz-kitchen-sketch.webp" alt="אותו מטבח כסקיצת קווים" data-en-alt="The same kitchen as a line sketch">
+    <img class="top" src="gz-kitchen-sketch.jpg" alt="אותו מטבח כסקיצת קווים" data-en-alt="The same kitchen as a line sketch">
     <span class="lb a" data-en="Sketch">סקיצה</span><span class="lb b" data-en="Built">בפועל</span>
     <input dir="ltr" type="range" min="0" max="100" value="50" id="rng" aria-label="השוואה בין הסקיצה למטבח הגמור" data-en-label="Compare the sketch with the finished kitchen">
     <div class="hand"><div class="knob">⟷</div></div>
@@ -484,7 +498,7 @@ dialog::backdrop{background:rgb(0 0 0/.6)}
     <aside class="wa" id="wa" aria-label="ההודעה שתישלח בוואטסאפ" data-en-label="The message that will be sent on WhatsApp">
       <div class="lbl" data-en="Your message to Shira">ההודעה שלכם לשירה</div>
       <div class="dots" id="dots"><i></i><i></i><i></i></div><div class="bub" id="bub"></div>
-      <a class="btn send" id="send" href="#" target="_blank" rel="noopener" data-en="Send on WhatsApp">שליחה בוואטסאפ</a>
+      <a class="btn send" id="send" href="#" target="_blank" rel="noopener"><svg class="wai" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></svg><span data-en="Send on WhatsApp">שליחה בוואטסאפ</span></a>
       <p class="note" data-en="Or call +972-54-721-2583">או בטלפון 054-7212583</p>
     </aside>
   </div>
@@ -513,11 +527,11 @@ dialog::backdrop{background:rgb(0 0 0/.6)}
   <nav><a href="#projects"><span data-en="Projects">פרויקטים</span><i class="fw">←</i></a><a href="#sketch"><span data-en="From sketch to home">מהסקיצה לבית</span><i class="fw">←</i></a><a href="#process"><span data-en="Process">תהליך עבודה</span><i class="fw">←</i></a><a href="#words"><span data-en="Testimonials">המלצות</span><i class="fw">←</i></a></nav>
   <div class="sft"><a class="btn" href="#brief" data-en="Start a project">מתחילים פרויקט</a><button class="lang" id="lang2" style="align-self:center"></button><p><a href="tel:+972547212583" data-en="+972-54-721-2583">054-7212583</a><a href="mailto:shira@sgarch.co.il">shira@sgarch.co.il</a></p></div>
 </div>
-<div class="stick" id="stick"><a class="btn" id="send2" href="#" target="_blank" rel="noopener" data-en="Send on WhatsApp">שליחה בוואטסאפ</a></div>
+<div class="stick" id="stick"><a class="btn" id="send2" href="#" target="_blank" rel="noopener"><svg class="wai" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></svg><span data-en="Send on WhatsApp">שליחה בוואטסאפ</span></a></div>
 <dialog id="dv" aria-labelledby="vt">
   <div class="vh"><div><h3 id="vt"></h3><small id="vs"></small></div><button id="vx" aria-label="סגירה" data-en-label="Close">✕</button></div>
   <div class="strip" id="strip" tabindex="0"></div>
-  <div class="vn"><button id="vp" aria-label="התמונה הקודמת" data-en-label="Previous photo" class="bk">→</button><button id="vnx" aria-label="התמונה הבאה" data-en-label="Next photo" class="fw">←</button></div>
+  <div class="vn"><button id="vp" aria-label="התמונה הקודמת" data-en-label="Previous photo" class="bk">→</button><small id="vc" dir="ltr"></small><button id="vnx" aria-label="התמונה הבאה" data-en-label="Next photo" class="fw">←</button><a class="btn vcta" id="vcta" href="#brief"><span data-en="Want something like this?">רוצים משהו כזה?</span> <span class="fw" aria-hidden="true">←</span></a></div>
 </dialog>
 
 <script src="config.js?v=2"></script>
@@ -546,14 +560,28 @@ renderGrid();
 (async()=>{const C=window.SITE_CFG;if(!C||!C.url||!C.key)return;
   try{const r=await fetch(`${C.url}/rest/v1/projects?select=*&hidden=eq.false&order=sort.asc`,{headers:{apikey:C.key,Authorization:'Bearer '+C.key}});
     if(!r.ok)return;const rows=await r.json();if(!Array.isArray(rows)||!rows.length)return;
-    P=rows.map(x=>({t:x.title,m:x.place,te:x.title_en||'',me:x.place_en||'',c:x.big?'big':'',img:Array.isArray(x.images)?x.images:[]}));renderGrid();if(window.__bs)window.__bs();
-  }catch(e){}})();
+    P=rows.map(x=>({id:x.id,t:x.title,m:x.place,te:x.title_en||'',me:x.place_en||'',c:x.big?'big':'',img:Array.isArray(x.images)?x.images:[]}));renderGrid();if(window.__bs)window.__bs();
+  }catch(e){}finally{openFromHash()}})();
 
 const dv=document.getElementById('dv'),strip=document.getElementById('strip');
-grid.addEventListener('click',e=>{const b=e.target.closest('.pj');if(!b)return;const p=P[b.dataset.i];
+/* project gallery: #p/<id> opens it directly, so a single project can be sent on WhatsApp */
+const pkey=(p,i)=>p.id||String(i),vc=document.getElementById('vc');let curP=-1,vio=null;
+function openP(i){const p=P[i];if(!p)return;curP=i;
   document.getElementById('vt').textContent=tt(p);document.getElementById('vs').textContent=mm(p);
-  strip.innerHTML=p.img.map((n,k)=>`<img src="${esc(src(n))}" alt="${esc(alt(p))}, ${en()?'photo':'תמונה'} ${k+1}">`).join('');
-  dv.showModal();strip.scrollLeft=0;strip.focus();});
+  strip.innerHTML=p.img.map((n,k)=>`<img src="${esc(src(n))}" alt="${esc(alt(p))}, ${en()?'photo':'תמונה'} ${k+1}" data-k="${k}">`).join('');
+  vc.textContent=p.img.length>1?`1 / ${p.img.length}`:'';
+  /* counter = first photo that is mostly in view (several can be visible on wide screens) */
+  const vis=new Set();if(vio)vio.disconnect();vio=new IntersectionObserver(es=>{es.forEach(e=>{const k=+e.target.dataset.k;e.isIntersecting?vis.add(k):vis.delete(k)});if(vis.size&&p.img.length>1)vc.textContent=`${Math.min(...vis)+1} / ${p.img.length}`},{root:strip,threshold:.6});
+  strip.querySelectorAll('img').forEach(im=>vio.observe(im));
+  history.replaceState(null,'',location.pathname+location.search+'#p/'+pkey(p,i));
+  if(!dv.open)dv.showModal();strip.scrollLeft=0;strip.focus();}
+grid.addEventListener('click',e=>{const b=e.target.closest('.pj');if(b)openP(+b.dataset.i)});
+dv.addEventListener('close',()=>{curP=-1;if(location.hash.startsWith('#p/'))history.replaceState(null,'',location.pathname+location.search)});
+function openFromHash(){const m=location.hash.match(/^#p\/(.+)$/);if(!m)return;const i=P.findIndex((p,j)=>pkey(p,j)===decodeURIComponent(m[1]));if(i>=0)openP(i)}
+if(!(window.SITE_CFG&&window.SITE_CFG.url))openFromHash();
+document.getElementById('vcta').onclick=e=>{e.preventDefault();const p=P[curP];dv.close();
+  const msg=document.getElementById('msg');if(p&&!msg.value.trim())msg.value=en()?`I saw the "${tt(p)}" project on your website and loved it.`:`ראיתי באתר את הפרויקט "${tt(p)}" ואהבתי.`;
+  upd();document.getElementById('brief').scrollIntoView({behavior:calm?'auto':'smooth'})};
 /* hero: newest projects crossfade slowly after the sketch intro */
 const frame=document.querySelector('.frame'),heroT=document.getElementById('heroT'),dots2=document.getElementById('dots2'),psB=document.getElementById('heroPs');
 const SD=6000,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
