@@ -85,16 +85,36 @@ nav .btn:hover{background:var(--ink);color:var(--bg)}
 .frame .tag{position:absolute;bottom:18px;inset-inline-start:18px;border:0;color:var(--ink);font:400 14px "IBM Plex Sans Hebrew";background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(8px);padding:0 16px;min-height:44px;border-radius:999px;cursor:pointer;animation:fade .6s .8s both;transition:background .3s}
 .frame .tag:hover{background:var(--bg)}
 .frame .sl{opacity:0;transition:opacity 1.5s ease}
-.frame .sl.on{opacity:1;z-index:1;animation:kb 8s ease-out both}
+.frame .sl.on{opacity:1;z-index:1;animation:kb 9s ease-out both}
 .frame .sl.was{opacity:1;transition:none}
-.frame .tag,.frame .ps,.dots2{z-index:2}
-@keyframes kb{from{scale:1.04}to{scale:1}}
+.frame .tag,.frame .ps{z-index:2}
+@keyframes kb{from{scale:1.025}to{scale:1}}
+/* pleat transition: the next photo comes in through soft vertical folds, like light through sheer linen.
+   Each fold fills from the reading-start side. Falls back to the crossfade where masks or @property are missing. */
+@property --pl{syntax:'<percentage>';inherits:false;initial-value:130%}
+.frame{--pd:270deg;--pm:-3vw;--pw:11vw}
+[dir=ltr] .frame{--pd:90deg;--pm:3vw}
+.frame.pleat .sl{transition:none}
+.frame.pleat .sl.on.enter{-webkit-mask-image:linear-gradient(var(--pd),#000 calc(var(--pl) - 30%),transparent var(--pl));mask-image:linear-gradient(var(--pd),#000 calc(var(--pl) - 30%),transparent var(--pl));-webkit-mask-size:var(--pw) 100%;mask-size:var(--pw) 100%;-webkit-mask-repeat:repeat;mask-repeat:repeat;animation:kb 9s ease-out both,pleat 1.9s cubic-bezier(.7,0,.25,1) both}
+@keyframes pleat{from{--pl:0%;-webkit-mask-position:0 0;mask-position:0 0}to{--pl:130%;-webkit-mask-position:var(--pm) 0;mask-position:var(--pm) 0}}
+@media (max-width:700px){.frame{--pw:22vw}}
+/* project strip under the hero: the visitor picks, the slideshow is only the background rhythm */
+.hstrip{display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:clamp(12px,2vw,28px);margin:14px 0 0;padding:0;list-style:none;animation:fade .6s .8s both}
+.hstrip[hidden]{display:none}
+.hstrip button{all:unset;box-sizing:border-box;display:block;width:100%;min-height:44px;cursor:pointer;padding:14px 0 2px;position:relative;color:var(--soft);transition:color .3s}
+.hstrip button::before,.hstrip button::after{content:"";position:absolute;top:0;inset-inline:0;height:1px;background:var(--line)}
+.hstrip button::after{background:var(--brass);transform:scaleX(0);transform-origin:right}
+.hstrip button.on{color:var(--ink)}
+.hstrip button.on::after{animation:dfill var(--sd,7s) linear both}
+.frame.paused~.hstrip button.on::after,.hstrip.still button.on::after{animation:none;transform:none}
+.hstrip button:hover{color:var(--ink)}
+.hstrip button:focus-visible{outline:2px solid var(--brass);outline-offset:4px}
+.hstrip i{font-style:normal;font-size:12px;color:var(--brass-t);letter-spacing:.06em;display:block;margin-bottom:4px}
+.hstrip b{font-weight:400;font-size:15px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hstrip span{font-size:13px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:700px){.hstrip{gap:10px}.hstrip b,.hstrip span{display:none}.hstrip button{padding-top:10px}}
 .frame .ps{position:absolute;bottom:18px;inset-inline-end:18px;width:44px;height:44px;border-radius:50%;border:0;background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(8px);color:var(--ink);cursor:pointer;font-size:13px;animation:fade .6s .8s both;display:grid;place-items:center}
 .frame .ps:focus-visible,.frame .tag:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
-.dots2{position:absolute;bottom:34px;left:50%;translate:-50% 0;display:flex;gap:6px;animation:fade .6s .8s both}
-.dots2 i{width:18px;height:2px;background:color-mix(in srgb,#fff 55%,transparent);border-radius:2px;overflow:hidden;position:relative}
-.dots2 i.on::after{content:"";position:absolute;inset:0;background:#fff;transform-origin:right;animation:dfill var(--sd,6s) linear both}
-.frame.paused .dots2 i.on::after{animation-play-state:paused}
 @keyframes dfill{from{transform:scaleX(0)}}
 /* headline reveal */
 .hl .ln{display:block;overflow:hidden;padding-bottom:.08em}
@@ -310,7 +330,7 @@ dialog[open]{display:flex;flex-direction:column}
 .lang{background:none;border:0;color:var(--soft);font:400 14px "IBM Plex Sans Hebrew";letter-spacing:.06em;min-height:44px;min-width:44px;padding:0 4px;cursor:pointer}
 .lang:hover{color:var(--brass-t)}
 /* English (LTR): mirror the few physical directions */
-[dir=ltr] .dim i,[dir=ltr] nav a:not(.btn)::after,[dir=ltr] .steps::before,[dir=ltr] .rsteps li::before,[dir=ltr] .prog,[dir=ltr] .dots2 i.on::after{transform-origin:left}
+[dir=ltr] .dim i,[dir=ltr] nav a:not(.btn)::after,[dir=ltr] .steps::before,[dir=ltr] .rsteps li::before,[dir=ltr] .prog,[dir=ltr] .hstrip button::after{transform-origin:left}
 [dir=ltr] .dim::before{right:auto;left:0}[dir=ltr] .dim::after{left:auto;right:0}
 [dir=ltr] .dim span{translate:-50% 0}
 [dir=ltr] .sheet{clip-path:circle(0 at calc(100% - 52px) 36px)}
@@ -357,9 +377,9 @@ dialog[open]{display:flex;flex-direction:column}
     <div class="frame">
       <img class="real" src="m3-living.jpg" fetchpriority="high" alt="סלון בבית פרטי ברמת בית שמש: וילונות שקופים, ספרייה מעץ ומתכת וכורסאות בגוון אבן" data-en-alt="Living room in a private house in Ramat Beit Shemesh: sheer curtains, a wood and metal bookcase and stone-toned armchairs">
       <button class="tag" id="heroP"><span id="heroT">בית פרטי ברמת בית שמש</span> <span aria-hidden="true" class="fw">←</span></button>
-      <div class="dots2" id="dots2" aria-hidden="true"></div>
       <button class="ps" id="heroPs" aria-label="עצירת התמונות המתחלפות">❚❚</button>
     </div>
+    <ol class="hstrip" id="hstrip" hidden></ol>
   </div>
 </section>
 
@@ -547,8 +567,8 @@ document.getElementById('vcta').onclick=e=>{e.preventDefault();const p=P[curP];d
   const msg=document.getElementById('msg');if(p&&!msg.value.trim())msg.value=en()?`I saw the "${tt(p)}" project on your website and loved it.`:`ראיתי באתר את הפרויקט "${tt(p)}" ואהבתי.`;
   upd();document.getElementById('brief').scrollIntoView({behavior:calm?'auto':'smooth'})};
 /* hero: opens on the photo, then newest projects crossfade slowly */
-const frame=document.querySelector('.frame'),heroT=document.getElementById('heroT'),dots2=document.getElementById('dots2'),psB=document.getElementById('heroPs');
-const SD=6500,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const frame=document.querySelector('.frame'),heroT=document.getElementById('heroT'),hs=document.getElementById('hstrip'),psB=document.getElementById('heroPs');
+const SD=7000,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let slides=[],si=0,st=0,paused=calm,started=false;
 /* a slide must be sharp in a wide frame: at least 1200px wide and not portrait.
    Each project offers its first fitting photo among its first 3; up to 3 projects join the opening photo (4 slides).
@@ -556,7 +576,14 @@ let slides=[],si=0,st=0,paused=calm,started=false;
 const MINW=1200,MAXS=3;let gen=0;
 const fits=u=>new Promise(r=>{const im=new Image();im.onload=()=>r(im.naturalWidth>=MINW&&im.naturalWidth>=im.naturalHeight);im.onerror=()=>r(false);im.src=src(u)});
 async function pickPhoto(p){for(const u of p.img.slice(0,3))if(await fits(u))return u;return null}
-function setDots(){dots2.innerHTML=slides.map(()=>'<i></i>').join('');dots2.style.setProperty('--sd',SD+'ms');if(si>=slides.length)si=0;show(si,true)}
+function setDots(){
+  hs.style.setProperty('--n',slides.length);hs.style.setProperty('--sd',SD+'ms');hs.classList.toggle('still',calm);
+  hs.innerHTML=slides.map((x,j)=>{const p=P[x.i];return p?`<li><button type="button" data-j="${j}" aria-label="${esc(tt(p))}"><i dir="ltr">0${j+1}</i><b>${esc(tt(p))}</b><span>${esc(mm(p))}</span></button></li>`:''}).join('');
+  hs.hidden=slides.length<2;if(si>=slides.length)si=0;show(si,true)}
+/* hs (project strip): a click on another project shows it; a click on the one showing opens its gallery */
+hs.onclick=e=>{const b=e.target.closest('button');if(!b)return;const j=+b.dataset.j;
+  if(j===si){document.getElementById('heroP').click();return}show(j);tick()};
+if(!calm&&window.CSS&&CSS.registerProperty&&CSS.supports('mask-image','linear-gradient(#000,#000)'))frame.classList.add('pleat');
 const loaded=new Promise(r=>document.readyState==='complete'?r():addEventListener('load',r,{once:true}));
 async function buildSlides(){
   const g=++gen;
@@ -575,8 +602,8 @@ async function buildSlides(){
   setDots();if(started)tick();
 }
 const heroTitle=()=>{heroT.textContent=P[slides[si]?.i??0]?tt(P[slides[si]?.i??0]):''};
-function show(k,silent){const prev=slides[si]?.el;slides.forEach((x,j)=>{x.el.classList.remove('was');x.el.classList.toggle('on',j===k)});if(!silent&&prev&&prev!==slides[k].el){prev.classList.add('was');setTimeout(()=>prev.classList.remove('was'),1600)}si=k;heroTitle();
-  [...dots2.children].forEach((d,j)=>{d.classList.remove('on');if(j===k){void d.offsetWidth;d.classList.add('on')}})}
+function show(k,silent){const prev=slides[si]?.el;slides.forEach((x,j)=>{x.el.classList.remove('was','enter');x.el.classList.toggle('on',j===k)});if(!silent&&prev&&prev!==slides[k].el){slides[k].el.classList.add('enter');prev.classList.add('was');setTimeout(()=>prev.classList.remove('was'),2000)}si=k;heroTitle();
+  hs.querySelectorAll('button').forEach((d,j)=>{d.classList.remove('on');d.removeAttribute('aria-current');if(j===k){void d.offsetWidth;d.classList.add('on');d.setAttribute('aria-current','true')}})}
 let inView=true;
 function tick(){clearTimeout(st);if(paused||!inView||document.hidden||slides.length<2)return;st=setTimeout(()=>{show((si+1)%slides.length);tick()},SD)}
 const psLabel=()=>{psB.textContent=paused?'▶':'❚❚';psB.setAttribute('aria-label',en()?(paused?'Play the slideshow':'Pause the slideshow'):(paused?'הפעלת התמונות המתחלפות':'עצירת התמונות המתחלפות'))};
@@ -668,7 +695,7 @@ function applyLang(){
   document.querySelectorAll('.bk').forEach(el=>el.textContent=en()?'←':'→');
   document.querySelectorAll('.lang').forEach(b=>{b.textContent=en()?'עב':'EN';b.lang=en()?'he':'en';b.setAttribute('aria-label',en()?'עברית':'English')});
   document.title=META[lang].title;document.querySelector('meta[name=description]').content=META[lang].desc;
-  renderGrid();heroTitle();psLabel();showQ();renderChips();upd();
+  renderGrid();setDots();psLabel();showQ();renderChips();upd();
 }
 function setLang(l){lang=l;try{localStorage.setItem('lang',l)}catch(e){}
   const u=new URL(location.href);if(en())u.searchParams.set('lang','en');else u.searchParams.delete('lang');history.replaceState(null,'',u);applyLang();document.querySelectorAll('.pj').forEach(b=>b.classList.add('in'))}
