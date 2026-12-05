@@ -111,18 +111,6 @@ nav .btn:hover{background:var(--ink);color:var(--bg)}
 .pj.in .ph img{scale:1}
 .pj>div:last-child{opacity:0;transition:opacity .8s .5s}
 .pj.in>div:last-child{opacity:1}
-/* sketch to home */
-.cmp{position:relative;aspect-ratio:3/2;max-height:80vh;width:100%;overflow:hidden;touch-action:pan-y;cursor:ew-resize;user-select:none}
-.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
-.cmp .top{clip-path:inset(0 0 0 var(--p,50%))}
-.cmp .hand{position:absolute;top:0;bottom:0;left:var(--p,50%);width:1px;background:var(--brass);pointer-events:none}
-.cmp .hand::before,.cmp .hand::after{content:"";position:absolute;left:-8px;width:17px;height:1px;background:var(--brass)}
-.cmp .hand::before{top:12px}.cmp .hand::after{bottom:12px}
-.cmp .knob{position:absolute;top:50%;left:50%;translate:-50% -50%;width:56px;height:56px;border-radius:50%;background:var(--bg);border:1px solid var(--brass);display:grid;place-items:center;color:var(--brass);font-size:15px;box-shadow:0 10px 30px rgb(0 0 0/.18)}
-.cmp .lb{position:absolute;top:16px;padding:6px 14px;border-radius:999px;background:color-mix(in srgb,var(--bg) 85%,transparent);font-size:13px;pointer-events:none}
-.cmp .lb.a{right:16px}.cmp .lb.b{left:16px}
-.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
-.cmp input:focus-visible~.hand .knob{outline:2px solid var(--brass);outline-offset:3px}
 /* cursor */
 
 /* projects */
@@ -375,20 +363,6 @@ dialog[open]{display:flex;flex-direction:column}
   </div>
 </section>
 
-<section class="wrap band" id="sketch">
-  <div class="head rv">
-    <h2 data-en="From sketch to home">מהסקיצה לבית</h2>
-    <p data-en="This is how it started: a kitchen in Givat Ze'ev, from the first lines on paper to what was built. Drag the line.">ככה זה התחיל: מטבח בגבעת זאב, מהקווים הראשונים על הנייר ועד מה שנבנה. גררו את הקו.</p>
-  </div>
-  <div class="cmp rv" id="cmp">
-    <img src="gz-kitchen.jpg" alt="מטבח שחור עם אי לבן בגבעת זאב, כפי שנבנה" data-en-alt="Black kitchen with a white island in Givat Ze'ev, as built">
-    <img class="top" src="gz-kitchen-sketch.jpg" alt="אותו מטבח כסקיצת קווים" data-en-alt="The same kitchen as a line sketch">
-    <span class="lb a" data-en="Sketch">סקיצה</span><span class="lb b" data-en="Built">בפועל</span>
-    <input dir="ltr" type="range" min="0" max="100" value="50" id="rng" aria-label="השוואה בין הסקיצה למטבח הגמור" data-en-label="Compare the sketch with the finished kitchen">
-    <div class="hand"><div class="knob">⟷</div></div>
-  </div>
-</section>
-
 <section class="wrap band" id="projects">
   <div class="head rv">
     <h2 data-en="Selected projects">פרויקטים נבחרים</h2>
@@ -507,15 +481,14 @@ dialog[open]{display:flex;flex-direction:column}
 
 <nav class="lvl" id="lvl" aria-label="ניווט בעמוד" data-en-label="Page navigation">
   <a href="#top"><i></i><span>±0.00</span><b data-en="Opening">פתיחה</b></a>
-  <a href="#sketch"><i></i><span>+3.20</span><b data-en="From sketch to home">מהסקיצה לבית</b></a>
-  <a href="#projects"><i></i><span>+6.40</span><b data-en="Projects">פרויקטים</b></a>
-  <a href="#process"><i></i><span>+9.60</span><b data-en="Process">תהליך עבודה</b></a>
-  <a href="#words"><i></i><span>+12.80</span><b data-en="Testimonials">המלצות</b></a>
-  <a href="#brief"><i></i><span>+16.00</span><b data-en="Start a project">מתחילים פרויקט</b></a>
+  <a href="#projects"><i></i><span>+3.20</span><b data-en="Projects">פרויקטים</b></a>
+  <a href="#process"><i></i><span>+6.40</span><b data-en="Process">תהליך עבודה</b></a>
+  <a href="#words"><i></i><span>+9.60</span><b data-en="Testimonials">המלצות</b></a>
+  <a href="#brief"><i></i><span>+12.80</span><b data-en="Start a project">מתחילים פרויקט</b></a>
 </nav>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="תפריט" data-en-label="Menu">
   <div class="shd"><a class="brand" href="#top"><img src="logo-dark.png" alt="שירה גולן, אדריכלות ועיצוב פנים" data-en-alt="Shira Golan, Architecture and Interior Design" width="203" height="46"></a><button class="menu x" id="mClose" style="display:inline-flex" data-en="Close">סגירה</button></div>
-  <nav><a href="#projects"><span data-en="Projects">פרויקטים</span><i class="fw">←</i></a><a href="#sketch"><span data-en="From sketch to home">מהסקיצה לבית</span><i class="fw">←</i></a><a href="#process"><span data-en="Process">תהליך עבודה</span><i class="fw">←</i></a><a href="#words"><span data-en="Testimonials">המלצות</span><i class="fw">←</i></a></nav>
+  <nav><a href="#projects"><span data-en="Projects">פרויקטים</span><i class="fw">←</i></a><a href="#process"><span data-en="Process">תהליך עבודה</span><i class="fw">←</i></a><a href="#words"><span data-en="Testimonials">המלצות</span><i class="fw">←</i></a></nav>
   <div class="sft"><a class="btn" href="#brief" data-en="Start a project">מתחילים פרויקט</a><button class="lang" id="lang2" style="align-self:center"></button><p><a href="tel:+972547212583" data-en="+972-54-721-2583">054-7212583</a><a href="mailto:shira@sgarch.co.il">shira@sgarch.co.il</a></p></div>
 </div>
 <div class="stick" id="stick"><a class="btn" id="send2" href="#" target="_blank" rel="noopener"><svg class="wai" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3z"/></svg><span data-en="Send on WhatsApp">שליחה בוואטסאפ</span></a></div>
@@ -704,18 +677,10 @@ if(en())applyLang();else document.querySelectorAll('.lang').forEach(b=>{b.textCo
 
 /* reveal on scroll */
 document.querySelectorAll('#steps li').forEach((li,i)=>li.style.setProperty('--i',i));
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);if(e.target.id==='cmp')hint()}}),{threshold:.18,rootMargin:'0px 0px -6% 0px'});window.__io=io;
-document.querySelectorAll('.rv,.pj,#steps,#cmp').forEach(el=>io.observe(el));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.18,rootMargin:'0px 0px -6% 0px'});window.__io=io;
+document.querySelectorAll('.rv,.pj,#steps').forEach(el=>io.observe(el));
 
-/* sketch vs built */
-const cmp=document.getElementById('cmp'),rng=document.getElementById('rng');
-const setP=v=>cmp.style.setProperty('--p',v+'%');
-rng.addEventListener('input',()=>setP(rng.value));setP(50);
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let hinted=false;
-function hint(){if(hinted||still)return;hinted=true;const t0=performance.now();
-  const f=t=>{const k=Math.min((t-t0)/2200,1),e=k<.5?2*k*k:1-((-2*k+2)**2)/2;const v=50+Math.sin(e*Math.PI*2)*-28;setP(v);rng.value=v;if(k<1)requestAnimationFrame(f);else{setP(50);rng.value=50}};
-  setTimeout(()=>requestAnimationFrame(f),500)}
 
 
 
