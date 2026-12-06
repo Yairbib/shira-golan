@@ -228,7 +228,7 @@ async function igSection(){
   if(!st) head=`<p class="s">הסנכרון עם אינסטגרם עוד לא הותקן.</p>`;
   else if(!st.connected) head=`<p class="s">כדי למשוך פוסטים, מדביקים כאן פעם אחת את הטוקן של אינסטגרם.</p>
     <form class="cn" id="igc"><input id="igt" type="password" autocomplete="off" placeholder="Instagram access token" aria-label="טוקן אינסטגרם"><button class="btn">חיבור</button></form>`;
-  else head=`<p class="s">מחובר ל-@${esc(st.username||'')}. ${st.last_sync_at?`נבדק לאחרונה ${fmtD(st.last_sync_at)}.`:'עוד לא נבדק.'} פוסט עם ‎#לאתר בכיתוב עולה לאתר לבד.</p>
+  else head=`<p class="s">מחובר ל-@${esc(st.username||'')}. ${st.last_sync_at?`נבדק לאחרונה ${fmtD(st.last_sync_at)}.`:'עוד לא נבדק.'} על כל פוסט חדש הבוט שואל בקבוצת הוואטסאפ ✨.</p>
     ${st.last_error?`<p class="s err">התקלה האחרונה: ${esc(st.last_error)}</p>`:''}`;
   box.innerHTML=`<div class="ihd"><h2>מאינסטגרם${inbox.length?` (${inbox.length})`:''}</h2>${st?.connected?'<button class="btn ghost" id="igs" style="min-height:40px">לבדוק עכשיו</button>':''}</div>${head}
     <div class="list">${inbox.map(it=>`<div class="igc" data-ig="${esc(it.ig_id)}"><img src="${esc(it.images[0]||'')}" alt="" loading="lazy">

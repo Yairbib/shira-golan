@@ -1,6 +1,7 @@
 // ig-sync: pulls Shira's new Instagram posts (official Instagram API with Instagram Login, never scraping),
 // copies the photos into the `photos` bucket and drops each post into public.ig_inbox for "publish / skip" in the admin.
-// A caption containing #לאתר is published straight to the site.
+// Publishing goes through the WhatsApp bot (it asks Shira about every new post). The old "#לאתר publishes by itself"
+// shortcut is off (AUTO_PUBLISH), so nothing reaches the site without her answer.
 //
 // Called by:
 //   - pg_cron once a day, with header x-sync-secret = ig_state.sync_secret
@@ -23,6 +24,7 @@ const FB = "https://graph.facebook.com/v21.0";
 const SHIRA_IG_ID = "17841401378989780"; // shiragolan_interiordesigner, as shown in the Meta dashboard (fallback lookup)
 const isIgToken = (t: string) => t.startsWith("IG");
 const PUBLISH_TAG = "#לאתר";
+const AUTO_PUBLISH = false; // 7.12.2026: off, everything goes through the bot
 const PER_RUN = 8; // new posts handled per call; the rest wait for the next run (keeps under the time limit)
 
 const db = createClient(SB_URL, SERVICE, { auth: { persistSession: false } });
@@ -245,7 +247,7 @@ async function sync(s: State) {
   // #לאתר added to a caption after the post was already pulled into the inbox
   for (const m of items) {
     const k = byId.get(m.id);
-    if (k?.status === "new" && (m.caption || "").includes(PUBLISH_TAG) && k.images?.length) {
+    if (AUTO_PUBLISH && k?.status === "new" && (m.caption || "").includes(PUBLISH_TAG) && k.images?.length) {
       await db.from("ig_inbox").update({ caption: m.caption }).eq("ig_id", m.id);
       await publish(m.id, k.title, k.title_en, k.images);
       published++;
@@ -272,7 +274,7 @@ async function sync(s: State) {
     if (e1) throw new Error("ig_inbox insert: " + e1.message);
     if (!images.length) continue;
     added++;
-    if (caption.includes(PUBLISH_TAG)) {
+    if (AUTO_PUBLISH && caption.includes(PUBLISH_TAG)) {
       await publish(m.id, sug.title, sug.title_en, images);
       published++;
     }
