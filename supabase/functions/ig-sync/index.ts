@@ -86,7 +86,8 @@ async function freshToken(s: State): Promise<string> {
 // Captions are bilingual: take the first Hebrew line and the first English line as suggested titles.
 const HEB = /[֐-׿]/;
 function cleanLine(l: string) {
-  let t = l.replace(/[#@][^\s#@]+/g, "").replace(/\p{Extended_Pictographic}|️|‍/gu, "").replace(/\s+/g, " ").trim();
+  // Instagram wraps text in invisible direction marks (U+2066-2069, U+200E/F, U+202A-202E): drop them first
+  let t = l.replace(/[\u2066-\u2069\u200e\u200f\u202a-\u202e]/g, "").replace(/[#@][^\s#@]+/g, "").replace(/\p{Extended_Pictographic}|️|‍/gu, "").replace(/\s+/g, " ").trim();
   t = t.split(/(?<=[.!?|•])\s/)[0].replace(/[\s.,:;|•\-–—]+$/, "").trim();
   if (t.length > 70) t = t.slice(0, 70).replace(/\s+\S*$/, "") + "…";
   return t;
