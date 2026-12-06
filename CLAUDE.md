@@ -62,6 +62,7 @@
 1. ב-Supabase של שירה → SQL Editor: להריץ `supabase/migrations/20261203_01_english.sql`, ואחריו `20261203_02_instagram.sql`. שניהם לא הרסניים. עד שהם רצים: האתר באנגלית מציג שמות פרויקטים בעברית, והניהול לא מציג שדות אנגלית ולא את "מאינסטגרם".
 2. פריסת הפונקציה: `brew install supabase/tap/supabase`, `supabase login` (יאיר, בדפדפן), ואז פקודת הפריסה מלמעלה.
 3. Meta: החשבון של שירה צריך להיות Professional (Business/Creator). ב-developers.facebook.com יוצרים אפליקציה עם Instagram API ‏("API setup with Instagram login"), מוסיפים את החשבון שלה (תפקיד Instagram Tester, והיא מאשרת את ההזמנה באינסטגרם), מייצרים טוקן עם `instagram_business_basic`. מצב Development מספיק לחשבון שלה בלבד, אין צורך ב-App Review.
+   מצב (6.12.2026): אפליקציית Meta נוצרה תחת החשבון של יאיר: "Shira Golan Site Sync", App ID ‏1936054354432215, מצב פיתוח, use case "Manage messaging & content on Instagram". שירה (shiragolan_interiordesigner) הוזמנה כ-Instagram Tester (Pending, היא מאשרת ב-instagram.com → Settings → Apps and websites → Tester invites). חסם: "API setup with Unified login" (מקום יצירת הטוקן) דורש לחבר business portfolio לאפליקציה.
 4. בניהול → "מאינסטגרם": מדביקים את הטוקן פעם אחת. הפונקציה בודקת אותו מול `/me`, שומרת ב-`ig_state` (לא נגיש מהדפדפן) ומרעננת לבד כשנשארים פחות מ-20 יום.
 5. "לבדוק עכשיו" בניהול מושך עד 8 פוסטים חדשים בכל לחיצה. המשיכה מה-cron רצה כל יום ב-05:00 UTC.
 
