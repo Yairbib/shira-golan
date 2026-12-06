@@ -6,6 +6,11 @@
 //   - pg_cron once a day, with header x-sync-secret = ig_state.sync_secret
 //   - the admin (signed-in editor), with body {action: "status" | "sync" | "set_token" | "restore", token?, ig_id?}
 // On first connect, posts already on Instagram are recorded as skipped (baseline); only later posts arrive as new.
+//
+// Two kinds of token work:
+//   - Instagram Login (older apps): "IG..." token, graph.instagram.com, 60 days, refreshed here.
+//   - Unified Login (Meta apps created from late 2026): system-user "EAA..." token from a Facebook Login for Business
+//     configuration, graph.facebook.com, no expiry. /me is the system user, so the Instagram account id is looked up.
 // Deploy with --no-verify-jwt (auth is checked here).
 
 import { createClient } from "npm:@supabase/supabase-js@2.45.4";
@@ -14,6 +19,9 @@ const SB_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const ANON = Deno.env.get("SUPABASE_ANON_KEY")!;
 const IG = "https://graph.instagram.com";
+const FB = "https://graph.facebook.com/v21.0";
+const SHIRA_IG_ID = "17841401378989780"; // shiragolan_interiordesigner, as shown in the Meta dashboard (fallback lookup)
+const isIgToken = (t: string) => t.startsWith("IG");
 const PUBLISH_TAG = "#לאתר";
 const PER_RUN = 8; // new posts handled per call; the rest wait for the next run (keeps under the time limit)
 
@@ -51,9 +59,9 @@ async function isEditor(req: Request): Promise<boolean> {
   return !error && data === true;
 }
 
-async function ig(path: string, token: string) {
+async function ig(path: string, token: string, base = IG) {
   const sep = path.includes("?") ? "&" : "?";
-  const r = await fetch(`${IG}${path}${sep}access_token=${encodeURIComponent(token)}`);
+  const r = await fetch(`${base}${path}${sep}access_token=${encodeURIComponent(token)}`);
   const body = await r.json().catch(() => ({}));
   if (!r.ok || body.error) throw new Error("Instagram: " + (body.error?.message || r.status));
   return body;
@@ -62,6 +70,7 @@ async function ig(path: string, token: string) {
 // Long-lived tokens last 60 days; refresh once fewer than 20 days are left (needs the token to be 24h+ old).
 async function freshToken(s: State): Promise<string> {
   if (!s.token) throw new Error("no token");
+  if (!isIgToken(s.token)) return s.token; // system-user tokens do not expire
   const left = s.token_expires_at ? Date.parse(s.token_expires_at) - Date.now() : 0;
   if (left > 20 * 864e5) return s.token;
   try {
@@ -125,9 +134,46 @@ async function copyPhotos(m: Media): Promise<string[]> {
   return out;
 }
 
+// Which API to call and which Instagram account the token belongs to.
+type Acct = { base: string; id: string; username: string };
+async function account(token: string): Promise<Acct> {
+  if (isIgToken(token)) {
+    const me = await ig("/me?fields=user_id,username", token);
+    return { base: IG, id: "me", username: me.username };
+  }
+  const tries: (() => Promise<Acct | null>)[] = [
+    async () => {
+      const r = await ig("/me/assigned_instagram_accounts?fields=id,username", token, FB);
+      const a = (r.data || [])[0];
+      return a ? { base: FB, id: a.id, username: a.username } : null;
+    },
+    async () => {
+      const r = await ig("/me/accounts?fields=instagram_business_account{id,username}", token, FB);
+      const a = (r.data || []).map((p: { instagram_business_account?: { id: string; username: string } }) => p.instagram_business_account).find(Boolean);
+      return a ? { base: FB, id: a.id, username: a.username } : null;
+    },
+    async () => {
+      const a = await ig(`/${SHIRA_IG_ID}?fields=id,username`, token, FB);
+      return { base: FB, id: a.id, username: a.username };
+    },
+  ];
+  let last = "";
+  for (const t of tries) {
+    try {
+      const a = await t();
+      if (a) return a;
+    } catch (e) {
+      last = String((e as Error).message);
+    }
+  }
+  throw new Error("no Instagram account for this token" + (last ? ` (${last})` : ""));
+}
+
 const FIELDS = "id,caption,media_type,media_url,permalink,timestamp,children{media_type,media_url}";
-const feed = async (token: string): Promise<Media[]> =>
-  (await ig(`/me/media?fields=${encodeURIComponent(FIELDS)}&limit=25`, token)).data || [];
+const feed = async (token: string, a?: Acct): Promise<Media[]> => {
+  a = a || (await account(token));
+  return (await ig(`/${a.id}/media?fields=${encodeURIComponent(FIELDS)}&limit=25`, token, a.base)).data || [];
+};
 
 // Publish an inbox row as a project, on top of the list.
 async function publish(igId: string, title: string, titleEn: string, images: string[]) {
@@ -175,7 +221,8 @@ async function restore(s: State, igId: string) {
   if (error || !row) throw new Error("not found");
   let images: string[] = row.images || [];
   if (!images.length) {
-    const m: Media = await ig(`/${encodeURIComponent(igId)}?fields=${encodeURIComponent(FIELDS)}`, await freshToken(s));
+    const token = await freshToken(s);
+    const m: Media = await ig(`/${encodeURIComponent(igId)}?fields=${encodeURIComponent(FIELDS)}`, token, isIgToken(token) ? IG : FB);
     images = await copyPhotos(m);
   }
   if (!images.length) throw new Error("no photos in this post");
@@ -261,10 +308,11 @@ Deno.serve(async (req) => {
     if (!viaCron && body.action === "set_token") {
       const token = String(body.token || "").trim();
       if (!token) return json({ error: "missing token" }, 400);
-      const me = await ig("/me?fields=user_id,username", token); // throws if the token is wrong
-      await setState({ token, username: me.username, token_expires_at: new Date(Date.now() + 60 * 864e5).toISOString(), last_error: null });
+      const a = await account(token); // throws if the token is wrong
+      const days = isIgToken(token) ? 60 : 3650; // system-user tokens do not expire
+      await setState({ token, username: a.username, token_expires_at: new Date(Date.now() + days * 864e5).toISOString(), last_error: null });
       const existing = await baseline(token);
-      return json({ connected: true, username: me.username, existing });
+      return json({ connected: true, username: a.username, existing });
     }
     if (!s.token) return json({ error: "not connected" }, 400);
     if (!viaCron && body.action === "restore") return json(await restore(s, String(body.ig_id || "")));
