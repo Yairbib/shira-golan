@@ -64,9 +64,9 @@ header.s{background:rgb(18 17 15/.92);backdrop-filter:blur(10px);-webkit-backdro
 .menu.open{opacity:1;visibility:visible;transition:opacity .5s}
 .menu .hd{flex:none}
 .menu>.wrap{width:100%}
-.mbody{flex:1;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(40px,7vw,120px);align-items:end;padding-block:clamp(32px,6vh,80px) clamp(32px,7vh,90px)}
-.mnav{display:flex;flex-direction:column;gap:clamp(6px,1.4vh,14px)}
-.mnav a{font:200 clamp(38px,5.6vw,76px)/1.1 "IBM Plex Sans Hebrew";letter-spacing:-.01em;display:flex;align-items:baseline;gap:22px;width:max-content;max-width:100%;color:var(--ink);transition:color .4s}
+.mbody{flex:1;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(40px,7vw,120px);align-items:center;padding-block:clamp(32px,6vh,80px)}
+.mnav{display:flex;flex-direction:column;gap:clamp(4px,1vh,10px)}
+.mnav a{font:300 clamp(22px,2.1vw,30px)/1.5 "IBM Plex Sans Hebrew";letter-spacing:.01em;display:flex;align-items:baseline;gap:18px;width:max-content;max-width:100%;color:var(--ink);transition:color .4s}
 .mnav a small{font:400 12px "IBM Plex Sans Hebrew";letter-spacing:.2em;color:var(--cu-t);direction:ltr}
 .mnav a:hover{color:var(--cu-t)}
 .mside{display:flex;flex-direction:column;gap:28px;font-size:15px;color:var(--soft)}
@@ -86,19 +86,19 @@ header.s{background:rgb(18 17 15/.92);backdrop-filter:blur(10px);-webkit-backdro
 
 /* intro */
 .intro{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(32px,6vw,110px);align-items:end}
-.intro h1{font-size:clamp(40px,6vw,84px);max-width:14ch}
+.intro h1{font-size:clamp(28px,3.2vw,44px);font-weight:300;line-height:1.3;max-width:18ch}
 .intro p{color:var(--soft);font-size:18px;max-width:38ch;margin-bottom:26px}
 
 /* projects */
 .head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:clamp(36px,5vw,64px)}
-.head h2{font-size:clamp(34px,4.4vw,58px)}
+.head h2{font-size:clamp(24px,2.4vw,34px);font-weight:300}
 .head p{color:var(--soft);max-width:34ch}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:row dense;gap:clamp(18px,2.4vw,36px) clamp(14px,2vw,28px)}
 .pj{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:16px}
 .pj .ph{overflow:hidden;flex:1;min-height:240px;background:var(--panel)}
 .pj img{width:100%;height:100%;object-fit:cover;filter:saturate(.92);transition:transform 1.4s cubic-bezier(.2,.7,.2,1),filter .8s}
 .pj:hover img{transform:scale(1.02);filter:none}
-.pj h3{font-size:21px;font-weight:300}
+.pj h3{font-size:17px;font-weight:300;letter-spacing:.01em}
 .pj small{color:var(--soft);font-size:14px}
 .pj.big{grid-column:span 2;grid-row:span 2}
 .pj.big .ph{min-height:520px}
@@ -107,31 +107,33 @@ header.s{background:rgb(18 17 15/.92);backdrop-filter:blur(10px);-webkit-backdro
 /* about */
 .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(40px,7vw,120px);align-items:center}
 .about img{width:100%;aspect-ratio:8/9;object-fit:cover}
-.about h2{font-size:clamp(34px,4.4vw,58px);margin-bottom:clamp(26px,3vw,40px)}
+.about h2{font-size:clamp(26px,2.6vw,36px);font-weight:300}
+.role{color:var(--soft);margin:10px 0 clamp(26px,3vw,38px);max-width:44ch}
+.pull{font:300 clamp(19px,1.7vw,24px)/1.5 "IBM Plex Sans Hebrew";color:var(--cu-t);margin-bottom:22px}
 .atext{display:flex;flex-direction:column;gap:18px;color:var(--soft);max-width:52ch}
-.sig{margin-top:32px;font:200 26px "IBM Plex Sans Hebrew";color:var(--cu-t)}
+.sig{margin-top:28px;font:300 20px "IBM Plex Sans Hebrew";color:var(--cu-t)}
 /* process */
 .dark2{background:var(--panel)}
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(36px,4vw,56px) clamp(24px,4vw,64px);counter-reset:s}
 .steps li{border-top:1px solid var(--line);padding-top:22px}
 .steps span{display:block;font-size:12px;letter-spacing:.2em;color:var(--cu-t);margin-bottom:12px;direction:ltr;text-align:start}
-.steps b{display:block;font:300 22px/1.3 "IBM Plex Sans Hebrew";margin-bottom:10px}
+.steps b{display:block;font:300 18px/1.4 "IBM Plex Sans Hebrew";margin-bottom:10px}
 .steps p{font-size:15px;color:var(--soft);max-width:34ch}
 
 /* testimonials */
 .words{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(36px,7vw,120px);align-items:center}
 .words img{aspect-ratio:4/5;object-fit:cover;width:100%;filter:saturate(.9)}
 .qs{display:flex;flex-direction:column;gap:clamp(40px,5vw,64px)}
-blockquote{margin:0;font:200 clamp(22px,2.3vw,32px)/1.45 "IBM Plex Sans Hebrew"}
+blockquote{margin:0;font:300 clamp(18px,1.6vw,23px)/1.6 "IBM Plex Sans Hebrew"}
 blockquote footer{font:400 14px "IBM Plex Sans Hebrew";color:var(--soft);margin-top:18px;letter-spacing:.02em}
 
 /* contact */
 .contact{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(40px,7vw,120px);align-items:start}
-.contact h2{font-size:clamp(36px,5vw,68px);max-width:12ch}
+.contact h2{font-size:clamp(26px,2.8vw,40px);font-weight:300;line-height:1.3;max-width:16ch}
 .contact .sub{color:var(--soft);margin-top:24px;max-width:36ch}
 .cl{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .cl li{border-bottom:1px solid var(--line)}
-.cl a{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:20px 0;min-height:64px;font-size:clamp(17px,1.6vw,20px);transition:color .4s}
+.cl a{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:18px 0;min-height:60px;font-size:16px;transition:color .4s}
 .cl a small{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--soft)}
 .cl a:hover{color:var(--cu-t)}
 .cl a .v{direction:ltr;unicode-bidi:isolate}
@@ -145,7 +147,7 @@ dialog{border:0;padding:0;width:100%;max-width:100%;height:100%;max-height:100%;
 dialog::backdrop{background:rgb(0 0 0/.8)}
 dialog[open]{display:flex;flex-direction:column}
 .vh{flex:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px max(6vw,20px)}
-.vh h3{font-size:clamp(24px,2.8vw,36px)}
+.vh h3{font-size:clamp(20px,1.8vw,26px);font-weight:300}
 .vh small{color:var(--soft);font-size:14px}
 .ib{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);font-size:18px;cursor:pointer;transition:border-color .4s}
 .ib:hover{border-color:var(--cu)}
@@ -197,8 +199,8 @@ dialog[open]{display:flex;flex-direction:column}
   </div>
   <div class="wrap mbody">
     <nav class="mnav" aria-label="ניווט" data-en-label="Navigation">
-      <a href="#projects"><small>01</small><span data-en="Projects">פרויקטים</span></a>
-      <a href="#about"><small>02</small><span data-en="About">אודות</span></a>
+      <a href="#about"><small>01</small><span data-en="About">אודות</span></a>
+      <a href="#projects"><small>02</small><span data-en="Projects">פרויקטים</span></a>
       <a href="#process"><small>03</small><span data-en="Process">תהליך העבודה</span></a>
       <a href="#words"><small>04</small><span data-en="Testimonials">המלצות</span></a>
       <a href="#contact"><small>05</small><span data-en="Contact">יצירת קשר</span></a>
@@ -233,7 +235,25 @@ dialog[open]{display:flex;flex-direction:column}
   </div>
 </section>
 
-<section class="wrap band" id="projects" style="padding-top:0">
+<section class="dark2 band" id="about">
+  <div class="wrap about">
+    <img src="about.jpg" alt="פינת עבודה בנגרות עץ עם משטח שיש ותאורה נסתרת" data-en-alt="A built-in wood desk with a marble top and hidden lighting" width="1200" height="1350" loading="lazy">
+    <div>
+      <span class="eyebrow" data-en="About">אודות</span>
+      <h2 data-en="Shira Golan">שירה גולן</h2>
+      <p class="role" data-en="Architect and interior designer. 15 years designing luxury apartments, penthouses and private homes.">אדריכלית ומעצבת פנים. 15 שנה של תכנון ועיצוב דירות יוקרה, פנטהאוזים ובתים פרטיים.</p>
+      <p class="pull" data-en="“Design is born from listening.”">״עיצוב נולד מתוך הקשבה.״</p>
+      <div class="atext">
+        <p data-en="I believe good planning starts long before choosing materials and colours. It starts with getting to know the people who will live in the home: their way of life, their needs, their habits and the feeling they want their space to give them.">אני מאמינה שתכנון נכון מתחיל הרבה לפני בחירת החומרים והצבעים. הוא מתחיל בהיכרות עם האנשים שיחיו בבית, עם אורח חייהם, הצרכים, ההרגלים והתחושות שהם מבקשים ליצור במרחב שלהם.</p>
+        <p data-en="From that, a personal and precise design language takes shape: clean lines, warm natural tones, rich and timeless materials, and uncompromising attention to detail, balancing aesthetics, function and quality of execution.">מתוך ההיכרות הזו נבנית שפה עיצובית אישית ומדויקת, המשלבת קווים נקיים, גוונים חמים וטבעיים, חומרים עשירים ועל־זמניים ותשומת לב בלתי מתפשרת לפרטים, באיזון בין אסתטיקה, פונקציונליות ואיכות ביצוע.</p>
+        <p data-en="In every project I combine a broad view, deep planning and attention to the smallest details, guiding clients through personal and complex processes. Because a good home is much more than how it looks: it is the feeling it gives, the comfort it allows, and the way it fits into life itself.">בכל פרויקט אני משלבת ראייה רחבה, חשיבה תכנונית מעמיקה וירידה לפרטים הקטנים ביותר, ומלווה לקוחות בתהליכי תכנון אישיים ומורכבים. כי בית טוב הוא הרבה מעבר למראה שלו: הוא התחושה שהוא מעניק, הנוחות שהוא מאפשר והאופן שבו הוא משתלב בחיים עצמם.</p>
+      </div>
+      <p class="sig" data-en="Shira Golan">שירה גולן</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap band" id="projects">
   <div class="head">
     <h2 data-en="Selected projects">פרויקטים נבחרים</h2>
     <p data-en="Every home starts with a list of needs and dreams, and ends as a home that feels like it was always this way.">כל בית מתחיל מרשימת צרכים וחלומות, ונגמר בבית שמרגיש כאילו תמיד היה כך.</p>
@@ -241,23 +261,7 @@ dialog[open]{display:flex;flex-direction:column}
   <div class="grid" id="grid"></div>
 </section>
 
-<section class="dark2 band" id="about">
-  <div class="wrap about">
-    <img src="about.jpg" alt="פינת עבודה בנגרות עץ עם משטח שיש ותאורה נסתרת" data-en-alt="A built-in wood desk with a marble top and hidden lighting" width="1200" height="1350" loading="lazy">
-    <div>
-      <span class="eyebrow" data-en="About">אודות</span>
-      <h2 data-en="Design is born from listening.">עיצוב נולד מתוך הקשבה.</h2>
-      <div class="atext">
-        <p data-en="I believe good planning starts long before choosing materials and colours. It starts with getting to know the people who will live in the home: their way of life, their needs, their habits and the feeling they want their space to give them.">אני מאמינה שתכנון נכון מתחיל הרבה לפני בחירת החומרים והצבעים. הוא מתחיל בהיכרות עם האנשים שיחיו בבית, עם אורח חייהם, הצרכים, ההרגלים והתחושות שהם מבקשים ליצור במרחב שלהם.</p>
-        <p data-en="From that, a personal and precise design language takes shape: clean lines, warm natural tones, rich and timeless materials, and uncompromising attention to detail, balancing aesthetics, function and quality of execution.">מתוך ההיכרות הזו נבנית שפה עיצובית אישית ומדויקת, המשלבת קווים נקיים, גוונים חמים וטבעיים, חומרים עשירים ועל־זמניים ותשומת לב בלתי מתפשרת לפרטים, באיזון בין אסתטיקה, פונקציונליות ואיכות ביצוע.</p>
-        <p data-en="For 15 years I have designed luxury apartments, penthouses and private homes, guiding clients through personal and complex projects. Because a good home is much more than how it looks: it is the feeling it gives, the comfort it allows, and the way it fits into life itself.">במשך 15 שנה אני מתכננת ומעצבת דירות יוקרה, פנטהאוזים ובתים פרטיים, ומלווה לקוחות בתהליכי תכנון אישיים ומורכבים. כי בית טוב הוא הרבה מעבר למראה שלו: הוא התחושה שהוא מעניק, הנוחות שהוא מאפשר והאופן שבו הוא משתלב בחיים עצמם.</p>
-      </div>
-      <p class="sig" data-en="Shira Golan">שירה גולן</p>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="process">
+<section class="dark2 band" id="process">
   <div class="wrap">
     <div class="head">
       <h2 data-en="The process">תהליך העבודה</h2>
@@ -274,7 +278,7 @@ dialog[open]{display:flex;flex-direction:column}
   </div>
 </section>
 
-<section class="dark2 band" id="words"><div class="wrap">
+<section class="band" id="words"><div class="wrap">
   <div class="words">
     <img src="m3-brass.jpg" alt="קיר פליז גיאומטרי ליד גרם מדרגות" data-en-alt="Geometric brass wall beside a staircase" loading="lazy">
     <div class="qs">
@@ -284,7 +288,7 @@ dialog[open]{display:flex;flex-direction:column}
   </div>
 </div></section>
 
-<section class="band" id="contact">
+<section class="dark2 band" id="contact">
   <div class="wrap contact">
     <div>
       <span class="eyebrow" data-en="Contact">יצירת קשר</span>
