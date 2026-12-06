@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12110F">
+<meta name="robots" content="noindex">
+<title>המלצה לשירה גולן</title>
+<meta property="og:title" content="שירה גולן · אדריכלות ועיצוב פנים">
+<meta property="og:description" content="נשמח לשמוע איך היה לעבוד יחד.">
+<meta property="og:image" content="https://kgchpriqtyoidcycfoto.supabase.co/storage/v1/object/public/photos/og/share-1796292623873.jpg">
+<link rel="icon" href="logo-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+/* The page a client opens from Shira's message after a project: one photo, a few words, one button. Same dark palette as the site. */
+:root{color-scheme:dark;--bg:#12110F;--ink:#ECE6DD;--soft:#A1978B;--line:#2D2924;--cu:#C49A6C;--cu-t:#D2AC80}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.75 "IBM Plex Sans Hebrew",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+main{min-height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.ph{background:url(about.jpg) center/cover #1A1815}
+.tx{display:flex;flex-direction:column;justify-content:center;gap:26px;padding:clamp(40px,7vw,96px) max(7vw,24px) calc(clamp(40px,7vw,96px) + env(safe-area-inset-bottom,0px))}
+.tx img{height:40px;width:auto;align-self:flex-start;margin-bottom:clamp(10px,4vh,40px)}
+h1{font-weight:200;font-size:clamp(34px,4.4vw,56px);line-height:1.15;margin:0;text-wrap:balance}
+p{margin:0;color:var(--soft);max-width:38ch}
+.go{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:56px;padding:0 30px;border:1px solid var(--cu);color:var(--ink);font:400 16px "IBM Plex Sans Hebrew";letter-spacing:.02em;align-self:flex-start;transition:background .4s,color .4s}
+.go:hover{background:var(--cu);color:var(--bg)}
+.go:focus-visible,.alt:focus-visible{outline:1px solid var(--cu);outline-offset:4px}
+.alt{font-size:15px;color:var(--soft);border-bottom:1px solid var(--line);align-self:flex-start;padding-bottom:2px;min-height:32px}
+.alt:hover{color:var(--ink)}
+.sig{font:200 24px "IBM Plex Sans Hebrew";color:var(--cu-t);margin-top:8px}
+[dir=ltr] .tx img{align-self:flex-start}
+@media (max-width:800px){main{grid-template-columns:1fr;grid-template-rows:28vh auto}.tx{gap:20px;padding-top:32px}.tx img{height:34px;margin-bottom:6px}.go{align-self:stretch}}
+</style>
+</head>
+<body>
+<main>
+  <div class="ph" role="img" aria-label="פינת עבודה בנגרות עץ עם משטח שיש" data-en-label="A built-in wood desk with a marble top"></div>
+  <div class="tx">
+    <img src="logo-light.png" alt="שירה גולן, אדריכלות ועיצוב פנים" data-en-alt="Shira Golan, Architecture and Interior Design" width="176" height="40">
+    <h1 data-en="Thank you for letting me design your home.">תודה שנתתם לי לתכנן את הבית שלכם.</h1>
+    <p data-en="If you enjoyed working together, a few words on Google help other families find me. It takes a minute.">אם נהניתם מהעבודה המשותפת, כמה מילים בגוגל יעזרו למשפחות אחרות למצוא אותי. זה לוקח דקה.</p>
+    <a class="go" id="go" href="#" target="_blank" rel="noopener"><span data-en="Write a review on Google">כתיבת המלצה בגוגל</span><span aria-hidden="true" id="ar">←</span></a>
+    <a class="alt" id="wa" href="https://wa.me/972547212583" target="_blank" rel="noopener" data-en="Rather tell me directly? WhatsApp">מעדיפים לכתוב לי ישירות? בוואטסאפ</a>
+    <span class="sig" data-en="Shira Golan">שירה גולן</span>
+  </div>
+</main>
+<script>
+/* Google link: the official short review link from the Business Profile ("Ask for reviews") once Shira has claimed it.
+   Until then, the listing on Google Maps, where "Write a review" is one tap away. */
+const REVIEW_URL='';
+const MAPS_URL='https://www.google.com/maps?cid=9091963373176936800';
+document.getElementById('go').href=REVIEW_URL||MAPS_URL;
+/* English when ?lang=en or the browser has no Hebrew */
+const q=new URLSearchParams(location.search).get('lang');
+const en=q?q==='en':!(navigator.languages||[navigator.language]).some(x=>/^(he|iw)\b/i.test(x||''));
+if(en){const h=document.documentElement;h.lang='en';h.dir='ltr';document.title='A review for Shira Golan';
+  document.querySelectorAll('[data-en]').forEach(el=>el.textContent=el.dataset.en);
+  document.querySelectorAll('[data-en-alt]').forEach(el=>el.alt=el.dataset.enAlt);
+  document.querySelectorAll('[data-en-label]').forEach(el=>el.setAttribute('aria-label',el.dataset.enLabel));
+  document.getElementById('ar').textContent='→'}
+</script>
+</body>
+</html>
