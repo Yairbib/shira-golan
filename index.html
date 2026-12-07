@@ -21,9 +21,8 @@ l=l||((navigator.languages||[navigator.language]).some(x=>/^(he|iw)\b/i.test(x||
 window.__lang=l;document.documentElement.lang=l;document.documentElement.dir=l==='en'?'ltr':'rtl'})();</script>
 <link rel="icon" href="logo-icon.png">
 <link rel="apple-touch-icon" href="logo-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Hebrew:wght@200;300;400&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/plex-hebrew-300-hebrew.woff2" as="font" type="font/woff2" crossorigin>
+<link href="fonts/fonts.css" rel="stylesheet">
 <style>
 /* Quiet and dark. Her film opens the page edge to edge; after it, few words and her photos.
    No decorative motion: the film is the only thing that moves. One copper accent, taken from her logo. */
@@ -187,14 +186,14 @@ dialog[open]{display:flex;flex-direction:column}
   <a class="brand" href="#top"><img src="logo-light.png" alt="שירה גולן, אדריכלות ועיצוב פנים" data-en-alt="Shira Golan, Architecture and Interior Design" width="176" height="40"></a>
   <div class="hr">
     <button class="lang" id="lang"></button>
-    <button class="mbtn" id="mOpen" aria-expanded="false" aria-controls="menu"><span data-en="Menu">תפריט</span><i></i></button>
+    <button class="mbtn" id="mOpen" aria-expanded="false" aria-controls="menu" aria-label="תפריט" data-en-label="Menu"><span data-en="Menu">תפריט</span><i></i></button>
   </div>
 </div></header>
 
 <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="תפריט" data-en-label="Menu">
   <div class="wrap hd">
     <a class="brand" href="#top"><img src="logo-light.png" alt="שירה גולן, אדריכלות ועיצוב פנים" data-en-alt="Shira Golan, Architecture and Interior Design" width="176" height="40"></a>
-    <div class="hr"><button class="lang" id="lang2"></button><button class="mbtn" id="mClose"><span data-en="Close">סגירה</span>✕</button></div>
+    <div class="hr"><button class="lang" id="lang2"></button><button class="mbtn" id="mClose" aria-label="סגירה" data-en-label="Close"><span data-en="Close">סגירה</span>✕</button></div>
   </div>
   <div class="wrap mbody">
     <nav class="mnav" aria-label="ניווט" data-en-label="Navigation">
@@ -398,7 +397,7 @@ function applyLang(){
   document.title=META[lang].title;document.querySelector('meta[name=description]').content=META[lang].desc;
   renderGrid();psLabel();
 }
-const langLabels=()=>document.querySelectorAll('.lang').forEach(b=>{b.textContent=en()?'עב':'EN';b.lang=en()?'he':'en';b.setAttribute('aria-label',en()?'עברית':'English')});
+const langLabels=()=>document.querySelectorAll('.lang').forEach(b=>{b.textContent=en()?'עב':'EN';b.lang=en()?'he':'en';b.setAttribute('aria-label',en()?'עב, עברית':'EN, English')});
 function setLang(l){lang=l;try{localStorage.setItem('lang',l)}catch(e){}
   const u=new URL(location.href);if(en())u.searchParams.set('lang','en');else u.searchParams.delete('lang');history.replaceState(null,'',u);applyLang()}
 document.querySelectorAll('.lang').forEach(b=>b.onclick=()=>setLang(en()?'he':'en'));
@@ -414,7 +413,10 @@ const mn=document.getElementById('menu'),mo=document.getElementById('mOpen');
 const setM=o=>{mn.classList.toggle('open',o);mo.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':'';if(o)document.getElementById('mClose').focus();else mo.focus()};
 mo.onclick=()=>setM(true);document.getElementById('mClose').onclick=()=>setM(false);
 mn.querySelectorAll('.mnav a,.brand').forEach(a=>a.addEventListener('click',()=>setM(false)));
-addEventListener('keydown',e=>{if(e.key==='Escape'&&mn.classList.contains('open'))setM(false)});
+addEventListener('keydown',e=>{if(!mn.classList.contains('open'))return;if(e.key==='Escape')setM(false);
+  /* keep Tab inside the open menu */
+  if(e.key==='Tab'){const f=[...mn.querySelectorAll('a[href],button')].filter(x=>!x.hidden&&x.offsetParent),a=f[0],z=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
 }
 </script>
 </body>
