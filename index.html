@@ -139,6 +139,8 @@ blockquote footer{font:400 14px "IBM Plex Sans Hebrew";color:var(--soft);margin-
 
 /* footer */
 .foot{border-top:1px solid var(--line);padding-block:36px calc(36px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px;font-size:13px;color:var(--soft);letter-spacing:.04em}
+.foot .legal{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px 24px;font-size:12px}
+.foot .legal a{border-bottom:1px solid var(--line);transition:border-color .4s}.foot .legal a:hover{border-color:var(--cu)}
 .foot img{height:30px;width:auto;opacity:.85}
 
 /* project gallery */
@@ -308,6 +310,7 @@ dialog[open]{display:flex;flex-direction:column}
   <img src="logo-light.png" alt="" width="132" height="30">
   <span data-en="Shira Golan, Architecture and Interior Design">שירה גולן, אדריכלות ועיצוב פנים</span>
   <div class="soc"><a href="https://www.instagram.com/shiragolan_interiordesigner/" target="_blank" rel="noopener">Instagram</a><a class="fb" href="#" target="_blank" rel="noopener" hidden>Facebook</a></div>
+  <div class="legal"><span data-en="© 2026 Shira Golan. All rights reserved.">© 2026 שירה גולן. כל הזכויות שמורות.</span><a href="accessibility.html" data-en="Accessibility statement">הצהרת נגישות</a></div>
 </footer>
 
 <dialog id="dv" aria-labelledby="vt">
