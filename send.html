@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>ביקורות בגוגל · שירה גולן</title>
+<meta name="theme-color" content="#12110F">
+<link rel="stylesheet" href="fonts/fonts.css">
+<meta name="apple-mobile-web-app-title" content="ביקורות">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="logo-icon.png">
+<link rel="icon" href="logo-icon.png">
+<style>
+/* כלי לבעל העסק: שולח ללקוחות בקשה לביקורת בגוגל בוואטסאפ. כל מה שנשמר (רשימה, היסטוריה) נשאר בטלפון שלו (localStorage). */
+:root{color-scheme:dark;--bg:#12110F;--panel:#1A1815;--ink:#ECE6DD;--soft:#A1978B;--line:#2D2924;--acc:#C49A6C;--acc-ink:#12110F;--wa:#25D366;--r:4px;--font:"IBM Plex Sans Hebrew",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+[hidden]{display:none!important}
+body{font:400 17px/1.5 var(--font);background:var(--bg);color:var(--ink);padding:max(18px,env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom));-webkit-font-smoothing:antialiased}
+.wrap{max-width:520px;margin:0 auto;display:grid;gap:16px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 2px 6px}
+header img{height:30px;width:auto}
+header h1{font-size:21px;font-weight:300;font-weight:400;line-height:1.2}
+header small{display:block;color:var(--soft);font-size:14px;font-weight:400}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:grid;gap:12px}
+.card h2{font-size:17px;font-weight:400}
+.note{background:#2A2219;border:1px solid var(--acc);border-radius:var(--r);padding:12px 14px;font-size:15px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--bg);border-radius:var(--r);padding:4px;gap:4px}
+.seg button{border:0;background:none;color:var(--soft);font:400 15px var(--font);padding:10px 6px;border-radius:7px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--acc);color:var(--acc-ink)}
+label{display:grid;gap:6px;font-size:14px;color:var(--soft)}
+input,textarea{width:100%;font:400 17px/1.45 var(--font);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px}
+input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+textarea{resize:vertical;min-height:120px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;border:0;border-radius:var(--r);font:400 18px var(--font);cursor:pointer;text-decoration:none;color:var(--acc-ink);background:var(--acc)}
+.btn.wa{background:var(--wa);color:#0B2E17}
+.btn.ghost{background:none;color:var(--ink);border:1px solid var(--line);font-weight:400;font-size:16px;min-height:48px}
+.btn svg{width:22px;height:22px;flex:none}
+.hint{font-size:13px;color:var(--soft)}
+.err{color:#FF8A7A;font-size:14px}
+ul.list{list-style:none;display:grid;gap:8px}
+ul.list li{display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:8px;padding:10px 12px}
+ul.list li .who{flex:1;display:grid;line-height:1.3}
+ul.list li .who small{color:var(--soft);font-size:13px;direction:ltr;text-align:right}
+ul.list li.done .who{opacity:.55}
+ul.list li button{border:0;border-radius:8px;font:400 15px var(--font);padding:9px 14px;cursor:pointer;background:var(--wa);color:#0B2E17;white-space:nowrap}
+ul.list li.done button{background:var(--line);color:var(--ink)}
+ul.list li .x{background:none;color:var(--soft);padding:9px 6px;font-size:18px}
+.toast{position:fixed;inset-inline:16px;bottom:calc(20px + env(safe-area-inset-bottom));max-width:480px;margin:0 auto;background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:var(--r);font-weight:400;text-align:center;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none}
+.toast.on{opacity:1;transform:none}
+#qr{position:fixed;inset:0;background:#fff;color:#111;display:grid;place-items:center;align-content:center;gap:18px;padding:24px;text-align:center;z-index:9}
+#qr .code{width:min(78vw,60vh);aspect-ratio:1}
+#qr .code svg{width:100%;height:100%}
+#qr b{font-size:24px}
+#qr p{font-size:17px;color:#444}
+#qr button{margin-top:6px;border:1px solid #ccc;background:#f3f3f3;border-radius:var(--r);font:400 17px var(--font);padding:12px 28px;cursor:pointer}
+details summary{cursor:pointer;color:var(--soft);font-size:15px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img id="logo" alt="">
+    <h1>בקשת ביקורת בגוגל</h1>
+  </header>
+
+  <div class="note" id="pending" hidden>כרטיס העסק בגוגל עדיין באימות. אפשר לנסות את הכלי, אבל כדאי לשלוח ללקוחות רק אחרי שהכרטיס מאומת.</div>
+
+  <section class="card" aria-labelledby="h1">
+    <h2 id="h1">שליחה ללקוח</h2>
+    <div class="seg" role="group" aria-label="סוג לקוח">
+      <button type="button" data-kind="now" aria-pressed="true">סיימנו עכשיו</button>
+      <button type="button" data-kind="old" aria-pressed="false">לקוח ותיק</button>
+    </div>
+    <div class="row">
+      <label>שם הלקוח<input id="name" autocomplete="off" placeholder="לא חובה"></label>
+      <label>טלפון<input id="phone" type="tel" inputmode="tel" autocomplete="off" placeholder="לא חובה" dir="ltr"></label>
+    </div>
+    <label>ההודעה (אפשר לשנות)<textarea id="msg" rows="6"></textarea></label>
+    <div class="err" id="perr" hidden>מספר הטלפון לא נראה תקין</div>
+    <a class="btn wa" id="send" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.1c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg><span id="sendTx">בחירת איש קשר בוואטסאפ</span></a>
+    <div class="row">
+      <button class="btn ghost" id="share" type="button">שיתוף…</button>
+      <button class="btn ghost" id="copy" type="button">העתקת ההודעה</button>
+    </div>
+    <p class="hint">בלי טלפון, וואטסאפ ייפתח ותבחרו למי לשלוח.</p>
+  </section>
+
+  <section class="card" aria-labelledby="h2">
+    <h2 id="h2">הלקוח לידך?</h2>
+    <button class="btn" id="showQr" type="button">הצגת קוד לסריקה</button>
+    <p class="hint">הלקוח מכוון את המצלמה למסך ומגיע ישר לביקורת.</p>
+  </section>
+
+  <section class="card" aria-labelledby="h3">
+    <h2 id="h3">רשימת לקוחות ותיקים</h2>
+    <p class="hint">מדביקים שם וטלפון בכל שורה (אפשר מהאקסל או מאנשי הקשר), ושולחים אחד אחרי השני. מה שנשלח מסומן.</p>
+    <details id="addBox">
+      <summary>הוספת לקוחות לרשימה</summary>
+      <div style="display:grid;gap:10px;margin-top:10px">
+        <textarea id="bulk" rows="5" placeholder="ישראל ישראלי 050-1234567&#10;דנה כהן 052-7654321"></textarea>
+        <button class="btn ghost" id="addBulk" type="button">הוספה לרשימה</button>
+      </div>
+    </details>
+    <ul class="list" id="queue"></ul>
+    <p class="hint" id="qEmpty">הרשימה ריקה.</p>
+  </section>
+
+  <p class="hint" style="text-align:center">הרשימה וההיסטוריה נשמרות רק בטלפון הזה.</p>
+</div>
+
+<div id="qr" hidden role="dialog" aria-modal="true" aria-labelledby="qrT">
+  <b id="qrT">סרקו כדי לכתוב ביקורת</b>
+  <div class="code" id="qrCode"></div>
+  <p id="qrBiz"></p>
+  <button type="button" id="qrClose">סגירה</button>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ---- הגדרות העסק ---- */
+const CFG = {
+  biz: 'שירה גולן · אדריכלות ועיצוב פנים',
+  logo: 'logo-light.png',
+  // הדף שהלקוח פותח (מפנה לגוגל). הקישורים שכבר נשלחו ימשיכו לעבוד גם כשנעדכן את הקישור לגוגל בתוכו.
+  link: 'https://yairbib.github.io/shira-golan/review.html',
+  // הכרטיס בגוגל עוד לא בבעלות שירה, אבל אפשר לכתוב בו ביקורת כבר עכשיו (review.html מפנה למפות)
+  pending: false,
+  msgs: {
+    now: 'היי{שם}, כאן שירה גולן 🙂\nהיה לי ממש כיף לתכנן איתכם את הבית. אם נהניתם מהעבודה המשותפת, אשמח מאוד לכמה מילים בגוגל. זה לוקח דקה ועוזר למשפחות אחרות למצוא אותי:\n{קישור}',
+    old: 'היי{שם}, כאן שירה גולן 🙂\nעבר קצת זמן מאז שתכננו יחד את הבית שלכם, ואני מקווה שאתם נהנים ממנו.\nאם יש לכם דקה, אשמח מאוד לכמה מילים בגוגל:\n{קישור}'
+  }
+};
+/* ---- מכאן קוד משותף לכל העסקים ---- */
+const $ = id => document.getElementById(id);
+const KEY = 'reviewSender:' + location.pathname;
+const store = JSON.parse(localStorage.getItem(KEY) || '{}');
+store.queue = store.queue || [];
+const save = () => localStorage.setItem(KEY, JSON.stringify(store));
+let kind = 'now', edited = false;
+
+$('logo').src = CFG.logo; $('logo').alt = CFG.biz; $('qrBiz').textContent = CFG.biz;
+$('pending').hidden = !CFG.pending;
+
+function toast(t){ const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2200); }
+function firstName(n){ return (n || '').trim().split(/\s+/)[0] || ''; }
+function compose(name, k){ const f = firstName(name); return CFG.msgs[k || kind].replace('{שם}', f ? ' ' + f : '').replace('{קישור}', CFG.link); }
+// 050-123 4567 / +972 50... / 972... → 97250...; מחזיר '' אם ריק ו-null אם לא תקין
+function normPhone(p){
+  let d = (p || '').replace(/\D/g, '');
+  if (!d) return '';
+  if (d.startsWith('00')) d = d.slice(2);
+  if (d.startsWith('0')) d = '972' + d.slice(1);
+  if (!d.startsWith('972')) return d.length >= 8 && d.length <= 15 ? d : null; // מספר מחו"ל עם קידומת
+  return /^972(5\d{8}|[2-9]\d{7})$/.test(d) ? d : null;
+}
+function waUrl(phone, text){ return 'https://wa.me/' + (phone || '') + '?text=' + encodeURIComponent(text); }
+
+function refresh(){
+  if (!edited) $('msg').value = compose($('name').value);
+  const p = normPhone($('phone').value);
+  $('perr').hidden = p !== null;
+  $('send').href = waUrl(p || '', $('msg').value);
+  $('sendTx').textContent = p ? 'שליחה בוואטסאפ' + (firstName($('name').value) ? ' ל' + firstName($('name').value) : '') : 'בחירת איש קשר בוואטסאפ';
+}
+document.querySelectorAll('.seg button').forEach(b => b.onclick = () => {
+  kind = b.dataset.kind; edited = false;
+  document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  refresh();
+});
+$('name').oninput = refresh; $('phone').oninput = refresh;
+$('msg').oninput = () => { edited = true; refresh(); };
+$('send').onclick = e => {
+  if (normPhone($('phone').value) === null) { e.preventDefault(); $('phone').focus(); return; }
+  const n = $('name').value.trim(), p = $('phone').value.trim();
+  if (n || p) { // נכנס לרשימה כנשלח, כדי שיהיה תיעוד
+    store.queue.unshift({ name: n, phone: p, sent: Date.now() }); save(); renderQueue();
+  }
+  setTimeout(() => { $('name').value = ''; $('phone').value = ''; edited = false; refresh(); }, 600);
+};
+$('copy').onclick = async () => { try { await navigator.clipboard.writeText($('msg').value); toast('ההודעה הועתקה'); } catch { $('msg').select(); document.execCommand('copy'); toast('ההודעה הועתקה'); } };
+if (!navigator.share) { $('share').hidden = true; $('share').parentNode.style.gridTemplateColumns = '1fr'; }
+$('share').onclick = () => navigator.share({ text: $('msg').value }).catch(() => {});
+
+/* QR: נטען רק כשצריך */
+let qrLib;
+$('showQr').onclick = async () => {
+  try {
+    if (!qrLib) qrLib = await new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'qrcode.min.js'; /* qrcode-generator 1.4.4 (MIT), עותק מקומי */ s.onload = () => ok(window.qrcode); s.onerror = no; document.head.appendChild(s); });
+    const q = qrLib(0, 'M'); q.addData(CFG.link + '?src=qr'); q.make();
+    $('qrCode').innerHTML = q.createSvgTag({ cellSize: 8, margin: 2, scalable: true });
+    $('qr').hidden = false; $('qrClose').focus();
+  } catch { toast('אין חיבור לאינטרנט, נסו שוב'); }
+};
+$('qrClose').onclick = () => { $('qr').hidden = true; $('showQr').focus(); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('qr').hidden) $('qrClose').click(); });
+
+/* רשימת לקוחות */
+const PH = /(\+?972|0)[\d\s\-]{8,13}\d/;
+$('addBulk').onclick = () => {
+  let added = 0, bad = [];
+  $('bulk').value.split(/\n+/).map(l => l.trim()).filter(Boolean).forEach(line => {
+    const m = line.match(PH);
+    const phone = m ? m[0].trim() : '';
+    const name = (m ? line.replace(m[0], '') : line).replace(/[,;\t|:\-–]+/g, ' ').replace(/\s+/g, ' ').trim();
+    if (!phone || !normPhone(phone)) { bad.push(line); return; }
+    if (store.queue.some(x => normPhone(x.phone) === normPhone(phone))) return;
+    store.queue.push({ name, phone, sent: 0 }); added++;
+  });
+  save(); renderQueue();
+  $('bulk').value = bad.join('\n');
+  toast(added ? (added === 1 ? 'נוסף לקוח אחד' : `נוספו ${added} לקוחות`) + (bad.length ? (bad.length === 1 ? ', שורה אחת בלי טלפון תקין' : `, ${bad.length} שורות בלי טלפון תקין`) : '') : (bad.length ? 'לא מצאתי טלפון תקין בשורות' : 'כבר ברשימה'));
+  if (!bad.length) $('addBox').open = false;
+};
+function renderQueue(){
+  const ul = $('queue'); ul.innerHTML = '';
+  // מי שלא נשלח למעלה
+  const items = store.queue.map((x, i) => ({ ...x, i })).sort((a, b) => (!!a.sent - !!b.sent) || (b.sent - a.sent));
+  items.forEach(x => {
+    const li = document.createElement('li'); if (x.sent) li.className = 'done';
+    const who = document.createElement('div'); who.className = 'who';
+    const nm = document.createElement('span'); nm.textContent = x.name || 'בלי שם';
+    const sm = document.createElement('small'); sm.textContent = x.phone + (x.sent ? '  ·  נשלח ' + new Date(x.sent).toLocaleDateString('he-IL') : '');
+    who.append(nm, sm);
+    const b = document.createElement('button'); b.type = 'button';
+    b.textContent = x.sent ? 'שוב' : 'שליחה';
+    b.onclick = () => {
+      const p = normPhone(x.phone);
+      window.open(waUrl(p, compose(x.name, 'old')), '_blank', 'noopener');
+      store.queue[x.i].sent = Date.now(); save(); renderQueue();
+    };
+    const del = document.createElement('button'); del.type = 'button'; del.className = 'x'; del.textContent = '✕'; del.setAttribute('aria-label', 'הסרה של ' + (x.name || x.phone));
+    del.onclick = () => { store.queue.splice(x.i, 1); save(); renderQueue(); };
+    li.append(who, b, del); ul.append(li);
+  });
+  $('qEmpty').hidden = store.queue.length > 0;
+}
+refresh(); renderQueue();
+</script>
+</body>
+</html>
