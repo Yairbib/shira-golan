@@ -125,11 +125,12 @@ const CFG = {
   logo: 'logo-light.png',
   // הדף שהלקוח פותח (מפנה לגוגל). הקישורים שכבר נשלחו ימשיכו לעבוד גם כשנעדכן את הקישור לגוגל בתוכו.
   link: 'https://yairbib.github.io/shira-golan/review.html',
+  site: 'https://yairbib.github.io/shira-golan/',
   // הכרטיס בגוגל עוד לא בבעלות שירה, אבל אפשר לכתוב בו ביקורת כבר עכשיו (review.html מפנה למפות)
   pending: false,
   msgs: {
     now: 'היי{שם}, כאן שירה גולן 🙂\nהיה לי ממש כיף לתכנן איתכם את הבית. אם נהניתם מהעבודה המשותפת, אשמח מאוד לכמה מילים בגוגל. זה לוקח דקה ועוזר למשפחות אחרות למצוא אותי:\n{קישור}',
-    old: 'היי{שם}, כאן שירה גולן 🙂\nעבר קצת זמן מאז שתכננו יחד את הבית שלכם, ואני מקווה שאתם נהנים ממנו.\nאם יש לכם דקה, אשמח מאוד לכמה מילים בגוגל:\n{קישור}'
+    old: 'היי{שם}, כאן המשרד של שירה גולן 🙂\nשמחנו מאוד לעבוד איתכם, ומקווים שאתם נהנים מהבית.\nאנחנו בונים עכשיו את פרופיל העסק של שירה בגוגל, וממש יעזור לנו אם תיכנסו לחצי דקה ותשאירו דירוג, ואם יש לכם כוח גם כמה מילים על החוויה:\n{קישור}\n\nובהזדמנות, מוזמנים להציץ באתר החדש שלנו עם הפרויקטים האחרונים:\n{אתר}\n\nתודה רבה!'
   }
 };
 /* ---- מכאן קוד משותף לכל העסקים ---- */
@@ -145,7 +146,7 @@ $('pending').hidden = !CFG.pending;
 
 function toast(t){ const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2200); }
 function firstName(n){ return (n || '').trim().split(/\s+/)[0] || ''; }
-function compose(name, k){ const f = firstName(name); return CFG.msgs[k || kind].replace('{שם}', f ? ' ' + f : '').replace('{קישור}', CFG.link); }
+function compose(name, k){ const f = firstName(name); return CFG.msgs[k || kind].replace('{שם}', f ? ' ' + f : '').replace('{קישור}', CFG.link).replace('{אתר}', CFG.site); }
 // 050-123 4567 / +972 50... / 972... → 97250...; מחזיר '' אם ריק ו-null אם לא תקין
 function normPhone(p){
   let d = (p || '').replace(/\D/g, '');
