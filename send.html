@@ -170,6 +170,8 @@ document.querySelectorAll('.seg button').forEach(b => b.onclick = () => {
   document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', x === b));
   refresh();
 });
+// ?k=old opens straight on the old-client message (the link we send Shira for the old-clients round)
+{ const k = new URLSearchParams(location.search).get('k'); const b = k && document.querySelector('.seg button[data-kind="' + k + '"]'); if (b) b.click(); }
 $('name').oninput = refresh; $('phone').oninput = refresh;
 $('msg').oninput = () => { edited = true; refresh(); };
 $('send').onclick = e => {
