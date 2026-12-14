@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12110F">
+<title>תהליך העבודה · שירה גולן אדריכלות</title>
+<meta name="description" content="שישה שלבים, מחלל ריק ועד בית: היכרות, פרוגרמה, חלופות תכנון, תכניות עבודה, חומרים וריהוט, ליווי בביצוע.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="שירה גולן · אדריכלות ועיצוב פנים">
+<meta property="og:description" content="אדריכלות ועיצוב פנים לדירות ובתים פרטיים.">
+<meta property="og:image" content="https://kgchpriqtyoidcycfoto.supabase.co/storage/v1/object/public/photos/og/share-1796292623873.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script>/* language: ?lang= > saved choice > browser languages (Hebrew if listed) */
+(()=>{const q=new URLSearchParams(location.search).get('lang');let l=q==='en'||q==='he'?q:null;
+try{l=l||localStorage.getItem('lang')}catch(e){}
+l=l||((navigator.languages||[navigator.language]).some(x=>/^(he|iw)\b/i.test(x||''))?'he':'en');
+window.__lang=l;document.documentElement.lang=l;document.documentElement.dir=l==='en'?'ltr':'rtl'})();</script>
+<link rel="preconnect" href="https://kgchpriqtyoidcycfoto.supabase.co" crossorigin>
+<link rel="icon" href="logo-icon.png">
+<link rel="apple-touch-icon" href="logo-icon.png">
+<link rel="preload" href="fonts/plex-hebrew-300-hebrew.woff2" as="font" type="font/woff2" crossorigin>
+<link href="fonts/fonts.css" rel="stylesheet">
+<link href="site.css?v=5" rel="stylesheet">
+<style>
+/* Six names, one open at a time. On a computer the photo stays beside the list and changes with the stage;
+   on a phone each stage opens in place with its photo. The photos are frames from her film, empty to finished. */
+.proc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(40px,7vw,120px);align-items:start}
+.steps{border-top:1px solid var(--line)}
+.steps details{border-bottom:1px solid var(--line);scroll-margin-top:96px}
+.steps summary{list-style:none;display:flex;align-items:baseline;gap:clamp(16px,2vw,28px);padding:clamp(18px,2.2vw,26px) 0;cursor:pointer;color:var(--soft);transition:color .4s}
+.steps summary::-webkit-details-marker{display:none}
+.steps summary:hover,.steps details[open] summary{color:var(--ink)}
+.steps .n{font:400 12px "IBM Plex Sans Hebrew";letter-spacing:.2em;color:var(--cu-t);flex:none;width:2.4em}
+.steps .t{flex:1;font:200 clamp(24px,2.6vw,36px)/1.25 "IBM Plex Sans Hebrew"}
+.steps i{flex:none;position:relative;width:14px;height:14px;align-self:center}
+.steps i::before,.steps i::after{content:"";position:absolute;inset:50% 0 auto;height:1px;background:currentColor;transition:transform .4s}
+.steps i::after{transform:rotate(90deg)}
+.steps details[open] i::after{transform:rotate(0)}
+.sb{padding-bottom:clamp(22px,2.6vw,30px);padding-inline-start:calc(2.4em + clamp(16px,2vw,28px))}
+.sb p{color:var(--soft);max-width:40ch;font-size:17px}
+.sb img{display:none}
+.stage{position:sticky;top:120px;aspect-ratio:3/2;overflow:hidden;background:var(--panel)}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s}
+.stage img.on{opacity:1}
+.stage small{position:absolute;inset-block-end:16px;inset-inline-start:18px;z-index:1;font-size:12px;letter-spacing:.2em;color:var(--ink);text-shadow:0 1px 8px rgb(0 0 0/.6)}
+@media (max-width:900px){
+  .proc{grid-template-columns:1fr}
+  .stage{display:none}
+  .sb{padding-inline-start:0}
+  .sb img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;margin-bottom:18px}
+}
+</style>
+</head>
+<body data-en-title="Process · Shira Golan Architecture" data-en-desc="Six stages, from an empty space to a home: getting to know you, program, layout options, working drawings, materials and furniture, on-site supervision.">
+<a class="skip" href="#main" data-en="Skip to content">דילוג לתוכן</a>
+
+<header id="hdr"><div class="wrap hd">
+  <a class="brand" href="index.html"><img src="logo-light.png" alt="שירה גולן, אדריכלות ועיצוב פנים, לדף הבית" data-en-alt="Shira Golan, Architecture and Interior Design, home" width="176" height="40"></a>
+  <div class="hr">
+    <button class="lang" id="lang"></button>
+    <button class="mbtn" id="mOpen" aria-expanded="false" aria-controls="menu" aria-label="תפריט" data-en-label="Menu"><span data-en="Menu">תפריט</span><i></i></button>
+  </div>
+</div></header>
+
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="תפריט" data-en-label="Menu">
+  <div class="wrap hd">
+    <a class="brand" href="index.html"><img src="logo-light.png" alt="שירה גולן, אדריכלות ועיצוב פנים, לדף הבית" data-en-alt="Shira Golan, Architecture and Interior Design, home" width="176" height="40"></a>
+    <div class="hr"><button class="lang" id="lang2"></button><button class="mbtn" id="mClose" aria-label="סגירה" data-en-label="Close"><span data-en="Close">סגירה</span>✕</button></div>
+  </div>
+  <div class="wrap mbody">
+    <nav class="mnav" aria-label="ניווט" data-en-label="Navigation">
+      <a href="index.html#projects"><small>01</small><span data-en="Projects">פרויקטים</span></a>
+      <a href="about.html"><small>02</small><span data-en="About">אודות</span></a>
+      <a href="process.html"><small>03</small><span data-en="Process">תהליך העבודה</span></a>
+      <a href="#contact"><small>04</small><span data-en="Contact">יצירת קשר</span></a>
+    </nav>
+    <div class="mside">
+      <div><span class="k" data-en="Phone">טלפון</span><a href="tel:+972547212583" dir="ltr">054-721-2583</a></div>
+      <div><span class="k" data-en="Email">מייל</span><a href="mailto:shira@sgarch.co.il">shira@sgarch.co.il</a></div>
+      <div><span class="k" data-en="Follow">עוקבים</span><div class="soc">
+        <a href="https://www.instagram.com/shiragolan_interiordesigner/" target="_blank" rel="noopener">Instagram</a>
+        <a class="fb" href="#" target="_blank" rel="noopener" hidden>Facebook</a>
+      </div></div>
+    </div>
+  </div>
+</div>
+
+<main id="main" class="page">
+<div class="wrap">
+  <div class="phead">
+    <span class="eyebrow" data-en="The process">תהליך העבודה</span>
+    <h1 data-en="From an empty space to a home.">מחלל ריק ועד בית.</h1>
+    <p data-en="Six stages, from the first meeting to the last piece in place.">שישה שלבים, מהפגישה הראשונה ועד הפריט האחרון במקום.</p>
+  </div>
+  <div class="proc">
+    <div class="steps" id="steps">
+    <details name="step" open data-i="0">
+      <summary><span class="n" dir="ltr">01</span><span class="t" data-en="Getting to know you">היכרות</span><i aria-hidden="true"></i></summary>
+      <div class="sb"><img src="img/step-1.jpg" alt="חלל ריק לפני תחילת העבודה, ושירה עומדת בו" data-en-alt="An empty space before the work begins, with Shira standing in it" width="1200" height="800" loading="lazy" decoding="async"><p data-en="We meet in the space itself, measure, listen, and understand who lives in the home and how.">נפגשים בחלל עצמו. מודדים, מקשיבים ומבינים מי גר בבית ואיך.</p></div>
+    </details>
+    <details name="step" data-i="1">
+      <summary><span class="n" dir="ltr">02</span><span class="t" data-en="Program">פרוגרמה</span><i aria-hidden="true"></i></summary>
+      <div class="sb"><img src="img/step-2.jpg" alt="נישה בנגרות בהירה עם אגרטל" data-en-alt="A niche in light joinery with a vase" width="1200" height="800" loading="lazy" decoding="async"><p data-en="A list of needs and dreams, style guidelines and a budget frame.">רשימת צרכים וחלומות, קווים מנחים לסגנון ומסגרת תקציב.</p></div>
+    </details>
+    <details name="step" data-i="2">
+      <summary><span class="n" dir="ltr">03</span><span class="t" data-en="Layout options">חלופות תכנון</span><i aria-hidden="true"></i></summary>
+      <div class="sb"><img src="img/step-3.jpg" alt="סלון גמור עם ספות ונברשת" data-en-alt="A finished living room with sofas and a chandelier" width="1200" height="800" loading="lazy" decoding="async"><p data-en="Several ways to organize the space, and together we choose the right one.">כמה דרכים לארגן את החלל, ויחד בוחרים את הנכונה.</p></div>
+    </details>
+    <details name="step" data-i="3">
+      <summary><span class="n" dir="ltr">04</span><span class="t" data-en="Working drawings">תכניות עבודה</span><i aria-hidden="true"></i></summary>
+      <div class="sb"><img src="img/step-4.jpg" alt="נגרות עם מראה שמשקפת את הסלון" data-en-alt="Joinery with a mirror reflecting the living room" width="1200" height="800" loading="lazy" decoding="async"><p data-en="A full set for the trades: construction, electrical and lighting, plumbing, air conditioning, joinery and kitchen.">סט מלא לבעלי המקצוע: בינוי, חשמל ותאורה, אינסטלציה, מיזוג, נגרות ומטבח.</p></div>
+    </details>
+    <details name="step" data-i="4">
+      <summary><span class="n" dir="ltr">05</span><span class="t" data-en="Materials and furniture">חומרים וריהוט</span><i aria-hidden="true"></i></summary>
+      <div class="sb"><img src="img/step-5.jpg" alt="נברשת פליז בפרט קרוב" data-en-alt="A brass chandelier, close up" width="1200" height="800" loading="lazy" decoding="async"><p data-en="Finishes, light fixtures, furniture and objects.">גימורים, גופי תאורה, ריהוט ואובייקטים.</p></div>
+    </details>
+    <details name="step" data-i="5">
+      <summary><span class="n" dir="ltr">06</span><span class="t" data-en="On-site supervision">ליווי בביצוע</span><i aria-hidden="true"></i></summary>
+      <div class="sb"><img src="img/step-6.jpg" alt="מטבח גמור עם אי שיש" data-en-alt="A finished kitchen with a marble island" width="1200" height="800" loading="lazy" decoding="async"><p data-en="Close supervision on site, so that what was designed is what gets built.">פיקוח צמוד בשטח, כדי שמה שתוכנן הוא מה שנבנה.</p></div>
+    </details>
+    </div>
+    <div class="stage" id="stage" aria-hidden="true"><img src="img/step-1.jpg" alt="" width="1200" height="800" class=on loading="eager" decoding="async"><img src="img/step-2.jpg" alt="" width="1200" height="800" loading="lazy" decoding="async"><img src="img/step-3.jpg" alt="" width="1200" height="800" loading="lazy" decoding="async"><img src="img/step-4.jpg" alt="" width="1200" height="800" loading="lazy" decoding="async"><img src="img/step-5.jpg" alt="" width="1200" height="800" loading="lazy" decoding="async"><img src="img/step-6.jpg" alt="" width="1200" height="800" loading="lazy" decoding="async"><small id="sn" dir="ltr">01 / 06</small></div>
+  </div>
+</div>
+<div style="height:clamp(72px,10vw,150px)"></div>
+
+<section class="dark2 band" id="contact">
+  <div class="wrap contact">
+    <div>
+      <span class="eyebrow" data-en="Contact">יצירת קשר</span>
+      <h2 data-en="Let's talk about your home.">נדבר על הבית שלכם.</h2>
+      <p class="sub" data-en="A first conversation, no obligation. Jerusalem, Beit Shemesh and anywhere in Israel.">שיחה ראשונה, בלי התחייבות. ירושלים, בית שמש וכל הארץ.</p>
+    </div>
+    <ul class="cl">
+      <li><a href="tel:+972547212583"><small data-en="Phone">טלפון</small><span class="v">054-721-2583</span></a></li>
+      <li><a href="https://wa.me/972547212583" target="_blank" rel="noopener"><small>WhatsApp</small><span class="v">054-721-2583</span></a></li>
+      <li><a href="mailto:shira@sgarch.co.il"><small data-en="Email">מייל</small><span class="v">shira@sgarch.co.il</span></a></li>
+      <li><a href="https://www.instagram.com/shiragolan_interiordesigner/" target="_blank" rel="noopener"><small>Instagram</small><span class="v">@shiragolan_interiordesigner</span></a></li>
+      <li class="fbli" hidden><a class="fb" href="#" target="_blank" rel="noopener"><small>Facebook</small><span class="v">Shira Golan</span></a></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer class="wrap foot">
+  <img src="logo-light.png" alt="" width="132" height="30">
+  <span data-en="Shira Golan, Architecture and Interior Design">שירה גולן, אדריכלות ועיצוב פנים</span>
+  <div class="soc"><a href="https://www.instagram.com/shiragolan_interiordesigner/" target="_blank" rel="noopener">Instagram</a><a class="fb" href="#" target="_blank" rel="noopener" hidden>Facebook</a></div>
+  <div class="legal"><span data-en="© 2026 Shira Golan. All rights reserved.">© 2026 שירה גולן. כל הזכויות שמורות.</span><a href="accessibility.html" data-en="Accessibility statement">הצהרת נגישות</a></div>
+</footer>
+
+<script src="config.js?v=2"></script>
+<script src="site.js?v=5"></script>
+<script>
+/* one stage open at a time (details[name] does it natively; this covers older browsers) and the photo follows it */
+const ds=[...document.querySelectorAll('#steps details')],imgs=[...document.querySelectorAll('#stage img')],sn=document.getElementById('sn');
+ds.forEach(d=>d.addEventListener('toggle',()=>{if(!d.open)return;
+  ds.forEach(o=>{if(o!==d&&o.open)o.open=false});
+  const y=d.getBoundingClientRect().top;if(matchMedia('(max-width:900px)').matches&&(y<90||y>innerHeight*.4))d.scrollIntoView({block:'start',behavior:window.SITE.calm?'auto':'smooth'});
+  const i=+d.dataset.i;imgs.forEach((im,k)=>{if(k===i)im.loading='eager';im.classList.toggle('on',k===i)});sn.textContent=`0${i+1} / 06`;}));
+window.SITE.start();
+</script>
+</body>
+</html>

@@ -19,6 +19,15 @@
 - `supabase/migrations/` – שינויים מאוחרים יותר, להריץ לפי הסדר ב-SQL Editor. `01_english` (עמודות `title_en`, `place_en` + תרגום הפרויקטים הקיימים), `02_instagram` (`ig_inbox`, `ig_state`, cron יומי).
 - `supabase/functions/ig-sync/index.ts` – Edge Function של סנכרון אינסטגרם. פריסה: `supabase functions deploy ig-sync --project-ref kgchpriqtyoidcycfoto --no-verify-jwt` (האימות נעשה בקוד).
 
+## פיצול לדפים (ענף v2-pages, 15.12.2026, עדיין לא בחי)
+
+לפי בקשת נתי: דף בית קצר, קרוסלת פרויקטים מתחת לסרטון, דף לכל פרויקט, תהליך עבודה אלגנטי. תצוגה מקדימה: https://shira-v2.makpetza.co.il (עותק ב-`demo-kit/clients/shira-v2/site` עם noindex, `demo-kit/bin/deploy shira-v2`).
+- `site.css` / `site.js` משותפים (header, תפריט, שפה, נתוני פרויקטים, מסך מלא). שבירת קאש `?v=N`. דף נרשם לשינוי שפה עם `SITE.onLang(fn)` וקורא `SITE.start()`.
+- דפים: `index.html` (סרטון → קרוסלה → משפט + "על שירה"/"תהליך העבודה" → יצירת קשר), `project.html?id=<uuid>` (תמונות, מסך מלא, הפרויקט הבא), `about.html` (אודות + המלצות), `process.html` (`details[name=step]`, תמונה דביקה בדסקטופ; תמונות `img/step-1..6.jpg` = פריימים מהסרטון, זמניות עד שיהיו תמונות מהלקוחה).
+- ה-header, התפריט, יצירת הקשר וה-footer זהים בכל הדפים. נוצרו בסקריפט חד-פעמי, אז שינוי בהם = לשנות בכל 4 הדפים.
+- `index.html#p/<id>` (קישורים שנשלחו + הבוט) מועבר ב-head ל-`project.html?id=`. לא למחוק את ההפניה.
+- פתוח: תמונות ממוזערות (המקור ~650KB; Lighthouse נייד בדף פרויקט ~58), og לפי פרויקט (סורקים לא מריצים JS), "וילה באפרת" בלי אנגלית ומקום "מראה מונוכרומטי".
+
 ## עיצוב (גרסה כהה, 6.12.2026)
 
 לפי בקשת יאיר ושירה: "בלי גימיקים, מאוד אלגנטי, צבעים כהים שמשדרים יוקרה, תפריט אלגנטי גם בדסקטופ, בלי בניית הודעת וואטסאפ". השראה: erezhyatt.com, pitsou.com.

@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#12110F">
+<script>/* old links (#p/<id>, sent to clients and by the WhatsApp bot) open the project page */
+(()=>{const m=location.hash.match(/^#p\/(.+)$/);if(m)location.replace('project.html?id='+m[1]+(location.search?'&'+location.search.slice(1):''))})();</script>
 <title>שירה גולן אדריכלות</title>
 <meta name="description" content="שירה גולן, אדריכלות ועיצוב פנים לדירות ובתים פרטיים. פרויקטים בירושלים, בית שמש, גבעת זאב ובמרכז.">
 <meta property="og:type" content="website">
@@ -12,68 +14,19 @@
 <meta property="og:image" content="https://kgchpriqtyoidcycfoto.supabase.co/storage/v1/object/public/photos/og/share-1796292623873.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:url" content="https://yairbib.github.io/shira-golan/">
 <meta name="twitter:card" content="summary_large_image">
 <script>/* language: ?lang= > saved choice > browser languages (Hebrew if listed) */
 (()=>{const q=new URLSearchParams(location.search).get('lang');let l=q==='en'||q==='he'?q:null;
 try{l=l||localStorage.getItem('lang')}catch(e){}
 l=l||((navigator.languages||[navigator.language]).some(x=>/^(he|iw)\b/i.test(x||''))?'he':'en');
 window.__lang=l;document.documentElement.lang=l;document.documentElement.dir=l==='en'?'ltr':'rtl'})();</script>
+<link rel="preconnect" href="https://kgchpriqtyoidcycfoto.supabase.co" crossorigin>
 <link rel="icon" href="logo-icon.png">
 <link rel="apple-touch-icon" href="logo-icon.png">
 <link rel="preload" href="fonts/plex-hebrew-300-hebrew.woff2" as="font" type="font/woff2" crossorigin>
 <link href="fonts/fonts.css" rel="stylesheet">
+<link href="site.css?v=5" rel="stylesheet">
 <style>
-/* Quiet and dark. Her film opens the page edge to edge; after it, few words and her photos.
-   No decorative motion: the film is the only thing that moves. One copper accent, taken from her logo. */
-:root{color-scheme:dark;
---bg:#12110F;--panel:#1A1815;--ink:#ECE6DD;--soft:#A1978B;--line:#2D2924;--cu:#C49A6C;--cu-t:#D2AC80}
-*{box-sizing:border-box;min-width:0}
-[hidden]{display:none!important}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.75 "IBM Plex Sans Hebrew",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-img{display:block;max-width:100%}
-a{color:inherit;text-decoration:none}
-h1,h2,h3{font-weight:200;margin:0;line-height:1.12;letter-spacing:-.01em;text-wrap:balance}
-p{margin:0}
-.wrap{max-width:1280px;margin-inline:auto;padding-inline:max(6vw,20px)}
-.band{padding-block:clamp(72px,11vw,160px)}
-.eyebrow{display:block;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--cu-t);font-weight:400;margin-bottom:22px}
-:focus-visible{outline:1px solid var(--cu);outline-offset:4px}
-.tl{display:inline-flex;align-items:center;gap:12px;min-height:44px;font-size:15px;letter-spacing:.04em;color:var(--ink);border-bottom:1px solid var(--line);transition:border-color .4s}
-.tl:hover{border-color:var(--cu)}
-
-/* header: over the film at the top, solid once the page scrolls */
-header{position:fixed;inset:0 0 auto;z-index:30;padding-top:env(safe-area-inset-top,0px);transition:background .5s,border-color .5s;border-bottom:1px solid transparent}
-header.s{background:rgb(18 17 15/.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-color:var(--line)}
-.hd{display:flex;align-items:center;justify-content:space-between;gap:20px;height:84px}
-.brand img{height:40px;width:auto}
-.hr{display:flex;align-items:center;gap:clamp(14px,2.4vw,34px)}
-.lang,.mbtn{background:none;border:0;color:var(--ink);font:400 13px "IBM Plex Sans Hebrew";letter-spacing:.2em;min-height:44px;padding:0 2px;cursor:pointer}
-.lang{color:var(--soft)}
-.lang:hover{color:var(--ink)}
-.mbtn{display:inline-flex;align-items:center;gap:14px;text-transform:uppercase}
-.mbtn i{display:grid;gap:7px;width:28px}
-.mbtn i::before,.mbtn i::after{content:"";height:1px;background:currentColor}
-.mbtn i::after{width:65%;justify-self:end;transition:width .4s}
-.mbtn:hover i::after{width:100%}
-
-/* menu: one quiet full-screen layer, same on every screen */
-.menu{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s;overflow-y:auto;padding-bottom:env(safe-area-inset-bottom,0px)}
-.menu.open{opacity:1;visibility:visible;transition:opacity .5s}
-.menu .hd{flex:none}
-.menu>.wrap{width:100%}
-.mbody{flex:1;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(40px,7vw,120px);align-items:center;padding-block:clamp(32px,6vh,80px)}
-.mnav{display:flex;flex-direction:column;gap:clamp(4px,1vh,10px)}
-.mnav a{font:300 clamp(22px,2.1vw,30px)/1.5 "IBM Plex Sans Hebrew";letter-spacing:.01em;display:flex;align-items:baseline;gap:18px;width:max-content;max-width:100%;color:var(--ink);transition:color .4s}
-.mnav a small{font:400 12px "IBM Plex Sans Hebrew";letter-spacing:.2em;color:var(--cu-t);direction:ltr}
-.mnav a:hover{color:var(--cu-t)}
-.mside{display:flex;flex-direction:column;gap:28px;font-size:15px;color:var(--soft)}
-.mside .k{display:block;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--soft);margin-bottom:8px}
-.mside a{color:var(--ink);display:inline-flex;min-height:36px;align-items:center}
-.mside a:hover{color:var(--cu-t)}
-.soc{display:flex;flex-wrap:wrap;gap:8px 26px}
-
 /* film */
 .vhero{position:relative;height:100svh;min-height:480px;overflow:hidden;background:#0d0c0b}
 .vhero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
@@ -83,109 +36,53 @@ header.s{background:rgb(18 17 15/.92);backdrop-filter:blur(10px);-webkit-backdro
 .vps:hover{opacity:1}
 .vhero.off .vps{display:none}
 
-/* intro */
+/* projects carousel: swipe on a phone, arrows on a computer. No autoplay. */
+.chead{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:clamp(28px,4vw,48px)}
+.chead h2{font-size:clamp(24px,2.4vw,34px);font-weight:300}
+.chead .eyebrow{margin-bottom:14px}
+.arr{display:flex;gap:12px}
+.car{display:flex;gap:clamp(14px,1.8vw,28px);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding-inline:max(6vw,20px);scroll-padding-inline:max(6vw,20px);scrollbar-width:none;list-style:none;margin:0;padding-block:0}
+.car::-webkit-scrollbar{display:none}
+@media (min-width:1420px){.car{padding-inline:calc((100vw - 1280px)/2 + max(6vw,20px) - 0px);scroll-padding-inline:calc((100vw - 1280px)/2 + max(6vw,20px))}}
+.car li{flex:0 0 clamp(280px,27vw,400px);scroll-snap-align:start}
+.card{display:flex;flex-direction:column;gap:16px}
+.card .ph{aspect-ratio:4/5;overflow:hidden;background:var(--panel)}
+.card img{width:100%;height:100%;object-fit:cover;filter:saturate(.92);transition:transform 1.4s cubic-bezier(.2,.7,.2,1),filter .8s}
+.card:hover img{transform:scale(1.03);filter:none}
+.card h3{font-size:17px;font-weight:300;letter-spacing:.01em}
+.card small{display:block;color:var(--soft);font-size:14px;margin-top:2px}
+.card:focus-visible{outline:1px solid var(--cu);outline-offset:6px}
+.cbar{height:1px;background:var(--line);margin-top:clamp(28px,4vw,44px);position:relative;overflow:hidden}
+.cbar i{position:absolute;inset-block:0;inset-inline-start:0;background:var(--cu);width:20%;transition:transform .3s}
+
+/* intro + doors to the inner pages */
 .intro{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(32px,6vw,110px);align-items:end}
-.intro h1{font-size:clamp(28px,3.2vw,44px);font-weight:300;line-height:1.3;max-width:18ch}
-.intro p{color:var(--soft);font-size:18px;max-width:38ch;margin-bottom:26px}
-
-/* projects */
-.head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:clamp(36px,5vw,64px)}
-.head h2{font-size:clamp(24px,2.4vw,34px);font-weight:300}
-.head p{color:var(--soft);max-width:34ch}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:row dense;gap:clamp(18px,2.4vw,36px) clamp(14px,2vw,28px)}
-.pj{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:16px}
-.pj .ph{overflow:hidden;flex:1;min-height:240px;background:var(--panel)}
-.pj img{width:100%;height:100%;object-fit:cover;filter:saturate(.92);transition:transform 1.4s cubic-bezier(.2,.7,.2,1),filter .8s}
-.pj:hover img{transform:scale(1.02);filter:none}
-.pj h3{font-size:17px;font-weight:300;letter-spacing:.01em}
-.pj small{color:var(--soft);font-size:14px}
-.pj.big{grid-column:span 2;grid-row:span 2}
-.pj.big .ph{min-height:520px}
-.pj:focus-visible{outline:1px solid var(--cu);outline-offset:8px}
-
-/* about */
-.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(40px,7vw,120px);align-items:center}
-.about img{width:100%;aspect-ratio:8/9;object-fit:cover}
-.about h2{font-size:clamp(26px,2.6vw,36px);font-weight:300}
-.role{color:var(--soft);margin:10px 0 clamp(26px,3vw,38px);max-width:44ch}
-.pull{font:300 clamp(19px,1.7vw,24px)/1.5 "IBM Plex Sans Hebrew";color:var(--cu-t);margin-bottom:22px}
-.atext{display:flex;flex-direction:column;gap:18px;color:var(--soft);max-width:52ch}
-.sig{margin-top:28px;font:300 20px "IBM Plex Sans Hebrew";color:var(--cu-t)}
-/* process */
-.dark2{background:var(--panel)}
-.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(36px,4vw,56px) clamp(24px,4vw,64px);counter-reset:s}
-.steps li{border-top:1px solid var(--line);padding-top:22px}
-.steps span{display:block;font-size:12px;letter-spacing:.2em;color:var(--cu-t);margin-bottom:12px;direction:ltr;text-align:start}
-.steps b{display:block;font:300 18px/1.4 "IBM Plex Sans Hebrew";margin-bottom:10px}
-.steps p{font-size:15px;color:var(--soft);max-width:34ch}
-
-/* testimonials */
-.words{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(36px,7vw,120px);align-items:center}
-.words img{aspect-ratio:4/5;object-fit:cover;width:100%;filter:saturate(.9)}
-.qs{display:flex;flex-direction:column;gap:clamp(40px,5vw,64px)}
-blockquote{margin:0;font:300 clamp(18px,1.6vw,23px)/1.6 "IBM Plex Sans Hebrew"}
-blockquote footer{font:400 14px "IBM Plex Sans Hebrew";color:var(--soft);margin-top:18px;letter-spacing:.02em}
-
-/* contact */
-.contact{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(40px,7vw,120px);align-items:start}
-.contact h2{font-size:clamp(26px,2.8vw,40px);font-weight:300;line-height:1.3;max-width:16ch}
-.contact .sub{color:var(--soft);margin-top:24px;max-width:36ch}
-.cl{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.cl li{border-bottom:1px solid var(--line)}
-.cl a{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:18px 0;min-height:60px;font-size:16px;transition:color .4s}
-.cl a small{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--soft)}
-.cl a:hover{color:var(--cu-t)}
-.cl a .v{direction:ltr;unicode-bidi:isolate}
-
-/* footer */
-.foot{border-top:1px solid var(--line);padding-block:36px calc(36px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px;font-size:13px;color:var(--soft);letter-spacing:.04em}
-.foot .legal{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px 24px;font-size:12px}
-.foot .legal a{border-bottom:1px solid var(--line);transition:border-color .4s}.foot .legal a:hover{border-color:var(--cu)}
-.foot img{height:30px;width:auto;opacity:.85}
-
-/* project gallery */
-dialog{border:0;padding:0;width:100%;max-width:100%;height:100%;max-height:100%;background:var(--bg);color:var(--ink)}
-dialog::backdrop{background:rgb(0 0 0/.8)}
-dialog[open]{display:flex;flex-direction:column}
-.vh{flex:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px max(6vw,20px)}
-.vh h3{font-size:clamp(20px,1.8vw,26px);font-weight:300}
-.vh small{color:var(--soft);font-size:14px}
-.ib{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);font-size:18px;cursor:pointer;transition:border-color .4s}
-.ib:hover{border-color:var(--cu)}
-.strip{flex:1 1 0;min-height:0;display:flex;align-items:center;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(6vw,20px) 18px;scrollbar-width:thin;outline:none}
-.strip img{flex:none;height:100%;width:auto;max-width:88vw;object-fit:contain;scroll-snap-align:center}
-.vn{flex:none;display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:14px;padding:0 18px calc(18px + env(safe-area-inset-bottom,0px))}
-#vc{min-width:64px;text-align:center;color:var(--soft);font-size:13px;letter-spacing:.1em;font-variant-numeric:tabular-nums}
-.vn .tl{margin-inline-start:18px}
-
-[dir=ltr] .eyebrow,[dir=ltr] .mside .k,[dir=ltr] .cl a small{letter-spacing:.22em;font-size:11px}
-@media (max-width:1000px){
-  .intro,.contact,.words,.about{grid-template-columns:1fr}
-  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .mbody{grid-template-columns:1fr;align-items:start}
-}
+.intro h2{font-size:clamp(28px,3.2vw,44px);font-weight:300;line-height:1.3;max-width:18ch}
+.intro p{color:var(--soft);font-size:18px;max-width:38ch}
+.doors{list-style:none;margin:clamp(48px,6vw,80px) 0 0;padding:0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr}
+.doors li+li{border-inline-start:1px solid var(--line)}
+.doors a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:28px 0;font:300 clamp(20px,1.8vw,26px)/1.3 "IBM Plex Sans Hebrew";transition:color .4s}
+.doors li:first-child a{padding-inline-end:clamp(20px,2vw,32px)}
+.doors li+li a{padding-inline-start:clamp(20px,2vw,32px)}
+.doors a small{display:block;font:400 14px/1.6 "IBM Plex Sans Hebrew";color:var(--soft);margin-top:6px}
+.doors a:hover{color:var(--cu-t)}
+.doors .fw{color:var(--cu-t);font-size:18px}
+@media (max-width:1000px){.intro{grid-template-columns:1fr}}
 @media (max-width:700px){
-  .hd{height:72px}.brand img{height:32px}
-  .mbtn span{display:none}
-  .grid{grid-template-columns:1fr 1fr}
-  .pj.big{grid-column:span 2;grid-row:auto}.pj.big .ph{min-height:320px}
-  .pj .ph{min-height:190px}
-  .head{flex-direction:column;align-items:start}
-  .words img{aspect-ratio:3/2}
-  .strip{gap:10px}.strip img{height:auto;width:88vw;max-height:100%}
-  .vn .tl{margin-inline-start:0}
+  .car li{flex-basis:78vw}
+  .arr{display:none}
+  .doors{grid-template-columns:1fr}
+  .doors li+li{border-inline-start:0;border-top:1px solid var(--line)}
+  .doors li a{padding-inline:0!important}
+  .doors{border-bottom:1px solid var(--line)}
 }
-@media (max-width:480px){
-  .grid{grid-template-columns:1fr}.pj.big{grid-column:auto}
-  .steps{grid-template-columns:1fr}
-}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
-<body>
+<body data-en-title="Shira Golan Architecture" data-en-desc="Shira Golan, architecture and interior design for apartments and private homes in Jerusalem, Beit Shemesh and beyond.">
+<a class="skip" href="#main" data-en="Skip to content">דילוג לתוכן</a>
 
 <header id="hdr"><div class="wrap hd">
-  <a class="brand" href="#top"><img src="logo-light.png" alt="שירה גולן, אדריכלות ועיצוב פנים" data-en-alt="Shira Golan, Architecture and Interior Design" width="176" height="40"></a>
+  <a class="brand" href="index.html"><img src="logo-light.png" alt="שירה גולן, אדריכלות ועיצוב פנים, לדף הבית" data-en-alt="Shira Golan, Architecture and Interior Design, home" width="176" height="40"></a>
   <div class="hr">
     <button class="lang" id="lang"></button>
     <button class="mbtn" id="mOpen" aria-expanded="false" aria-controls="menu" aria-label="תפריט" data-en-label="Menu"><span data-en="Menu">תפריט</span><i></i></button>
@@ -194,16 +91,15 @@ dialog[open]{display:flex;flex-direction:column}
 
 <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="תפריט" data-en-label="Menu">
   <div class="wrap hd">
-    <a class="brand" href="#top"><img src="logo-light.png" alt="שירה גולן, אדריכלות ועיצוב פנים" data-en-alt="Shira Golan, Architecture and Interior Design" width="176" height="40"></a>
+    <a class="brand" href="index.html"><img src="logo-light.png" alt="שירה גולן, אדריכלות ועיצוב פנים, לדף הבית" data-en-alt="Shira Golan, Architecture and Interior Design, home" width="176" height="40"></a>
     <div class="hr"><button class="lang" id="lang2"></button><button class="mbtn" id="mClose" aria-label="סגירה" data-en-label="Close"><span data-en="Close">סגירה</span>✕</button></div>
   </div>
   <div class="wrap mbody">
     <nav class="mnav" aria-label="ניווט" data-en-label="Navigation">
-      <a href="#about"><small>01</small><span data-en="About">אודות</span></a>
-      <a href="#projects"><small>02</small><span data-en="Projects">פרויקטים</span></a>
-      <a href="#process"><small>03</small><span data-en="Process">תהליך העבודה</span></a>
-      <a href="#words"><small>04</small><span data-en="Testimonials">המלצות</span></a>
-      <a href="#contact"><small>05</small><span data-en="Contact">יצירת קשר</span></a>
+      <a href="index.html#projects"><small>01</small><span data-en="Projects">פרויקטים</span></a>
+      <a href="about.html"><small>02</small><span data-en="About">אודות</span></a>
+      <a href="process.html"><small>03</small><span data-en="Process">תהליך העבודה</span></a>
+      <a href="#contact"><small>04</small><span data-en="Contact">יצירת קשר</span></a>
     </nav>
     <div class="mside">
       <div><span class="k" data-en="Phone">טלפון</span><a href="tel:+972547212583" dir="ltr">054-721-2583</a></div>
@@ -216,77 +112,35 @@ dialog[open]{display:flex;flex-direction:column}
   </div>
 </div>
 
-<main id="top">
+<main id="main">
 <section class="vhero" id="vhero" aria-label="סרטון: מדירה ריקה לבית גמור" data-en-label="Film: from an empty apartment to a finished home">
   <video id="hv" muted playsinline loop preload="none" disablepictureinpicture aria-hidden="true"></video>
   <script>(()=>{const v=document.getElementById('hv'),n=matchMedia('(max-aspect-ratio:4/5)').matches?'video/hero-tall':'video/hero-wide';
     v.poster=n+'.jpg';if(matchMedia('(prefers-reduced-motion:reduce)').matches){v.closest('.vhero').classList.add('off');return}
     v.src=n+'.mp4';v.preload='auto';v.play().catch(()=>{})})()</script>
+  <h1 class="sr" data-en="Shira Golan, Architecture and Interior Design">שירה גולן, אדריכלות ועיצוב פנים</h1>
   <button class="vps" id="hvPs"></button>
 </section>
 
-<section class="wrap band">
+<section class="band" id="projects" aria-labelledby="ph">
+  <div class="wrap chead">
+    <div><span class="eyebrow" data-en="Selected projects">פרויקטים נבחרים</span><h2 id="ph" data-en="From the first plan to the last piece in place.">מהתכנית הראשונה ועד הפריט האחרון במקום.</h2></div>
+    <div class="arr"><button class="ib bk" id="cPrev" aria-label="הפרויקטים הקודמים" data-en-label="Previous projects">→</button><button class="ib fw" id="cNext" aria-label="הפרויקטים הבאים" data-en-label="Next projects">←</button></div>
+  </div>
+  <ul class="car" id="car"></ul>
+  <div class="wrap"><div class="cbar" aria-hidden="true"><i id="cbar"></i></div></div>
+</section>
+
+<section class="wrap band" style="padding-top:0">
   <div class="intro">
-    <h1 data-en="A home designed around the people who live in it.">בית שמתוכנן סביב מי שגר בו.</h1>
-    <div>
-      <p data-en="Architecture and interior design for apartments and private homes in Jerusalem, Beit Shemesh and beyond. From the first plan to the last piece in place.">אדריכלות ועיצוב פנים לדירות ובתים פרטיים, בירושלים, בבית שמש ובכל הארץ. מהתכנית הראשונה ועד הפריט האחרון במקום.</p>
-      <a class="tl" href="#projects"><span data-en="See the projects">לפרויקטים</span><span class="fw" aria-hidden="true">←</span></a>
-    </div>
+    <h2 data-en="A home designed around the people who live in it.">בית שמתוכנן סביב מי שגר בו.</h2>
+    <p data-en="Architecture and interior design for apartments and private homes in Jerusalem, Beit Shemesh and beyond.">אדריכלות ועיצוב פנים לדירות ובתים פרטיים, בירושלים, בבית שמש ובכל הארץ.</p>
   </div>
+  <ul class="doors">
+    <li><a href="about.html"><span><span data-en="About Shira">על שירה</span><small data-en="15 years of luxury apartments and private homes">15 שנה של דירות יוקרה ובתים פרטיים</small></span><span class="fw" aria-hidden="true">←</span></a></li>
+    <li><a href="process.html"><span><span data-en="The process">תהליך העבודה</span><small data-en="Six stages, from an empty space to a home">שישה שלבים, מחלל ריק ועד בית</small></span><span class="fw" aria-hidden="true">←</span></a></li>
+  </ul>
 </section>
-
-<section class="dark2 band" id="about">
-  <div class="wrap about">
-    <img src="about.jpg" alt="פינת עבודה בנגרות עץ עם משטח שיש ותאורה נסתרת" data-en-alt="A built-in wood desk with a marble top and hidden lighting" width="1200" height="1350" loading="lazy">
-    <div>
-      <span class="eyebrow" data-en="About">אודות</span>
-      <h2 data-en="Shira Golan">שירה גולן</h2>
-      <p class="role" data-en="Architect and interior designer. 15 years designing luxury apartments, penthouses and private homes.">אדריכלית ומעצבת פנים. 15 שנה של תכנון ועיצוב דירות יוקרה, פנטהאוזים ובתים פרטיים.</p>
-      <p class="pull" data-en="“Design is born from listening.”">״עיצוב נולד מתוך הקשבה.״</p>
-      <div class="atext">
-        <p data-en="I believe good planning starts long before choosing materials and colours. It starts with getting to know the people who will live in the home: their way of life, their needs, their habits and the feeling they want their space to give them.">אני מאמינה שתכנון נכון מתחיל הרבה לפני בחירת החומרים והצבעים. הוא מתחיל בהיכרות עם האנשים שיחיו בבית, עם אורח חייהם, הצרכים, ההרגלים והתחושות שהם מבקשים ליצור במרחב שלהם.</p>
-        <p data-en="From that, a personal and precise design language takes shape: clean lines, warm natural tones, rich and timeless materials, and uncompromising attention to detail, balancing aesthetics, function and quality of execution.">מתוך ההיכרות הזו נבנית שפה עיצובית אישית ומדויקת, המשלבת קווים נקיים, גוונים חמים וטבעיים, חומרים עשירים ועל־זמניים ותשומת לב בלתי מתפשרת לפרטים, באיזון בין אסתטיקה, פונקציונליות ואיכות ביצוע.</p>
-        <p data-en="In every project I combine a broad view, deep planning and attention to the smallest details, guiding clients through personal and complex processes. Because a good home is much more than how it looks: it is the feeling it gives, the comfort it allows, and the way it fits into life itself.">בכל פרויקט אני משלבת ראייה רחבה, חשיבה תכנונית מעמיקה וירידה לפרטים הקטנים ביותר, ומלווה לקוחות בתהליכי תכנון אישיים ומורכבים. כי בית טוב הוא הרבה מעבר למראה שלו: הוא התחושה שהוא מעניק, הנוחות שהוא מאפשר והאופן שבו הוא משתלב בחיים עצמם.</p>
-      </div>
-      <p class="sig" data-en="Shira Golan">שירה גולן</p>
-    </div>
-  </div>
-</section>
-
-<section class="wrap band" id="projects">
-  <div class="head">
-    <h2 data-en="Selected projects">פרויקטים נבחרים</h2>
-    <p data-en="Every home starts with a list of needs and dreams, and ends as a home that feels like it was always this way.">כל בית מתחיל מרשימת צרכים וחלומות, ונגמר בבית שמרגיש כאילו תמיד היה כך.</p>
-  </div>
-  <div class="grid" id="grid"></div>
-</section>
-
-<section class="dark2 band" id="process">
-  <div class="wrap">
-    <div class="head">
-      <h2 data-en="The process">תהליך העבודה</h2>
-      <p data-en="Six stages, from an empty space to a home.">שישה שלבים, מחלל ריק ועד בית.</p>
-    </div>
-    <ol class="steps">
-      <li><span>01</span><b data-en="Getting to know you">היכרות</b><p data-en="A meeting in the space itself: measuring, aligning expectations, and understanding who lives in the home and how.">פגישה בחלל עצמו, מדידה, תיאום ציפיות והבנה של מי גר בבית ואיך.</p></li>
-      <li><span>02</span><b data-en="Program">פרוגרמה</b><p data-en="A list of needs and dreams, style guidelines and a budget frame.">רשימת צרכים וחלומות, קווים מנחים לסגנון ומסגרת תקציב.</p></li>
-      <li><span>03</span><b data-en="Layout options">חלופות תכנון</b><p data-en="Several ways to organize the space, and together we choose the right one.">כמה חלופות לארגון החלל, ויחד בוחרים את הנכונה.</p></li>
-      <li><span>04</span><b data-en="Working drawings">תכניות עבודה</b><p data-en="A full set for the trades: construction, electrical and lighting, plumbing, air conditioning, joinery and kitchen.">סט מלא לבעלי המקצוע: בינוי, חשמל ותאורה, אינסטלציה, מיזוג, נגרות ומטבח.</p></li>
-      <li><span>05</span><b data-en="Materials and furniture">חומרים וריהוט</b><p data-en="Choosing finishes, light fixtures, furniture and objects.">בחירת חומרי גמר, גופי תאורה, ריהוט ואובייקטים.</p></li>
-      <li><span>06</span><b data-en="On-site supervision">ליווי בביצוע</b><p data-en="Close supervision on site, so that what was designed is what gets built.">פיקוח צמוד בשטח, כדי שמה שתוכנן הוא מה שנבנה.</p></li>
-    </ol>
-  </div>
-</section>
-
-<section class="band" id="words"><div class="wrap">
-  <div class="words">
-    <img src="m3-brass.jpg" alt="קיר פליז גיאומטרי ליד גרם מדרגות" data-en-alt="Geometric brass wall beside a staircase" loading="lazy">
-    <div class="qs">
-      <blockquote><p data-en="“This is the best version of our home, making the most of every resource. The apartment fits our needs like a glove.”">״זו הגרסה הכי טובה של הבית, ניצול מקסימלי של המשאבים. הדירה מתאימה לצרכינו כמו כפפה ליד.״</p><footer data-en="Yedida and Yoni Barzilai, 5-room apartment, Petah Tikva">ידידה ויוני ברזלאי, 5 חדרים, פתח תקווה</footer></blockquote>
-      <blockquote><p data-en="“Tons of patience, tons of talent, and refined, precise taste. Our whole family's everyday life is better thanks to you.”">״טונות של סבלנות, טונות של כישרון, טעם משובח ומדויק. כל היומיום המשפחתי שלנו השתבח בזכותך.״</p><footer data-en="The Shimon family, new-build 4-room apartment">משפחת שמעון, דירת קבלן, 4 חדרים</footer></blockquote>
-    </div>
-  </div>
-</div></section>
 
 <section class="dark2 band" id="contact">
   <div class="wrap contact">
@@ -313,114 +167,39 @@ dialog[open]{display:flex;flex-direction:column}
   <div class="legal"><span data-en="© 2026 Shira Golan. All rights reserved.">© 2026 שירה גולן. כל הזכויות שמורות.</span><a href="accessibility.html" data-en="Accessibility statement">הצהרת נגישות</a></div>
 </footer>
 
-<dialog id="dv" aria-labelledby="vt">
-  <div class="vh"><div><h3 id="vt"></h3><small id="vs"></small></div><button class="ib" id="vx" aria-label="סגירה" data-en-label="Close">✕</button></div>
-  <div class="strip" id="strip" tabindex="0"></div>
-  <div class="vn"><button class="ib bk" id="vp" aria-label="התמונה הקודמת" data-en-label="Previous photo">→</button><small id="vc" dir="ltr"></small><button class="ib fw" id="vnx" aria-label="התמונה הבאה" data-en-label="Next photo">←</button><a class="tl" id="vcta" href="#contact"><span data-en="Talk to Shira">לשיחה עם שירה</span><span class="fw" aria-hidden="true">←</span></a></div>
-</dialog>
-
 <script src="config.js?v=2"></script>
+<script src="site.js?v=5"></script>
 <script>
-{
-/* Facebook page: put the full URL here and the links appear in the menu, contact and footer */
-const FB='https://www.facebook.com/shiragolanmaor';
-let lang=window.__lang==='en'?'en':'he';const en=()=>lang==='en';
-let P=[
- {t:"בית פרטי ברמת בית שמש",m:"שכונת מ3, תכנון ועיצוב מלא",te:"Private house in Ramat Beit Shemesh",me:"M3 neighborhood, full planning and design",c:"big",img:["m3-dining","m3-living","m3-kitchen","m3-brass","m3-bedroom","m3-sofa"],a:"סלון ופינת אוכל בבית פרטי",ae:"Living and dining room in a private house"},
- {t:"שדרוג דירת קבלן",m:"גבעת זאב",te:"New-build apartment upgrade",me:"Givat Ze'ev",img:["gz-kitchen","gz-living"],a:"מטבח שחור עם אי לבן ומנורות כדוריות",ae:"Black kitchen with a white island and globe pendants"},
- {t:"דירת נופש",m:"ירושלים",te:"Holiday apartment",me:"Jerusalem",img:["jlm-dining","jlm-living"],a:"פינת אוכל עם קיר טקסטורה ונברשת עגולה",ae:"Dining area with a textured wall and a round chandelier"},
- {t:"פנטהאוז מעוצב",m:"בית שמש",te:"Designed penthouse",me:"Beit Shemesh",img:["bs-penthouse"],a:"סלון עם חיפוי קיר מפוספס וספות אפורות",ae:"Living room with a ribbed wall and grey sofas"},
- {t:"תכנון מטבח",m:"ירושלים",te:"Kitchen design",me:"Jerusalem",img:["jlm-kitchen"],a:"מטבח עם תאורה תלויה דקה וחזיתות עץ",ae:"Kitchen with slim pendant lights and wood fronts"},
- {t:"דירה בבניין בוטיק",m:"רחביה, הדמיה בשלב תכנון",te:"Apartment in a boutique building",me:"Rehavia, rendering at planning stage",img:["rehavia"],a:"הדמיית מטבח עם שיש ועץ",ae:"Kitchen rendering with marble and wood"}
-];
-if(FB){document.querySelectorAll('.fb').forEach(a=>{a.href=FB;a.hidden=false});document.querySelectorAll('.fbli').forEach(li=>li.hidden=false)}
-/* English falls back to Hebrew when a project has no English yet */
-const tt=p=>(en()&&p.te)||p.t||'',mm=p=>(en()&&p.te)?(p.me||''):(p.m||''),alt=p=>(en()?(p.ae||p.te):p.a)||tt(p);
-const src=n=>/[/.]/.test(n)?n:`${n}.jpg`;
-const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const grid=document.getElementById('grid');
-function renderGrid(){
-  grid.innerHTML=P.filter(p=>p.img.length).map((p,i)=>`<button class="pj ${p.c||''}" data-i="${P.indexOf(p)}"><div class="ph"><img src="${esc(src(p.img[0]))}" alt="${esc(alt(p))}" loading="${i?'lazy':'eager'}"></div><div><h3>${esc(tt(p))}</h3><small>${esc(mm(p))}</small></div></button>`).join('');
-}
-renderGrid();
-/* live projects from the database, if configured */
-(async()=>{const C=window.SITE_CFG;if(!C||!C.url||!C.key)return;
-  try{const r=await fetch(`${C.url}/rest/v1/projects?select=*&hidden=eq.false&order=sort.asc`,{headers:{apikey:C.key,Authorization:'Bearer '+C.key}});
-    if(!r.ok)return;const rows=await r.json();if(!Array.isArray(rows)||!rows.length)return;
-    P=rows.map(x=>({id:x.id,t:x.title,m:x.place,te:x.title_en||'',me:x.place_en||'',c:x.big?'big':'',img:Array.isArray(x.images)?x.images:[]}));renderGrid();
-  }catch(e){}finally{openFromHash()}})();
+const S=window.SITE;
 
-/* project gallery: #p/<id> opens it directly, so a single project can be sent to a client */
-const dv=document.getElementById('dv'),strip=document.getElementById('strip');
-const pkey=(p,i)=>p.id||String(i),vc=document.getElementById('vc');let vio=null;
-function openP(i){const p=P[i];if(!p)return;
-  document.getElementById('vt').textContent=tt(p);document.getElementById('vs').textContent=mm(p);
-  strip.innerHTML=p.img.map((n,k)=>`<img src="${esc(src(n))}" alt="${esc(alt(p))}, ${en()?'photo':'תמונה'} ${k+1}" data-k="${k}">`).join('');
-  vc.textContent=p.img.length>1?`1 / ${p.img.length}`:'';
-  const vis=new Set();if(vio)vio.disconnect();vio=new IntersectionObserver(es=>{es.forEach(e=>{const k=+e.target.dataset.k;e.isIntersecting?vis.add(k):vis.delete(k)});if(vis.size&&p.img.length>1)vc.textContent=`${Math.min(...vis)+1} / ${p.img.length}`},{root:strip,threshold:.6});
-  strip.querySelectorAll('img').forEach(im=>vio.observe(im));
-  history.replaceState(null,'',location.pathname+location.search+'#p/'+pkey(p,i));
-  if(!dv.open)dv.showModal();strip.scrollLeft=0;strip.focus();}
-grid.addEventListener('click',e=>{const b=e.target.closest('.pj');if(b)openP(+b.dataset.i)});
-dv.addEventListener('close',()=>{if(location.hash.startsWith('#p/'))history.replaceState(null,'',location.pathname+location.search)});
-function openFromHash(){const m=location.hash.match(/^#p\/(.+)$/);if(!m)return;const i=P.findIndex((p,j)=>pkey(p,j)===decodeURIComponent(m[1]));if(i>=0)openP(i)}
-if(!(window.SITE_CFG&&window.SITE_CFG.url))openFromHash();
-document.getElementById('vcta').onclick=e=>{e.preventDefault();dv.close();document.getElementById('contact').scrollIntoView({behavior:calm?'auto':'smooth'})};
-/* "forward" is leftwards in Hebrew, rightwards in English */
-const fwd=()=>en()?1:-1;
-const go=d=>{strip.scrollBy({left:d*strip.clientWidth*0.8*fwd(),behavior:'smooth'})};
-document.getElementById('vx').onclick=()=>dv.close();
-document.getElementById('vnx').onclick=()=>go(1);
-document.getElementById('vp').onclick=()=>go(-1);
-dv.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(-fwd());if(e.key==='ArrowRight')go(fwd())});
-dv.addEventListener('click',e=>{if(e.target===dv)dv.close()});
+const car=document.getElementById('car');let P=[];
+function render(){
+  car.innerHTML=P.map((p,i)=>`<li><a class="card" href="${S.purl(p)}"><div class="ph"><img src="${S.esc(S.sm(p.img[0]))}" alt="" loading="${i<2?'eager':'lazy'}" decoding="async" sizes="(max-width:700px) 78vw, 27vw"></div><div><h3>${S.esc(S.tt(p))}</h3><small>${S.esc(S.mm(p))}</small></div></a></li>`).join('');
+  bar();
+}
+S.projects().then(r=>{P=r;render()});
+S.onLang(render);
+
+/* arrows and the thin progress line. "forward" is leftwards in Hebrew. */
+const fwd=()=>S.en()?1:-1,cbar=document.getElementById('cbar'),prev=document.getElementById('cPrev'),next=document.getElementById('cNext');
+function bar(){const max=car.scrollWidth-car.clientWidth,pos=Math.abs(car.scrollLeft),f=max>0?pos/max:0,w=max>0?car.clientWidth/car.scrollWidth:1;
+  cbar.style.width=(w*100)+'%';cbar.style.transform=`translateX(${(S.en()?1:-1)*f*(1/w-1)*100}%)`;
+  prev.disabled=pos<4;next.disabled=pos>max-4;}
+car.addEventListener('scroll',bar,{passive:true});addEventListener('resize',bar);
+const step=()=>{const li=car.querySelector('li');return li?li.getBoundingClientRect().width+parseFloat(getComputedStyle(car).columnGap||0):300};
+prev.onclick=()=>car.scrollBy({left:-step()*fwd(),behavior:S.calm?'auto':'smooth'});
+next.onclick=()=>car.scrollBy({left:step()*fwd(),behavior:S.calm?'auto':'smooth'});
 
 /* film: pause button, stops when scrolled away or the tab is hidden */
-const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const hv=document.getElementById('hv'),hvPs=document.getElementById('hvPs'),hvBox=document.getElementById('vhero');
 let hvStop=false,hvIn=true;
-const hvRun=()=>{if(calm)return;(!hvStop&&hvIn&&!document.hidden)?hv.play().catch(()=>{}):hv.pause()};
-const psLabel=()=>{hvPs.textContent=en()?(hvStop?'Play':'Pause'):(hvStop?'הפעלה':'עצירה');hvPs.setAttribute('aria-label',en()?(hvStop?'Play the film':'Pause the film'):(hvStop?'הפעלת הסרטון':'עצירת הסרטון'))};
+const hvRun=()=>{if(S.calm)return;(!hvStop&&hvIn&&!document.hidden)?hv.play().catch(()=>{}):hv.pause()};
+const psLabel=()=>{const e=S.en();hvPs.textContent=e?(hvStop?'Play':'Pause'):(hvStop?'הפעלה':'עצירה');hvPs.setAttribute('aria-label',e?(hvStop?'Play the film':'Pause the film'):(hvStop?'הפעלת הסרטון':'עצירת הסרטון'))};
 hvPs.onclick=()=>{hvStop=!hvStop;psLabel();hvRun()};psLabel();
 document.addEventListener('visibilitychange',hvRun);
 new IntersectionObserver(([e])=>{hvIn=e.isIntersecting;hvRun()},{threshold:.05}).observe(hvBox);
-
-/* language switch: swaps every [data-en] text / alt / aria-label, then re-renders the dynamic parts */
-const META={he:{title:document.title,desc:document.querySelector('meta[name=description]').content},
-  en:{title:'Shira Golan Architecture',desc:'Shira Golan, architecture and interior design for apartments and private homes in Jerusalem, Beit Shemesh and beyond.'}};
-const swap=(sel,get,set,key)=>document.querySelectorAll(sel).forEach(el=>{if(el.dataset[key]===undefined)el.dataset[key]=get(el);set(el,en()?el.getAttribute('data-en'+(key==='he'?'':'-'+key.slice(2).toLowerCase())):el.dataset[key])});
-function applyLang(){
-  const h=document.documentElement;h.lang=lang;h.dir=en()?'ltr':'rtl';
-  swap('[data-en]',el=>el.textContent,(el,v)=>el.textContent=v,'he');
-  swap('[data-en-alt]',el=>el.getAttribute('alt'),(el,v)=>el.setAttribute('alt',v),'heAlt');
-  swap('[data-en-label]',el=>el.getAttribute('aria-label'),(el,v)=>el.setAttribute('aria-label',v),'heLabel');
-  document.querySelectorAll('.fw').forEach(el=>el.textContent=en()?'→':'←');
-  document.querySelectorAll('.bk').forEach(el=>el.textContent=en()?'←':'→');
-  langLabels();
-  document.title=META[lang].title;document.querySelector('meta[name=description]').content=META[lang].desc;
-  renderGrid();psLabel();
-}
-const langLabels=()=>document.querySelectorAll('.lang').forEach(b=>{b.textContent=en()?'עב':'EN';b.lang=en()?'he':'en';b.setAttribute('aria-label',en()?'עב, עברית':'EN, English')});
-function setLang(l){lang=l;try{localStorage.setItem('lang',l)}catch(e){}
-  const u=new URL(location.href);if(en())u.searchParams.set('lang','en');else u.searchParams.delete('lang');history.replaceState(null,'',u);applyLang()}
-document.querySelectorAll('.lang').forEach(b=>b.onclick=()=>setLang(en()?'he':'en'));
-if(en())applyLang();else langLabels();
-
-/* header turns solid after the first screen of the film */
-const hdr=document.getElementById('hdr');
-const onS=()=>hdr.classList.toggle('s',scrollY>innerHeight*.7);
-addEventListener('scroll',onS,{passive:true});onS();
-
-/* menu */
-const mn=document.getElementById('menu'),mo=document.getElementById('mOpen');
-const setM=o=>{mn.classList.toggle('open',o);mo.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':'';if(o)document.getElementById('mClose').focus();else mo.focus()};
-mo.onclick=()=>setM(true);document.getElementById('mClose').onclick=()=>setM(false);
-mn.querySelectorAll('.mnav a,.brand').forEach(a=>a.addEventListener('click',()=>setM(false)));
-addEventListener('keydown',e=>{if(!mn.classList.contains('open'))return;if(e.key==='Escape')setM(false);
-  /* keep Tab inside the open menu */
-  if(e.key==='Tab'){const f=[...mn.querySelectorAll('a[href],button')].filter(x=>!x.hidden&&x.offsetParent),a=f[0],z=f[f.length-1];
-    if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
-}
+S.onLang(psLabel);
+S.start();
 </script>
 </body>
 </html>
